@@ -103,7 +103,7 @@
 
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="https://apis.google.com/js/api.js" async defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../comum/supabase-demo.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3031,7 +3031,7 @@ function gavetaPeloEndereco(){
 }
 // === ELO CRM ONLINE ===
 // Endereço do banco na Supabase e a chave PÚBLICA (pode ficar no código: quem manda no que cada um vê é o banco).
-const ELO_ON = { url: "https://hvgujvpeqrudhulruern.supabase.co", chave: "sb_publishable_6VAw2jQl8Z5tCcQoXFDkXg_m4xxFZjw" };
+const ELO_ON = { url: "", chave: "" }; // DEMO: sem banco real (dados só neste aparelho)
 // "?local=1" no endereço abre o modo antigo, só neste aparelho (serve para resgatar dados de antes do online).
 const ELO_ONLINE = !!(ELO_ON.url && ELO_ON.chave) && !urlParams.has('local');
 // Conta que está com o login aberto neste aparelho (só vale junto com a sessão)
@@ -29406,5 +29406,8 @@ if (window.__dbEsperandoIdb) { const esperaDb = setInterval(() => { if (!window.
   varrer(document);
 })();
 </script>
+<script>/* DEMO: entra sozinho, sem pedir login */
+(function(){function auto(){var t=document.getElementById('authScreen');if(!t||getComputedStyle(t).display==='none')return;var e=document.getElementById('authEmail'),s=document.getElementById('authPass');if(!e||!s||typeof handleAuth!=='function')return;e.value='wc@crm';s.value='123456';handleAuth();}
+addEventListener('load',function(){setTimeout(auto,150);setTimeout(auto,900);});})();</script>
 </body>
 </html>
