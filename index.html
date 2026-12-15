@@ -51,9 +51,10 @@ details ul{margin:8px 0 0 18px;color:#3d4049;display:grid;gap:4px}
 .toast.on{opacity:1}
 .vbg{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:70;padding:12px;flex-direction:column;gap:10px}
 .vbg.on{display:flex}
-.vbg video{max-height:86vh;max-width:96vw;border-radius:14px;background:#000}
+.vbg video{max-height:78vh;max-width:96vw;border-radius:14px;background:#000}
 .vbg .vb{display:flex;gap:8px}
 .vbg .vb .btn{flex:0 0 auto;padding:10px 16px}
+.vbg .vb .btn.p{background:#e10600;border-color:#e10600;color:#fff}
 .card .img{position:relative}
 .card .play{position:absolute;right:10px;bottom:10px;background:rgba(17,17,20,.85);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:0 20px 30px}
@@ -71,7 +72,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 20px 30px}
     <div id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
   </div>
   <div class="grid" id="grid"></div>
-  <footer>As demonstrações abrem direto, sem login. "🎬" mostra o vídeo do sistema. "📱 QR" abre o sistema no celular do cliente. As demonstrações guardam os dados só no aparelho em que forem usadas.</footer>
+  <footer>As demonstrações abrem direto, sem login. "🎬" mostra o vídeo do sistema (versão celular ou computador). "📱 QR" abre o sistema no celular do cliente. As demonstrações guardam os dados só no aparelho em que forem usadas.</footer>
 </div>
 
 <div class="modal" id="mQr"><div class="c">
@@ -80,7 +81,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 20px 30px}
   <div id="qr"></div>
   <button class="btn" onclick="document.getElementById('mQr').classList.remove('on')">Fechar</button>
 </div></div>
-<div class="vbg" id="mVid"><video id="vid" controls playsinline></video><div class="vb"><button class="btn" id="vLink">🔗 Copiar link do vídeo</button><button class="btn p" id="vFechar">Fechar</button></div></div>
+<div class="vbg" id="mVid"><div class="vb"><button class="btn" id="vCel">📱 Celular</button><button class="btn" id="vPc">💻 Computador</button></div><video id="vid" controls playsinline></video><div class="vb"><button class="btn" id="vLink">🔗 Copiar link do vídeo</button><button class="btn p" id="vFechar">Fechar</button></div></div>
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -117,8 +118,11 @@ const SISTEMAS = [
 /* ========================================== */
 
 const SEM_VIDEO = [];
+let vidAtual = '';
 const temVideo = s => s.id && !SEM_VIDEO.includes(s.id);
-const vidUrl = s => base + 'videos/' + s.id + '.mp4';
+const vidUrl = (s, m) => base + 'videos/' + (m === 'pc' ? 'pc/' : '') + s.id + '.mp4';
+let vidModo = innerWidth > 900 ? 'pc' : 'cel', vidSis = null;
+function tocar() { vidAtual = vidUrl(vidSis, vidModo); vid.src = vidAtual; vid.play().catch(() => {}); document.getElementById('vCel').classList.toggle('p', vidModo === 'cel'); document.getElementById('vPc').classList.toggle('p', vidModo === 'pc'); }
 const base = location.href.replace(/[#?].*$/, '').replace(/index\.html$/, '');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -148,13 +152,15 @@ function pintar() {
 }
 function toast(t) { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1600); }
 async function copiar(t, msg) { try { await navigator.clipboard.writeText(t); toast(msg || 'Copiado'); } catch (e) { prompt('Copie:', t); } }
-const mVid = document.getElementById('mVid'), vid = document.getElementById('vid'); let vidAtual = '';
+const mVid = document.getElementById('mVid'), vid = document.getElementById('vid');
+document.getElementById('vCel').onclick = () => { vidModo = 'cel'; tocar(); };
+document.getElementById('vPc').onclick = () => { vidModo = 'pc'; tocar(); };
 function fecharVid() { vid.pause(); vid.removeAttribute('src'); vid.load(); mVid.classList.remove('on'); }
 document.getElementById('vFechar').onclick = fecharVid;
 mVid.onclick = e => { if (e.target === mVid) fecharVid(); };
 document.getElementById('vLink').onclick = () => copiar(vidAtual, 'Link do vídeo copiado');
 grid.onclick = e => {
-  const v = e.target.closest('[data-vid]'); if (v) { const s = SISTEMAS[v.dataset.vid]; vidAtual = vidUrl(s); vid.src = vidAtual; mVid.classList.add('on'); vid.play().catch(() => {}); return; }
+  const v = e.target.closest('[data-vid]'); if (v) { vidSis = SISTEMAS[v.dataset.vid]; mVid.classList.add('on'); tocar(); return; }
   const c = e.target.closest('[data-copiar]'); if (c) return copiar(c.dataset.copiar, 'Copiado: ' + c.dataset.copiar);
   const a = e.target.closest('[data-abrir]'); if (a) return window.open(a.dataset.abrir, '_blank');
   const l = e.target.closest('[data-link]'); if (l) { const s = SISTEMAS[l.dataset.link]; return copiar(base + s.id + '/', 'Link do ' + s.nome + ' copiado'); }
