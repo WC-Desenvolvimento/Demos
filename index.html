@@ -49,6 +49,13 @@ details ul{margin:8px 0 0 18px;color:#3d4049;display:grid;gap:4px}
 #qr img,#qr canvas{width:240px!important;height:240px!important}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111114;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
 .toast.on{opacity:1}
+.vbg{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:70;padding:12px;flex-direction:column;gap:10px}
+.vbg.on{display:flex}
+.vbg video{max-height:86vh;max-width:96vw;border-radius:14px;background:#000}
+.vbg .vb{display:flex;gap:8px}
+.vbg .vb .btn{flex:0 0 auto;padding:10px 16px}
+.card .img{position:relative}
+.card .play{position:absolute;right:10px;bottom:10px;background:rgba(17,17,20,.85);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:0 20px 30px}
 </style>
 </head>
@@ -64,7 +71,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 20px 30px}
     <div id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
   </div>
   <div class="grid" id="grid"></div>
-  <footer>As demonstrações abrem direto, sem login. "📱 QR" abre o sistema no celular do cliente. As demonstrações guardam os dados só no aparelho em que forem usadas.</footer>
+  <footer>As demonstrações abrem direto, sem login. "🎬" mostra o vídeo do sistema. "📱 QR" abre o sistema no celular do cliente. As demonstrações guardam os dados só no aparelho em que forem usadas.</footer>
 </div>
 
 <div class="modal" id="mQr"><div class="c">
@@ -73,6 +80,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 20px 30px}
   <div id="qr"></div>
   <button class="btn" onclick="document.getElementById('mQr').classList.remove('on')">Fechar</button>
 </div></div>
+<div class="vbg" id="mVid"><video id="vid" controls playsinline></video><div class="vb"><button class="btn" id="vLink">🔗 Copiar link do vídeo</button><button class="btn p" id="vFechar">Fechar</button></div></div>
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -108,6 +116,9 @@ const SISTEMAS = [
 ];
 /* ========================================== */
 
+const SEM_VIDEO = ['elo-crm'];
+const temVideo = s => s.id && !SEM_VIDEO.includes(s.id);
+const vidUrl = s => base + 'videos/' + s.id + '.mp4';
 const base = location.href.replace(/[#?].*$/, '').replace(/index\.html$/, '');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -122,10 +133,10 @@ function card(s, i) {
   const url = s.id ? base + s.id + '/' : '';
   const acesso = s.acesso ? `<div class="acesso">🔑 ${s.acesso.map(([k, v]) => `${esc(k)}: <code data-copiar="${esc(v)}">${esc(v)}</code>`).join(' ')}</div>` : '';
   const bts = s.id
-    ? `<div class="bts"><a class="btn p" href="${url}" target="_blank" rel="noopener">▶ Abrir</a><button class="btn x" data-qr="${i}" title="Abrir no celular do cliente">📱 QR</button><button class="btn x" data-link="${i}" title="Copiar link para enviar">🔗</button></div>`
+    ? `<div class="bts"><a class="btn p" href="${url}" target="_blank" rel="noopener">▶ Abrir</a>${temVideo(s) ? `<button class="btn x" data-vid="${i}" title="Vídeo de demonstração">🎬</button>` : ''}<button class="btn x" data-qr="${i}" title="Abrir no celular do cliente">📱 QR</button><button class="btn x" data-link="${i}" title="Copiar link para enviar">🔗</button></div>`
     : `<div class="off">⚠️ ${esc(s.semDemo)}</div>`;
   return `<article class="card">
-    <div class="img" ${s.id ? `data-abrir="${url}"` : ''}><img src="${s.img}" alt="" loading="lazy"></div>
+    <div class="img" ${temVideo(s) ? `data-vid="${i}"` : s.id ? `data-abrir="${url}"` : ''}><img src="${s.img}" alt="" loading="lazy">${temVideo(s) ? '<span class="play">🎬 Ver vídeo</span>' : ''}</div>
     <div class="c"><span class="cat">${esc(s.cat)}</span><h2>${esc(s.nome)}</h2><p>${esc(s.desc)}</p>${acesso}
       ${s.preco ? `<a href="${s.precoLink}" target="_blank" rel="noopener" style="font-size:13px;color:var(--r);font-weight:700">💲 ${esc(s.preco)}</a>` : ''}
       <details><summary>O que mostrar na apresentação</summary><ul>${s.mostrar.map(m => `<li>${esc(m)}</li>`).join('')}</ul></details>
@@ -137,7 +148,13 @@ function pintar() {
 }
 function toast(t) { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1600); }
 async function copiar(t, msg) { try { await navigator.clipboard.writeText(t); toast(msg || 'Copiado'); } catch (e) { prompt('Copie:', t); } }
+const mVid = document.getElementById('mVid'), vid = document.getElementById('vid'); let vidAtual = '';
+function fecharVid() { vid.pause(); vid.removeAttribute('src'); vid.load(); mVid.classList.remove('on'); }
+document.getElementById('vFechar').onclick = fecharVid;
+mVid.onclick = e => { if (e.target === mVid) fecharVid(); };
+document.getElementById('vLink').onclick = () => copiar(vidAtual, 'Link do vídeo copiado');
 grid.onclick = e => {
+  const v = e.target.closest('[data-vid]'); if (v) { const s = SISTEMAS[v.dataset.vid]; vidAtual = vidUrl(s); vid.src = vidAtual; mVid.classList.add('on'); vid.play().catch(() => {}); return; }
   const c = e.target.closest('[data-copiar]'); if (c) return copiar(c.dataset.copiar, 'Copiado: ' + c.dataset.copiar);
   const a = e.target.closest('[data-abrir]'); if (a) return window.open(a.dataset.abrir, '_blank');
   const l = e.target.closest('[data-link]'); if (l) { const s = SISTEMAS[l.dataset.link]; return copiar(base + s.id + '/', 'Link do ' + s.nome + ' copiado'); }
