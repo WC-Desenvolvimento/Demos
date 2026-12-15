@@ -3,210 +3,153 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Catálogo de Sistemas | WC Solutions</title>
-<meta name="description" content="Conheça os sistemas da WC Solutions: oficina, salão, restaurante, igreja, CRM de vendas, treinamento, apps infantis e muito mais. Teste as demonstrações.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Catálogo de Sistemas — WC Solutions">
-<meta property="og:description" content="Teste agora as demonstrações: oficina, salão, igreja, CRM de vendas, apps infantis e mais. Sistemas no celular e no computador.">
-<meta property="og:image" content="https://wc-desenvolvimento.github.io/Demos/catalogo/og-catalogo.jpg?v=1">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:url" content="https://wc-desenvolvimento.github.io/Demos/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0b0d">
+<title>Meus Sistemas — Apresentação | WC Solutions</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#111114">
 <link rel="icon" href="catalogo/wc-192.png">
 <style>
-:root{--r:#e10600;--r2:#c8102e;--bg:#0b0b0d;--bg2:#141418;--bd:#26262d;--tx:#f4f4f6;--mut:#a7a7b0;--ok:#22c55e;--wa:#25d366}
+:root{--bg:#f4f5f7;--card:#fff;--bd:#e3e5ea;--tx:#17181c;--mut:#6b6f7a;--r:#d1101f}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.w{max-width:1180px;margin:0 auto;padding:0 20px}
-.top{position:sticky;top:0;z-index:40;background:rgba(11,11,13,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
-.top .w{display:flex;align-items:center;gap:12px;height:60px}
-.top img{width:34px;height:34px;border-radius:8px}
-.top .wa{margin-left:auto;background:var(--wa);color:#08260f;text-decoration:none;font-weight:800;font-size:14px;padding:9px 14px;border-radius:12px}
-.hero{padding:54px 0 30px;background:radial-gradient(900px 420px at 80% 0,rgba(225,6,0,.28),transparent 65%)}
-.tag{display:inline-block;background:rgba(225,6,0,.14);color:#ff7a72;border:1px solid rgba(225,6,0,.35);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:14px}
-h1{font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-.02em;font-weight:900}
-.red{color:#ff4d42}
-.hero p{color:#d6d6dc;font-size:18px;max-width:700px;margin:14px 0 0}
-.selos{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.selos span{background:var(--bg2);border:1px solid var(--bd);padding:8px 12px;border-radius:10px;font-size:14px}
-.selos span::before{content:"✔ ";color:var(--ok);font-weight:900}
-.filtros{position:sticky;top:60px;z-index:30;background:rgba(11,11,13,.92);backdrop-filter:blur(8px);padding:14px 0;border-bottom:1px solid var(--bd)}
-.filtros .w{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.filtros input{flex:1;min-width:200px;background:#111115;border:1px solid var(--bd);color:var(--tx);border-radius:12px;padding:11px 14px;font-size:15px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{background:#111115;border:1px solid var(--bd);color:var(--tx);padding:9px 14px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer}
-.chip.on{background:var(--r);border-color:var(--r)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:28px 0 60px}
-.card{background:#111115;border:1px solid var(--bd);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
-.card:hover{transform:translateY(-4px);border-color:#3b3b45}
-.card .img{position:relative;aspect-ratio:1200/630;background:#000}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.45}
+header{background:#111114;color:#fff}
+header .w{display:flex;align-items:center;gap:12px;padding:14px 20px}
+header img{width:36px;height:36px;border-radius:9px}
+header h1{font-size:18px;font-weight:700}
+header small{display:block;color:#a9abb4;font-weight:400;font-size:13px}
+.w{max-width:1180px;margin:0 auto}
+.barra{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:16px 20px}
+.barra input{flex:1;min-width:200px;border:1px solid var(--bd);background:#fff;border-radius:10px;padding:10px 12px;font-size:15px}
+.chip{border:1px solid var(--bd);background:#fff;border-radius:999px;padding:8px 13px;font-size:14px;cursor:pointer;color:var(--tx)}
+.chip.on{background:#111114;color:#fff;border-color:#111114}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;padding:4px 20px 40px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card .img{aspect-ratio:1200/630;background:#000;cursor:pointer}
 .card .img img{width:100%;height:100%;object-fit:cover;display:block}
-.card .cat{position:absolute;top:10px;left:10px;background:rgba(11,11,13,.85);border:1px solid #333;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
-.card .dest{position:absolute;top:10px;right:10px;background:var(--r);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800}
-.card .c{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card h3{font-size:20px;line-height:1.2}
-.card p{color:#cfcfd6;font-size:15px}
-.card ul{list-style:none;display:grid;gap:5px;font-size:14px;color:#dcdce2}
-.card li::before{content:"✔ ";color:var(--ok);font-weight:900}
-.acesso{background:#17171c;border:1px dashed #3a3a44;border-radius:12px;padding:9px 12px;font-size:13px;color:#d6d6dc}
-.acesso b{color:#fff;font-family:ui-monospace,Menlo,Consolas,monospace}
-.bts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:6px}
-.btn{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:12px 10px;font-weight:800;font-size:14px;text-decoration:none;text-align:center;border:0;cursor:pointer}
-.bp{background:linear-gradient(90deg,#ff3b30,var(--r2));color:#fff}
-.bg{background:transparent;color:var(--tx);border:1px solid #3a3a44}
-.bw{background:var(--wa);color:#08260f;grid-column:1/-1}
-.vazio{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
-.sob{background:var(--bg2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:48px 0}
-.sob h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:22px;text-align:center}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.g4 .k{background:#111115;border:1px solid var(--bd);border-radius:16px;padding:18px}
-.g4 .k b{display:block;margin:6px 0 2px;font-size:17px}
-.g4 .k span{color:var(--mut);font-size:14px}
-.g4 .k i{font-style:normal;font-size:26px}
-.cta{text-align:center;padding:56px 0}
-.cta h2{font-size:clamp(26px,3.6vw,38px)}
-.cta p{color:var(--mut);margin:10px 0 22px;font-size:17px}
-.cta .btn{display:inline-flex;padding:16px 26px;font-size:17px}
-footer{border-top:1px solid var(--bd);padding:30px 0 40px;color:var(--mut);font-size:14px;text-align:center}
-@media (max-width:980px){.grid{grid-template-columns:1fr 1fr}.g4{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.grid{grid-template-columns:1fr}.top .wa span{display:none}.filtros{top:60px}}
+.card .c{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .cat{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.card h2{font-size:18px}
+.card p{font-size:14px;color:#3d4049}
+.acesso{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;background:#f6f7f9;border:1px solid var(--bd);border-radius:10px;padding:8px 10px}
+.acesso code{background:#fff;border:1px solid var(--bd);border-radius:6px;padding:2px 7px;font-size:13px;cursor:pointer}
+.acesso code:hover{border-color:#111114}
+details{font-size:14px}
+summary{cursor:pointer;color:var(--mut);font-weight:600}
+details ul{margin:8px 0 0 18px;color:#3d4049;display:grid;gap:4px}
+.bts{display:flex;gap:8px;margin-top:auto;padding-top:4px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;padding:10px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--bd);background:#fff;color:var(--tx);cursor:pointer}
+.btn.p{background:#111114;color:#fff;border-color:#111114}
+.btn.x{flex:0 0 auto;padding:10px 12px}
+.off{font-size:13px;color:#9a5a00;background:#fff6e5;border:1px solid #f3dfb5;border-radius:10px;padding:8px 10px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.on{display:flex}
+.modal .c{background:#fff;border-radius:18px;padding:24px;text-align:center;max-width:360px;width:100%}
+.modal h3{margin-bottom:4px}
+.modal p{color:var(--mut);font-size:14px;margin-bottom:14px}
+#qr{display:flex;justify-content:center;margin:6px 0 14px}
+#qr img,#qr canvas{width:240px!important;height:240px!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111114;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:0 20px 30px}
 </style>
 </head>
 <body>
-
-<header class="top"><div class="w">
-  <img src="catalogo/wc-192.png" alt="WC Solutions"><b>WC Solutions</b>
-  <a class="wa" id="waTopo" href="#" target="_blank" rel="noopener">💬 <span>Falar no WhatsApp</span></a>
+<header><div class="w">
+  <img src="catalogo/wc-192.png" alt="">
+  <h1>Meus Sistemas<small>Vitrine para apresentar aos clientes · WC Solutions</small></h1>
 </div></header>
 
-<section class="hero"><div class="w">
-  <span class="tag">CATÁLOGO DE SISTEMAS</span>
-  <h1>Sistemas prontos para o seu negócio, <span class="red">no celular e no computador.</span></h1>
-  <p>Toque em <b>"Testar agora"</b> e use a demonstração de verdade. Gostou? A gente entrega com o nome e a logo da sua empresa.</p>
-  <div class="selos"><span>Funciona sem internet</span><span>Instala como aplicativo</span><span>Backup dos seus dados</span><span>Personalização sob medida</span><span>Suporte pelo WhatsApp</span></div>
-</div></section>
-
-<div class="filtros"><div class="w">
-  <input id="busca" type="search" placeholder="🔎 Buscar sistema (ex.: oficina, igreja, vendas…)">
-  <div class="chips" id="chips"></div>
-</div></div>
-
-<main class="w"><div class="grid" id="grid"></div></main>
-
-<section class="sob"><div class="w">
-  <h2>Por que escolher a WC Solutions</h2>
-  <div class="g4">
-    <div class="k"><i>📱</i><b>Celular e computador</b><span>Instala como aplicativo no Android, iPhone e PC.</span></div>
-    <div class="k"><i>📶</i><b>Funciona sem internet</b><span>Os dados ficam no aparelho, com backup quando quiser.</span></div>
-    <div class="k"><i>🏷️</i><b>Com a sua marca</b><span>Nome, logo e cores do seu negócio.</span></div>
-    <div class="k"><i>🤝</i><b>Suporte de verdade</b><span>WhatsApp com quem conhece o sistema.</span></div>
+<div class="w">
+  <div class="barra">
+    <input id="busca" type="search" placeholder="🔎 Procurar sistema">
+    <div id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
   </div>
-</div></section>
+  <div class="grid" id="grid"></div>
+  <footer>Toque no código de acesso para copiar. "📱 QR" abre o sistema no celular do cliente. As demonstrações guardam os dados só no aparelho em que forem usadas.</footer>
+</div>
 
-<section class="cta"><div class="w">
-  <h2>Não achou o que procura?</h2>
-  <p>Criamos sistemas sob medida para o seu tipo de negócio.</p>
-  <a class="btn bw" id="waSob" href="#" target="_blank" rel="noopener" style="display:inline-flex">💬 Quero um sistema para o meu negócio</a>
-</div></section>
+<div class="modal" id="mQr"><div class="c">
+  <h3 id="qrTit"></h3>
+  <p>Peça para o cliente apontar a câmera do celular</p>
+  <div id="qr"></div>
+  <button class="btn" onclick="document.getElementById('mQr').classList.remove('on')">Fechar</button>
+</div></div>
+<div class="toast" id="toast"></div>
 
-<footer><div class="w">
-  <img src="catalogo/wc-192.png" alt="" width="40" height="40" style="border-radius:10px"><br>
-  <b style="color:#fff">WC Solutions</b> · Sistemas para o seu negócio<br>
-  WhatsApp: (11) 96606-4058 · sistemas.wc01@gmail.com<br>
-  <small>As demonstrações guardam os dados só no aparelho de quem testa.</small>
-</div></footer>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-const WHATS = '5511966064058';
-const wa = t => 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(t);
-document.getElementById('waTopo').href = wa('Olá! Vi o catálogo de sistemas da WC Solutions e quero saber mais.');
-document.getElementById('waSob').href = wa('Olá! Vi o catálogo da WC Solutions e quero um sistema para o meu negócio.');
-
-/* ===== CATÁLOGO ===== */
+/* ===== LISTA DOS SISTEMAS (edite aqui) ===== */
 const SISTEMAS = [
-  { id: 'oficina', nome: 'Sistema para Oficina Mecânica', cat: 'Negócios', img: 'oficina/og-oficina.jpg', dest: 'R$ 697',
-    desc: 'Orçamentos e ordens de serviço no WhatsApp, histórico por placa e caixa da oficina.',
-    itens: ['Orçamento e OS em PDF e WhatsApp', 'Histórico do veículo pela placa', 'Lembrete de revisão e aniversários', 'Peças, estoque, caixa e relatórios'],
-    acesso: 'Usuário <b>teste</b> · Senha <b>1234</b>', extra: { t: '🛒 Ver oferta', href: 'https://wc-desenvolvimento.github.io/Wc-solutions/oficina/' } },
-  { id: 'meu-salao', nome: 'Meu Salão', cat: 'Negócios', img: 'meu-salao/og-meusalao.jpg',
-    desc: 'Agenda, clientes e caixa para salão de beleza: cabelo, manicure, pedicure e procedimentos.',
-    itens: ['Agenda de atendimentos', 'Ficha das clientes e aniversariantes', 'Serviços e profissionais', 'Caixa, relatórios e PIN'],
-    acesso: 'Primeiro acesso: crie o nome do salão, o usuário e a senha na hora.' },
-  { id: null, nome: 'Financeiro para Restaurante', cat: 'Negócios', img: 'catalogo/og-cantinho-caseiro.jpg',
-    desc: 'Controle de entradas, saídas e caixa do restaurante, no celular e no computador (sistema em uso no Cantinho Caseiro).',
-    itens: ['Entradas e saídas por categoria', 'Caixa do dia e do mês', 'Relatórios e exportação para Excel', 'Acesso com login'],
-    acesso: 'Sistema de cliente em uso: demonstração feita ao vivo, por vídeo chamada.' },
-  { id: 'igreja', nome: 'Igreja CRM', cat: 'Igrejas', img: 'igreja/og-igreja-crm.jpg',
-    desc: 'Gestão de membros, colaboradores, aniversariantes, finanças e agenda da igreja.',
-    itens: ['Cadastro de membros e colaboradores', 'Aniversariantes do mês', 'Financeiro protegido por senha', 'Agenda e relatórios'],
-    acesso: 'Usuário <b>igreja@crm</b> · Senha <b>123456</b>' },
-  { id: 'palavra-divina', nome: 'Palavra Divina', cat: 'Igrejas', img: 'palavra-divina/og-palavra-divina.jpg',
-    desc: 'Ferramentas para pregadores: Bíblia, esboços de pregação, dicionário bíblico e mais.',
-    itens: ['Bíblia no aparelho', 'Esboços prontos e em branco', 'Dicionário e glossário bíblico', 'Funciona sem internet'],
-    acesso: 'Acesso livre, sem senha.' },
-  { id: 'wc-crm', nome: 'WC-CRM', cat: 'Vendas', img: 'wc-crm/og-wc-crm.jpg',
-    desc: 'CRM para consultores: clientes, funil de vendas, agenda, comissões e relatórios.',
-    itens: ['Funil de vendas e leads', 'Agenda e lembretes', 'Comissões e metas', 'Relatórios e exportação para Excel'],
-    acesso: 'Usuário <b>wc@crm</b> · Senha <b>123456</b>' },
-  { id: 'elo-crm', nome: 'Elo CRM (online)', cat: 'Vendas', img: 'elo-crm/og-elo-crm.jpg',
-    desc: 'CRM online para equipes de vendas: cada consultor com seu acesso e o líder vendo o time.',
-    itens: ['Equipe com hierarquia', 'Clientes e vendas da equipe', 'Funciona no celular e no PC', 'Dados na nuvem'],
-    acesso: 'Acesso criado pelo administrador. Peça uma demonstração.' },
-  { id: 'wc-vendas', nome: 'WC Vendas', cat: 'Vendas', img: 'wc-vendas/og-wc-vendas.jpg',
-    desc: 'Para quem vende serviços ou sistemas: orçamentos, pedidos, termos de uso, vendas e licenças.',
-    itens: ['Orçamento PF e PJ em PDF', 'Pedidos com numeração própria', 'Termos de uso e cláusulas prontas', 'Vendas, caixa e mensalidades'],
-    acesso: 'Usuário <b>teste</b> · Senha <b>1234</b> (se pedir login)' },
-  { id: 'masterdriver360', nome: 'MasterDriver360', cat: 'Empresas', img: 'masterdriver360/og-masterdriver360.jpg',
-    desc: 'Para instrutores de motoristas: vistorias, avaliações, NR12, treinamentos e relatórios na hora.',
-    itens: ['Treinamento teórico e prático', 'Checklists e NR12 por modelo', 'Operação assistida', 'Relatórios em PDF'],
-    acesso: 'Usuário <b>teste</b> · Senha <b>1234</b>' },
-  { id: 'venda-do-terreno', nome: 'Controle de Recebíveis', cat: 'Finanças', img: 'venda-do-terreno/og-venda-do-terreno.jpg',
-    desc: 'Controle das parcelas, recebimentos e comprovantes de uma venda parcelada (imóvel, terreno, carro).',
-    itens: ['Parcelas, sinal e balão', 'Atrasos, multa e juros', 'Comprovantes guardados no aparelho', 'Resumo do que falta receber'],
-    acesso: 'Usuário <b>teste</b> · Senha <b>1234</b> (dados de exemplo)' },
-  { id: 'amigos-do-bilhar', nome: 'Amigos do Bilhar', cat: 'Lazer', img: 'amigos-do-bilhar/og-amigos-do-bilhar.jpg',
-    desc: 'Campeonatos de sinuca e bilhar com pontos corridos, mata-mata, tabela e classificação.',
-    itens: ['Cadastro de jogadores', 'Pontos corridos e mata-mata', 'Tabela e classificação automática', 'Backup dos campeonatos'],
-    acesso: 'Acesso livre, sem senha.' },
-  { id: 'turma-da-ana', nome: 'Turma da Ana', cat: 'Infantil', img: 'turma-da-ana/og-turma-da-ana.jpg',
-    desc: 'App infantil para aprender brincando: colorir, letrinhas e joguinhos com a Ana e os Bolelecos.',
-    itens: ['Colorir e adesivos', 'Alfabetização', 'Jogos e mundinhos', 'Seguro para crianças, sem anúncios'],
-    acesso: 'Acesso livre, sem senha.' },
-  { id: 'turma-do-thur', nome: 'Turma do Thur', cat: 'Infantil', img: 'turma-do-thur/og-turma-do-thur.jpg',
-    desc: 'App infantil com o Thur e os Bolelecos: colorir, histórias, letrinhas e joguinhos.',
-    itens: ['Colorir e adesivos', 'Histórias', 'Jogos e mundinhos', 'Seguro para crianças, sem anúncios'],
-    acesso: 'Acesso livre, sem senha.' }
+  { id: 'oficina', nome: 'Sistema Oficina', cat: 'Negócios', img: 'oficina/og-oficina.jpg', desc: 'Orçamento e OS no WhatsApp, histórico por placa, revisões, estoque, caixa e relatórios.', acesso: [['Usuário', 'teste'], ['Senha', '1234']], preco: 'R$ 697 · página de vendas', precoLink: 'https://wc-desenvolvimento.github.io/Wc-solutions/oficina/',
+    mostrar: ['Fazer um orçamento escolhendo peças do catálogo', 'Enviar o orçamento pelo WhatsApp', 'Buscar um carro pela placa e ver o histórico', 'Lembrete de revisão e aniversariantes', 'Caixa e relatório do mês'] },
+  { id: 'meu-salao', nome: 'Meu Salão', cat: 'Negócios', img: 'meu-salao/og-meusalao.jpg', desc: 'Agenda, clientes, serviços (cabelo, manicure, pedicure), aniversariantes e caixa.', acesso: [['Primeiro acesso', 'criar na hora']],
+    mostrar: ['Criar o salão no primeiro acesso com o nome do cliente', 'Agendar um atendimento', 'Ficha da cliente e aniversariantes', 'Caixa e PIN de segurança'] },
+  { id: null, nome: 'Financeiro Restaurante', cat: 'Negócios', img: 'catalogo/og-cantinho-caseiro.jpg', desc: 'Entradas, saídas e caixa do restaurante (sistema do Cantinho Caseiro, com banco de dados online).', semDemo: 'Sem demonstração aqui: é o sistema real de um cliente. Mostre por vídeo ou prints.',
+    mostrar: ['Lançar entrada e saída', 'Caixa do dia', 'Relatório por categoria'] },
+  { id: 'igreja', nome: 'Igreja CRM', cat: 'Igrejas', img: 'igreja/og-igreja-crm.jpg', desc: 'Membros, colaboradores, aniversariantes, financeiro protegido e agenda.', acesso: [['Usuário', 'igreja@crm'], ['Senha', '123456']],
+    mostrar: ['Cadastro de membro', 'Aniversariantes do mês', 'Financeiro com senha separada', 'Agenda da igreja'] },
+  { id: 'palavra-divina', nome: 'Palavra Divina', cat: 'Igrejas', img: 'palavra-divina/og-palavra-divina.jpg', desc: 'Para pregadores: Bíblia, esboços, dicionário bíblico e ferramentas.', acesso: [['Acesso', 'livre']],
+    mostrar: ['Criar um esboço a partir de modelo', 'Abrir a Bíblia sem internet', 'Dicionário bíblico'] },
+  { id: 'wc-crm', nome: 'WC-CRM', cat: 'Vendas', img: 'wc-crm/og-wc-crm.jpg', desc: 'CRM de consultor: leads, funil, agenda, comissões, metas e relatórios.', acesso: [['Usuário', 'wc@crm'], ['Senha', '123456']],
+    mostrar: ['Cadastrar um lead e mover no funil', 'Agenda e lembretes', 'Comissões e metas', 'Exportar relatório'] },
+  { id: 'elo-crm', nome: 'Elo CRM (online)', cat: 'Vendas', img: 'elo-crm/og-elo-crm.jpg', desc: 'CRM online para equipes, com hierarquia e dados na nuvem.', acesso: [['Acesso', 'sua conta']],
+    mostrar: ['Equipe e hierarquia', 'Líder vendo os resultados do time', 'Mesmo acesso no celular e no PC'] },
+  { id: 'wc-vendas', nome: 'WC Vendas', cat: 'Vendas', img: 'wc-vendas/og-wc-vendas.jpg', desc: 'Orçamentos PF/PJ em PDF, pedidos, termos de uso, vendas, licenças e mensalidades.', acesso: [['Usuário', 'teste'], ['Senha', '1234']],
+    mostrar: ['Montar um orçamento com produtos e desconto', 'Gerar o PDF do orçamento', 'Transformar em pedido e finalizar a venda'] },
+  { id: 'masterdriver360', nome: 'MasterDriver360', cat: 'Empresas', img: 'masterdriver360/og-masterdriver360.jpg', desc: 'Instrutor de motoristas: vistorias, NR12, treinamentos, operação assistida e relatórios.', acesso: [['Usuário', 'teste'], ['Senha', '1234'], ['PIN', '1234']],
+    mostrar: ['Registrar um treinamento', 'Checklist / NR12', 'Gerar relatório em PDF'] },
+  { id: 'venda-do-terreno', nome: 'Controle de Recebíveis', cat: 'Finanças', img: 'venda-do-terreno/og-venda-do-terreno.jpg', desc: 'Parcelas, sinal, balão, atrasos e comprovantes de uma venda parcelada (dados de exemplo).', acesso: [['Usuário', 'teste'], ['Senha', '1234']],
+    mostrar: ['Resumo do que já entrou e do que falta', 'Registrar um recebimento com comprovante', 'Parcelas em atraso com multa e juros'] },
+  { id: 'amigos-do-bilhar', nome: 'Amigos do Bilhar', cat: 'Lazer', img: 'amigos-do-bilhar/og-amigos-do-bilhar.jpg', desc: 'Campeonatos de sinuca: pontos corridos, mata-mata, tabela e classificação.', acesso: [['Acesso', 'livre']],
+    mostrar: ['Cadastrar jogadores', 'Criar campeonato de pontos corridos', 'Lançar resultado e ver a classificação'] },
+  { id: 'turma-da-ana', nome: 'Turma da Ana', cat: 'Infantil', img: 'turma-da-ana/og-turma-da-ana.jpg', desc: 'App infantil: colorir, letrinhas, joguinhos e mundinhos com a Ana e os Bolelecos.', acesso: [['Acesso', 'livre']],
+    mostrar: ['Colorir', 'Letrinhas', 'Um joguinho'] },
+  { id: 'turma-do-thur', nome: 'Turma do Thur', cat: 'Infantil', img: 'turma-do-thur/og-turma-do-thur.jpg', desc: 'App infantil: colorir, histórias, letrinhas e joguinhos com o Thur e os Bolelecos.', acesso: [['Acesso', 'livre']],
+    mostrar: ['Colorir', 'Histórias', 'Um joguinho'] }
 ];
-/* ==================== */
+/* ========================================== */
 
+const base = location.href.replace(/[#?].*$/, '').replace(/index\.html$/, '');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const cats = ['Todos', ...new Set(SISTEMAS.map(s => s.cat))];
+const grid = document.getElementById('grid'), busca = document.getElementById('busca'), chips = document.getElementById('chips');
 let cat = 'Todos';
-const chips = document.getElementById('chips'), grid = document.getElementById('grid'), busca = document.getElementById('busca');
+const cats = ['Todos', ...new Set(SISTEMAS.map(s => s.cat))];
 chips.innerHTML = cats.map(c => `<button class="chip${c === cat ? ' on' : ''}" data-c="${c}">${c}</button>`).join('');
 chips.onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; cat = b.dataset.c; chips.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); pintar(); };
 busca.oninput = pintar;
 
-function card(s) {
-  const testar = s.id ? `<a class="btn bp" href="${s.id}/" target="_blank" rel="noopener">▶ Testar agora</a><a class="btn bg" href="${s.id}/?instalar" target="_blank" rel="noopener">📲 Instalar</a>`
-    : `<a class="btn bp" href="${wa('Olá! Quero ver uma demonstração do ' + s.nome + '.')}" target="_blank" rel="noopener" style="grid-column:1/-1">🎥 Pedir demonstração ao vivo</a>`;
-  const extra = s.extra ? `<a class="btn bg" href="${s.extra.href}" target="_blank" rel="noopener" style="grid-column:1/-1">${s.extra.t}</a>` : '';
+function card(s, i) {
+  const url = s.id ? base + s.id + '/' : '';
+  const acesso = s.acesso ? `<div class="acesso">🔑 ${s.acesso.map(([k, v]) => `${esc(k)}: <code data-copiar="${esc(v)}">${esc(v)}</code>`).join(' ')}</div>` : '';
+  const bts = s.id
+    ? `<div class="bts"><a class="btn p" href="${url}" target="_blank" rel="noopener">▶ Abrir</a><button class="btn x" data-qr="${i}" title="Abrir no celular do cliente">📱 QR</button><button class="btn x" data-link="${i}" title="Copiar link para enviar">🔗</button></div>`
+    : `<div class="off">⚠️ ${esc(s.semDemo)}</div>`;
   return `<article class="card">
-    <div class="img"><img src="${s.img}" alt="${esc(s.nome)}" loading="lazy"><span class="cat">${esc(s.cat)}</span>${s.dest ? `<span class="dest">${esc(s.dest)}</span>` : ''}</div>
-    <div class="c"><h3>${esc(s.nome)}</h3><p>${esc(s.desc)}</p>
-      <ul>${s.itens.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
-      <div class="acesso">🔑 ${s.acesso}</div>
-      <div class="bts">${testar}${extra}<a class="btn bw" href="${wa('Olá! Vi o catálogo e tenho interesse no ' + s.nome + '.')}" target="_blank" rel="noopener">💬 Quero este sistema</a></div>
-    </div></article>`;
+    <div class="img" ${s.id ? `data-abrir="${url}"` : ''}><img src="${s.img}" alt="" loading="lazy"></div>
+    <div class="c"><span class="cat">${esc(s.cat)}</span><h2>${esc(s.nome)}</h2><p>${esc(s.desc)}</p>${acesso}
+      ${s.preco ? `<a href="${s.precoLink}" target="_blank" rel="noopener" style="font-size:13px;color:var(--r);font-weight:700">💲 ${esc(s.preco)}</a>` : ''}
+      <details><summary>O que mostrar na apresentação</summary><ul>${s.mostrar.map(m => `<li>${esc(m)}</li>`).join('')}</ul></details>
+      ${bts}</div></article>`;
 }
 function pintar() {
   const q = norm(busca.value.trim());
-  const l = SISTEMAS.filter(s => (cat === 'Todos' || s.cat === cat) && (!q || norm([s.nome, s.cat, s.desc, ...s.itens].join(' ')).includes(q)));
-  grid.innerHTML = l.map(card).join('') || '<div class="vazio">Nenhum sistema encontrado. <a href="' + wa('Olá! Procuro um sistema para: ' + busca.value) + '" target="_blank">Fale com a gente</a> que fazemos sob medida.</div>';
+  grid.innerHTML = SISTEMAS.map((s, i) => [s, i]).filter(([s]) => (cat === 'Todos' || s.cat === cat) && (!q || norm(s.nome + ' ' + s.cat + ' ' + s.desc).includes(q))).map(([s, i]) => card(s, i)).join('') || '<p style="color:var(--mut)">Nenhum sistema encontrado.</p>';
 }
+function toast(t) { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1600); }
+async function copiar(t, msg) { try { await navigator.clipboard.writeText(t); toast(msg || 'Copiado'); } catch (e) { prompt('Copie:', t); } }
+grid.onclick = e => {
+  const c = e.target.closest('[data-copiar]'); if (c) return copiar(c.dataset.copiar, 'Copiado: ' + c.dataset.copiar);
+  const a = e.target.closest('[data-abrir]'); if (a) return window.open(a.dataset.abrir, '_blank');
+  const l = e.target.closest('[data-link]'); if (l) { const s = SISTEMAS[l.dataset.link]; return copiar(base + s.id + '/', 'Link do ' + s.nome + ' copiado'); }
+  const q = e.target.closest('[data-qr]');
+  if (q) {
+    const s = SISTEMAS[q.dataset.qr], box = document.getElementById('qr');
+    document.getElementById('qrTit').textContent = s.nome; box.innerHTML = '';
+    if (window.QRCode) new QRCode(box, { text: base + s.id + '/', width: 240, height: 240 });
+    else box.textContent = base + s.id + '/';
+    document.getElementById('mQr').classList.add('on');
+  }
+};
 pintar();
 </script>
 </body>
