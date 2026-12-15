@@ -1,0 +1,2610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0d1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title id="htmlTitle">Igreja CRM | Gestão da Igreja</title>
+<meta name="description" content="Membros, aniversariantes, finanças e relatórios da igreja em um só lugar.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WC Desenvolvimento de Software">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Igreja CRM | WC Desenvolvimento de Software">
+<meta property="og:description" content="Membros, aniversariantes, finanças e relatórios da igreja em um só lugar.">
+<meta property="og:url" content="https://wc-desenvolvimento.github.io/Demos/igreja/">
+<meta property="og:image" content="https://wc-desenvolvimento.github.io/Demos/igreja/og-igreja-crm.jpg?v=2">
+<meta property="og:image:secure_url" content="https://wc-desenvolvimento.github.io/Demos/igreja/og-igreja-crm.jpg?v=2">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wc-desenvolvimento.github.io/Demos/igreja/og-igreja-crm.jpg?v=2">
+<script id="wc-instalar">
+/* Tela "Instalar app" — aparece quando o link é aberto com ?instalar (botão do e-mail) */
+(function () {
+  var NOME = "Igreja CRM", ICONE = "icon-192.png", COR = "#7c3aed";
+  var q = new URLSearchParams(location.search);
+  if (!q.has('instalar')) return;
+  var instalado = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+  if (instalado) return;
+  var dp = null, caixa = null;
+  var ua = navigator.userAgent;
+  var ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /android/i.test(ua);
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); dp = e; desenha(); });
+  window.addEventListener('appinstalled', function () { dp = null; desenha('ok'); });
+
+  function fechar() {
+    if (caixa) caixa.remove();
+    try { q.delete('instalar'); var s = q.toString(); history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash); } catch (e) {}
+  }
+  function passos(lista) { return '<ol class="wci-ol">' + lista.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ol>'; }
+  function desenha(estado) {
+    if (!caixa) return;
+    var corpo;
+    if (estado === 'ok') {
+      corpo = '<p class="wci-p"><b>Pronto, app instalado!</b><br>Procure o ícone do ' + NOME + ' na tela inicial do celular ou na área de trabalho do computador.</p>' +
+              '<button class="wci-bt" data-f>Continuar</button>';
+    } else if (dp) {
+      corpo = '<p class="wci-p">Instale o app para abrir com um toque, direto da tela inicial, como qualquer aplicativo.</p>' +
+              '<button class="wci-bt" data-i>📲 Instalar agora</button>';
+    } else if (ios) {
+      corpo = '<p class="wci-p">No iPhone a instalação é feita pelo Safari, em 3 toques:</p>' +
+              passos(['Toque no botão <b>Compartilhar</b> <span class="wci-ic">⬆︎</span> na barra do Safari', 'Role e toque em <b>Adicionar à Tela de Início</b>', 'Toque em <b>Adicionar</b>']) +
+              '<p class="wci-obs">Abriu dentro do Gmail ou de outro app? Primeiro abra o link no <b>Safari</b>.</p>';
+    } else if (android) {
+      corpo = '<p class="wci-p">Para instalar no celular:</p>' +
+              passos(['Toque no menu <b>⋮</b> do Chrome (canto de cima)', 'Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>', 'Confirme em <b>Instalar</b>']) +
+              '<p class="wci-obs">Abriu dentro do Gmail? Toque em <b>⋮</b> e depois em <b>Abrir no Chrome</b>.</p>';
+    } else {
+      corpo = '<p class="wci-p">Para instalar no computador (Chrome ou Edge):</p>' +
+              passos(['Clique no ícone de <b>instalar</b> <span class="wci-ic">⊕</span> no fim da barra de endereço', 'ou abra o menu <b>⋮</b> e clique em <b>Instalar ' + NOME + '</b>']);
+    }
+    caixa.querySelector('.wci-corpo').innerHTML = corpo;
+    var bi = caixa.querySelector('[data-i]');
+    if (bi) bi.onclick = function () { dp.prompt(); dp.userChoice.then(function (r) { if (r.outcome === 'accepted') desenha('ok'); }); };
+    var bf = caixa.querySelector('[data-f]');
+    if (bf) bf.onclick = fechar;
+  }
+  function monta() {
+    var st = document.createElement('style');
+    st.textContent = '#wci{position:fixed;inset:0;z-index:2147483647;background:rgba(8,8,10,.86);display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
+      '#wci .wci-box{background:#fff;color:#1d1d1f;border-radius:22px;max-width:400px;width:100%;padding:26px 22px 18px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4);border-top:6px solid #e10600}' +
+      '#wci img{width:84px;height:84px;border-radius:20px;box-shadow:0 6px 16px rgba(0,0,0,.2)}' +
+      '#wci h2{margin:14px 0 6px;font-size:21px;line-height:1.25}' +
+      '#wci .wci-p{margin:0 0 14px;font-size:15px;line-height:1.45;color:#444}' +
+      '#wci .wci-ol{text-align:left;margin:0 0 12px;padding-left:22px;font-size:15px;line-height:1.5;color:#222}#wci .wci-ol li{margin-bottom:6px}' +
+      '#wci .wci-obs{font-size:13px;color:#777;margin:0 0 12px}#wci .wci-ic{display:inline-block;border:1px solid #ccc;border-radius:6px;padding:0 5px}' +
+      '#wci .wci-bt{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:700;color:#fff;background:' + COR + ';cursor:pointer;margin-bottom:8px}' +
+      '#wci .wci-nao{background:none;border:0;color:#777;font-size:14px;padding:8px;cursor:pointer;text-decoration:underline}' +
+      '#wci .wci-wc{margin-top:10px;font-size:11px;color:#999;letter-spacing:.3px}';
+    document.head.appendChild(st);
+    caixa = document.createElement('div');
+    caixa.id = 'wci';
+    caixa.innerHTML = '<div class="wci-box"><img src="' + ICONE + '" alt=""><h2>Instalar o ' + NOME + '</h2><div class="wci-corpo"></div>' +
+      '<button class="wci-nao" data-f2>Agora não, usar no navegador</button><div class="wci-wc">WC · Desenvolvimento de Software</div></div>';
+    document.body.appendChild(caixa);
+    caixa.querySelector('[data-f2]').onclick = fechar;
+    desenha();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', monta); else monta();
+})();
+</script>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='115' fill='%230d1117' stroke='%237c3aed' stroke-width='28'/><text x='50%' y='53%' font-size='190' font-weight='900' fill='%23ffffff' text-anchor='middle' dominant-baseline='central' font-family='sans-serif'>✝</text></svg>">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Igreja CRM">
+<meta name="application-name" content="Igreja CRM">
+<meta name="msapplication-TileColor" content="#0d1117">
+<link rel="manifest" href="manifest.json">
+
+<style>
+:root {
+  --red: #7c3aed;
+  --dark: #0d1117;
+  --sidebar: #161b22;
+  --muted: #64748b;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --line: #e2e8f0;
+  --green: #16a34a;
+  --blue: #2563eb;
+  --purple: #7c3aed;
+  --gray: #64748b;
+  --gold: #d97706;
+  --orange: #ea580c;
+  --yellow: #ca8a04;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: #0f172a; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; border: 0; }
+.app { display: flex; min-height: 100vh; }
+
+.sidebar { width: 260px; background: var(--sidebar); color: white; padding: 20px 14px; position: fixed; inset: 0 auto 0 0; overflow-y: auto; display: flex; flex-direction: column; z-index: 30; border-right: 1px solid #30363d; }
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding: 0 6px; }
+.brand-badge { width: 46px; height: 46px; background: #0d1117; border: 2px solid var(--red); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; line-height: 1; overflow: hidden; flex-shrink: 0; }
+.brand-badge .t1 { color: #fff; font-size: 20px; }
+.brand-badge .t2 { color: var(--red); font-size: 9px; }
+.brand-info h2 { font-size: 15px; margin: 0; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-info span { font-size: 11px; color: var(--muted); }
+
+.user-pill { background: #0d1117; border: 1px solid #30363d; padding: 9px 10px; border-radius: 8px; margin-bottom: 14px; font-size: 11.5px; display: flex; align-items: center; gap: 10px; }
+.user-avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--red); background: #1e293b; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; color: #fff; }
+
+.nav { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.nav button { background: transparent; color: #c9d1d9; text-align: left; padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; transition: 0.15s; }
+.nav-icon { display: inline-flex; flex-shrink: 0; }
+.nav-icon .icon-svg { display: block; }
+.mobile-nav .nav-icon { margin-bottom: 2px; }
+.icon-svg { vertical-align: middle; }
+.nav button.active, .nav button:hover { background: var(--red); color: #fff; }
+
+.sidebar-footer { border-top: 1px solid #30363d; padding-top: 14px; margin-top: 10px; }
+.goal { padding: 10px 12px; border: 1px solid #30363d; border-radius: 10px; background: #0d1117; margin-bottom: 12px; }
+.goal small { color: #8b949e; font-weight: 600; font-size: 11px; }
+.goal b { font-size: 18px; display: block; margin: 2px 0; }
+
+.main { margin-left: 260px; width: calc(100% - 260px); padding: 24px; min-height: 100vh; }
+.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+.page { display: none; }
+.page.active { display: block; }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.kpi, .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+.kpi small { color: var(--muted); font-weight: 700; font-size: 11px; text-transform: uppercase; }
+.kpi strong { display: block; font-size: 26px; margin-top: 4px; font-weight: 800; }
+
+.grid2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+
+.btn { padding: 9px 13px; border-radius: 8px; background: #e2e8f0; font-weight: 700; font-size: 13px; transition: 0.15s; display: inline-flex; align-items: center; gap: 6px; }
+.btn.primary { background: var(--red); color: white; }
+.btn.green { background: var(--green); color: white; }
+.btn.danger { background: #fee2e2; color: #b91c1c; }
+.btn.purple { background: #ede9fe; color: var(--purple); }
+.btn.blue { background: var(--blue); color: white; }
+.btn.gold { background: #fef3c7; color: #b45309; }
+.btn.gray { background: #f1f5f9; color: #475569; }
+
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.between { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); font-size: 13px; }
+th { color: var(--muted); font-weight: 700; }
+
+input, select, textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; margin-top: 4px; }
+.field { margin-bottom: 12px; }
+.field label { font-size: 12px; font-weight: 700; color: #334155; }
+
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 250; }
+.modal.show { display: flex; }
+.modalbox { background: white; border-radius: 14px; max-width: 850px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 22px; }
+
+.badge { display: inline-block; padding: 4px 8px; border-radius: 99px; font-size: 11px; font-weight: 800; }
+.b-red { background: #fee2e2; color: #b91c1c; }
+.b-green { background: #dcfce7; color: #166534; }
+.b-orange { background: #ffedd5; color: #9a3412; }
+.b-yellow { background: #fef9c3; color: #854d0e; }
+.b-blue { background: #dbeafe; color: #1d4ed8; }
+.b-purple { background: #ede9fe; color: #6d28d9; }
+.b-cyan { background: #cffafe; color: #0e7490; }
+.b-gray { background: #f1f5f9; color: #475569; }
+.b-gold { background: #fef3c7; color: #b45309; }
+
+.tab-pills { display: flex; gap: 8px; border-bottom: 2px solid var(--line); padding-bottom: 8px; margin-bottom: 16px; overflow-x: auto; }
+.tab-pill { background: #f1f5f9; color: #475569; border-radius: 8px; padding: 8px 14px; font-weight: 700; font-size: 13px; border: 0; }
+.tab-pill.active { background: var(--red); color: white; }
+.subpage { display: none; }
+.subpage.active { display: block; }
+
+.notif-btn { position: relative; background: #f1f5f9; border-radius: 10px; padding: 8px 12px; font-size: 16px; display: flex; align-items: center; cursor: pointer; }
+.notif-badge { position: absolute; top: -4px; right: -4px; background: var(--red); color: #fff; border-radius: 99px; font-size: 10px; font-weight: 800; padding: 2px 6px; }
+
+.cloud-status { font-size: 11px; padding: 3px 8px; border-radius: 6px; background: #dcfce7; color: #166534; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+
+.auth-screen { position: fixed; inset: 0; background: #0d1117; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.auth-box { background: #161b22; border: 1px solid #30363d; border-radius: 16px; max-width: 400px; width: 100%; padding: 28px; color: #fff; }
+#eloToastBox { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 9999; background: #1f2937; color: #fff; padding: 12px 18px; border-radius: 10px; font-size: 14px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,.25); display: none; max-width: 90vw; }
+.mobile-nav { display: none; position: fixed; bottom: 0; inset-inline: 0; background: #0d1117; padding: 8px 4px; z-index: 40; border-top: 1px solid #30363d; justify-content: space-around; overflow-x: auto; gap: 2px; }
+.mobile-nav button { background: transparent; color: #8b949e; font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px; flex-shrink: 0; min-width: 46px; }
+.mobile-nav button.active { color: var(--red); }
+
+.pill-status { display:inline-block;padding:3px 9px;border-radius:99px;font-size:10.5px;font-weight:800; }
+.st-ativo { background:#dcfce7;color:#166534; }
+.st-afastado { background:#fef9c3;color:#854d0e; }
+.st-transferido { background:#dbeafe;color:#1d4ed8; }
+.st-desligado { background:#f1f5f9;color:#64748b; }
+
+.calendar-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; background: #f1f5f9; padding: 10px 14px; border-radius: 8px; flex-wrap: wrap; gap: 8px; }
+.calendar { display: grid; grid-template-columns: repeat(7, 1fr); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.day { min-height: 95px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 6px; font-size: 12px; background: #fff; position: relative; cursor: pointer; }
+.day:hover { background: #faf5ff; }
+.day:nth-child(7n) { border-right: 0; }
+.dow { background: #f1f5f9; min-height: auto; font-weight: 800; color: var(--muted); text-align: center; padding: 8px 0; cursor: default; }
+.dow:hover { background: #f1f5f9; }
+.day.current-today { background: #f5f3ff; }
+.day.current-today b { color: var(--red); background: #ede9fe; padding: 2px 6px; border-radius: 4px; }
+.event-item { font-size: 11px; margin-top: 4px; padding: 5px 7px; border-radius: 6px; font-weight: 700; cursor: pointer; transition: 0.15s; line-height: 1.3; background: #ede9fe; color: #6d28d9; }
+.event-item:hover { background: #ddd6fe; }
+.event-item.culto { background: #dbeafe; color: #1d4ed8; }
+.event-item.culto:hover { background: #bfdbfe; }
+.event-item.campanha { background: #fef3c7; color: #92400e; }
+.event-item.campanha:hover { background: #fde68a; }
+
+@media(max-width:900px){
+  .sidebar { display: none; }
+  .main { margin-left: 0; width: 100%; padding: 14px; padding-bottom: 80px; }
+  .grid2 { grid-template-columns: 1fr; }
+  .mobile-nav { display: flex; }
+  .day { min-height: 66px; font-size: 10.5px; padding: 4px; }
+}
+</style>
+</head>
+<body>
+
+<script>
+/* Trava de domínio — mesmo mecanismo já usado no CRM de consórcio. Ver ali
+   para a explicação completa do que isto faz e não faz. */
+const DOMINIO_AUTORIZADO = ''; // ex: 'sua-igreja.github.io'
+document.addEventListener('DOMContentLoaded', function verificarDominio(){
+  if (!DOMINIO_AUTORIZADO) return;
+  if (location.protocol === 'file:') return;
+  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+  if (location.hostname !== DOMINIO_AUTORIZADO) {
+    document.documentElement.innerHTML = `
+      <head><meta charset="UTF-8"><title>Acesso não autorizado</title></head>
+      <body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0d1117;color:#fff;font-family:sans-serif;text-align:center;padding:24px">
+        <div>
+          <div style="font-size:48px;margin-bottom:12px">🔒</div>
+          <h1 style="margin:0 0 8px">Cópia não autorizada</h1>
+          <p style="color:#8b949e;max-width:420px;margin:0 auto">Este sistema está licenciado para uso apenas no endereço original. Se você recebeu este arquivo de forma diferente da combinada, entre em contato com quem forneceu a licença.</p>
+        </div>
+      </body>`;
+    throw new Error('Domínio não autorizado — execução interrompida.');
+  }
+});
+</script>
+
+<div class="auth-screen" id="authScreen">
+  <div class="auth-box">
+    <div style="text-align:center;margin-bottom:24px">
+      <div class="brand-badge" id="authLogo" style="margin:0 auto 12px"><span class="t1" id="authLogoText1">✝</span></div>
+      <h2 style="margin:0" id="authTitle">Acesso Restrito</h2>
+      <div id="authAviso" style="display:none;margin-top:10px;padding:8px 10px;border-radius:8px;background:#3b2a63;color:#e9d5ff;font-size:12px;font-weight:600"></div>
+      <span style="font-size:12px;color:#8b949e">Sistema de Gestão da Igreja — Modo Local</span>
+    </div>
+    <div class="field"><label style="color:#c9d1d9">Nome de Usuário ou E-mail</label><input type="text" id="authEmail" placeholder="igreja@crm"></div>
+    <div class="field"><label style="color:#c9d1d9">Senha</label><input type="password" id="authPass" placeholder="••••••••" onkeydown="if(event.key==='Enter') handleAuth()"></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:6px">
+      <a href="javascript:void(0)" onclick="openForgotPasswordModal()" style="color:#c4b5fd;font-size:12px;text-decoration:none;font-weight:700">Esqueci a senha</a>
+    </div>
+    <button class="btn primary" id="authBtn" style="width:100%;justify-content:center;margin-top:14px" onclick="handleAuth()">🔒 Entrar</button>
+  </div>
+</div>
+<div id="eloToastBox"></div>
+
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-badge" id="appLogoBadge"><span class="t1" id="logoText1">✝</span></div>
+    <div class="brand-info"><h2 id="appBrandTitle">Minha Igreja</h2><span id="appBrandSub">Gestão Eclesiástica</span></div>
+  </div>
+
+  <div class="user-pill" onclick="abrirModalMeuPerfil()" style="cursor:pointer" title="Clique para editar seus dados">
+    <div class="user-avatar" id="sidebarAvatar">P</div>
+    <div style="flex:1;overflow:hidden">
+      <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="currentUserName">Carregando...</div>
+      <div style="font-size:10px;color:#94a3b8" id="currentUserRole">Cargo: -</div>
+    </div>
+    <a href="javascript:void(0)" onclick="event.stopPropagation();logout()" style="color:var(--red);font-size:11px;text-decoration:none;font-weight:700">Sair</a>
+  </div>
+
+  <button id="sidebarPwaInstallBtn" class="btn blue" style="display:none;width:100%;margin-bottom:10px;font-size:11.5px;justify-content:center;gap:6px" onclick="triggerPwaInstall()">💻 Instalar App</button>
+
+  <div class="nav">
+    <button class="active" onclick="show('dashboard',this)">🏠 Dashboard</button>
+    <button onclick="show('membros',this)">👥 Membros e Colaboradores</button>
+    <button onclick="show('financeiro',this)">💰 Financeiro</button>
+    <button onclick="show('agenda',this)">📅 Agenda</button>
+    <button onclick="show('biblia',this)">📖 Bíblia</button>
+    <button onclick="show('esbocos',this)">📝 Esboços e Pregações</button>
+    <button onclick="show('informacoes',this)">📢 Informações</button>
+    <button onclick="show('aniversarios',this)">🎂 Aniversariantes</button>
+    <button onclick="show('usuarios',this)">🛡️ Usuários & Permissões</button>
+    <button onclick="show('configuracoes',this)">⚙️ Configurações</button>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="goal"><small>Membros Ativos</small><b id="goalText">0</b></div>
+    <div class="row">
+      <button class="btn" style="flex:1;font-size:11px" onclick="exportData()">💾 Backup</button>
+      <button class="btn" style="flex:1;font-size:11px" onclick="document.getElementById('importFile').click()">📥 Importar</button>
+      <input type="file" id="importFile" style="display:none" onchange="importData(event)">
+    </div>
+    <div style="text-align:center;margin-top:8px;font-size:10px;color:#64748b" id="appVersionTag">Versão 2.2.0</div>
+  </div>
+</aside>
+
+<main class="main">
+<div class="top">
+  <div>
+    <h1 id="pageTitle" style="margin:0;font-size:22px">Dashboard</h1>
+    <span style="font-size:12px;color:var(--muted)">Gestão da Igreja — Membros e Colaboradores, Financeiro e Agenda</span>
+    <span class="cloud-status" id="cloudStatusBadge" style="margin-left:8px">💾 Armazenamento Local Ativo</span>
+  </div>
+  <div class="row">
+    <button id="topPwaInstallBtn" class="btn blue" style="display:none;font-size:11.5px" onclick="triggerPwaInstall()">💻 Instalar App</button>
+    <div class="notif-btn" onclick="openNotificationsModal()"><span id="notifBellIcon">🔔</span> <span class="notif-badge" id="notifBadgeCount">0</span></div>
+  </div>
+</div>
+
+<!-- ===================== DASHBOARD ===================== -->
+<section id="dashboard" class="page active">
+  <div class="card" style="margin-bottom:16px">
+    <div class="row">
+      <label style="font-size:12px;font-weight:700">Ver Dashboard por:</label>
+      <select id="dashboardPeriodoSel" onchange="toggleDashboardPeriodoPersonalizado()" style="max-width:180px">
+        <option value="dia">Hoje</option>
+        <option value="semana">Esta Semana</option>
+        <option value="mes" selected>Este Mês</option>
+        <option value="ano">Este Ano</option>
+        <option value="personalizado">Período Personalizado</option>
+      </select>
+      <span id="dashboardPersonalizadoWrap" style="display:none;align-items:center;gap:6px">
+        <input type="date" id="dashDe" onchange="renderDashboard()" style="max-width:150px"> até
+        <input type="date" id="dashAte" onchange="renderDashboard()" style="max-width:150px">
+      </span>
+      <span id="finDashAviso" style="margin-left:auto;display:inline-flex;align-items:center;gap:8px"></span>
+    </div>
+  </div>
+  <div class="kpis">
+    <div class="kpi">👥 <small>Membros Ativos</small><strong id="kMembrosAtivos">0</strong></div>
+    <div class="kpi" onclick="if(!finLiberado) finPedirSenha('dashboard')">💰 <small id="kArrecadacaoLabel">Arrecadação (Este Mês)</small><strong id="kArrecadacaoMes" style="color:var(--green)">R$ 0</strong></div>
+    <div class="kpi" onclick="if(!finLiberado) finPedirSenha('dashboard')">📉 <small id="kDespesasLabel">Despesas (Este Mês)</small><strong id="kDespesasMes" style="color:#b91c1c">R$ 0</strong></div>
+    <div class="kpi" onclick="if(!finLiberado) finPedirSenha('dashboard')">⚖️ <small id="kSaldoLabel">Saldo (Este Mês)</small><strong id="kSaldoMes">R$ 0</strong></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Membros e Colaboradores por Status</h2>
+    <div id="dashStatusBreakdown"></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2 style="margin-top:0">🎂 Aniversariantes dos Próximos 7 Dias</h2>
+    <div id="dashAniversariantesProximos"></div>
+  </div>
+</section>
+
+<!-- ===================== MEMBROS E COLABORADORES ===================== -->
+<section id="membros" class="page">
+  <div class="card" style="margin-bottom:16px">
+    <div class="between" style="flex-wrap:wrap;gap:12px">
+      <div><h2 style="margin:0">👥 Membros e Colaboradores</h2><small class="muted">Cadastro completo da igreja</small></div>
+      <div class="row">
+        <button class="btn gray" onclick="exportarMembrosExcel()">📊 Exportar para Excel</button>
+        <button class="btn primary" onclick="abrirModalMembro()">+ Novo Membro/Colaborador</button>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="row">
+      <input type="text" id="membroBusca" placeholder="Buscar por nome ou categoria..." style="max-width:260px" oninput="renderMembros()">
+      <select id="membroFiltroCategoria" onchange="renderMembros()" style="max-width:200px"><option value="all">Todas as Categorias</option></select>
+      <select id="membroFiltroStatus" onchange="renderMembros()" style="max-width:170px">
+        <option value="all">Todos os Status</option>
+        <option value="Ativo">Ativo</option>
+        <option value="Afastado">Afastado</option>
+        <option value="Transferido">Transferido</option>
+        <option value="Desligado">Desligado</option>
+      </select>
+    </div>
+  </div>
+  <div id="barraFichasSelecionadas" style="display:none;align-items:center;flex-wrap:wrap;gap:10px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:10px;padding:10px 14px;margin-bottom:12px">
+    <span><b id="fichasSelecionadasCount">0</b> ficha(s) selecionada(s)</span>
+    <button class="btn" style="font-size:12px" onclick="imprimirFichasSelecionadas()">🖨️ Imprimir Selecionadas</button>
+    <button class="btn" style="font-size:12px" onclick="exportarFichasSelecionadasPDF()">📄 Exportar em PDF</button>
+    <button class="btn gray" style="font-size:12px" onclick="limparSelecaoFichas()">✕ Limpar seleção</button>
+    <small class="muted">Saem 2 fichas por folha A4, na ordem em que você marcou.</small>
+  </div>
+  <div class="card"><div style="overflow-x:auto"><table id="tabelaMembros"></table></div></div>
+</section>
+
+<!-- ===================== FINANCEIRO ===================== -->
+<section id="financeiro" class="page">
+  <div class="card" style="margin-bottom:16px">
+    <div class="between" style="flex-wrap:wrap;gap:12px">
+      <div><h2 style="margin:0">💰 Financeiro</h2><small class="muted">Dízimos, ofertas, campanhas e despesas — organizados por culto</small></div>
+      <div class="row">
+        <button class="btn green" onclick="abrirModalFinanceiro('entrada')">+ Lançar Entrada</button>
+        <button class="btn danger" onclick="abrirModalFinanceiro('saida')">+ Lançar Saída</button>
+        <button class="btn" onclick="finBloquearAgora()" title="Fecha o Financeiro e volta a pedir a senha">🔒 Bloquear</button>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="row">
+      <label style="font-size:12px;font-weight:700">Resumo do topo — ver por:</label>
+      <select id="finPeriodoTopoSel" onchange="toggleFinPeriodoTopoPersonalizado()" style="max-width:180px">
+        <option value="dia">Hoje</option>
+        <option value="semana">Esta Semana</option>
+        <option value="mes" selected>Este Mês</option>
+        <option value="ano">Este Ano</option>
+        <option value="personalizado">Período Personalizado</option>
+      </select>
+      <span id="finTopoPersonalizadoWrap" style="display:none;align-items:center;gap:6px">
+        <input type="date" id="finTopoDe" onchange="renderFinanceiro()" style="max-width:150px"> até
+        <input type="date" id="finTopoAte" onchange="renderFinanceiro()" style="max-width:150px">
+      </span>
+    </div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><small id="finEntradasLabel">Entradas (Este Mês)</small><strong id="finEntradasMes" style="color:var(--green)">R$ 0</strong></div>
+    <div class="kpi"><small id="finSaidasLabel">Saídas (Este Mês)</small><strong id="finSaidasMes" style="color:#b91c1c">R$ 0</strong></div>
+    <div class="kpi"><small id="finSaldoLabel">Saldo (Este Mês)</small><strong id="finSaldoMes">R$ 0</strong></div>
+    <div class="kpi"><small>Saldo Total Acumulado</small><strong id="finSaldoTotal">R$ 0</strong></div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="between" style="flex-wrap:wrap;gap:12px">
+      <div><h2 style="margin:0;font-size:16px">⛪ Cultos Cadastrados</h2><small class="muted">Cadastre os cultos fixos da igreja para que as entradas somem automaticamente por culto</small></div>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <button class="btn green" onclick="abrirLancamentoOfertasDia()">💰 Lançar Ofertas do Dia</button>
+        <button class="btn" onclick="restaurarCultosPadrao()">↺ Cultos padrão</button>
+        <button class="btn primary" onclick="abrirModalCulto()">+ Novo Culto</button>
+      </div>
+    </div>
+    <div id="listaCultos" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <h2 style="margin-top:0;font-size:16px">📊 Resumo de Arrecadação por Culto</h2>
+    <div style="overflow-x:auto" id="resumoCultos"></div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="row" style="flex-wrap:wrap;gap:8px">
+      <label style="font-size:12px;font-weight:700">Período:</label>
+      <select id="finFiltroTipo" onchange="atualizarFiltroFinanceiroTipo()" style="max-width:170px">
+        <option value="todos">Ver Tudo</option>
+        <option value="dia">Dia</option>
+        <option value="semana">Semana</option>
+        <option value="mes" selected>Mês</option>
+        <option value="ano">Ano</option>
+        <option value="personalizado">Período Personalizado</option>
+      </select>
+      <input type="date" id="finFiltroDia" onchange="renderFinanceiro()" style="max-width:150px;display:none">
+      <input type="date" id="finFiltroSemana" onchange="renderFinanceiro()" style="max-width:150px;display:none" title="Escolha qualquer dia dentro da semana desejada">
+      <input type="month" id="finFiltroMes" onchange="renderFinanceiro()" style="max-width:160px">
+      <select id="finFiltroAno" onchange="renderFinanceiro()" style="max-width:110px;display:none"></select>
+      <span id="finFiltroPersonalizadoWrap" style="display:none;align-items:center;gap:6px">
+        <input type="date" id="finFiltroDe" onchange="renderFinanceiro()" style="max-width:150px"> até
+        <input type="date" id="finFiltroAte" onchange="renderFinanceiro()" style="max-width:150px">
+      </span>
+      <label style="font-size:12px;font-weight:700">Categoria:</label>
+      <select id="finFiltroCategoria" onchange="renderFinanceiro()" style="max-width:200px"><option value="all">Todas</option></select>
+      <label style="font-size:12px;font-weight:700">Culto:</label>
+      <select id="finFiltroCulto" onchange="renderFinanceiro()" style="max-width:200px"><option value="all">Todos</option></select>
+      <button class="btn primary" onclick="imprimirRelatorioFinanceiro()">🖨️ Imprimir Relatório</button>
+    </div>
+  </div>
+  <div class="card"><div style="overflow-x:auto"><table id="tabelaFinanceiro"></table></div></div>
+</section>
+
+<!-- ===================== AGENDA ===================== -->
+<section id="agenda" class="page">
+  <div class="card" style="margin-bottom:16px">
+    <div class="between" style="flex-wrap:wrap;gap:12px">
+      <div><h2 style="margin:0">📅 Agenda</h2><small class="muted">Cultos, eventos e lembretes — clique em um dia do calendário para agendar</small></div>
+      <button class="btn primary" onclick="abrirModalEvento()">+ Novo Evento</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="calendar-header">
+      <div class="row">
+        <button class="btn" onclick="prevMonth()">◀</button>
+        <button class="btn" onclick="goToToday()">Hoje</button>
+        <button class="btn" onclick="nextMonth()">▶</button>
+      </div>
+      <h3 id="currentMonthYear" style="margin:0;font-size:16px;color:#1e293b"></h3>
+    </div>
+    <div class="calendar" id="calendar"></div>
+  </div>
+</section>
+
+<!-- ===================== BÍBLIA ===================== -->
+<section id="biblia" class="page">
+  <div class="card" style="margin-bottom:16px">
+    <h2 style="margin:0">📖 Bíblia</h2>
+    <small class="muted">Escolha a versão, o livro e o capítulo — o leitor oficial e gratuito abre em uma nova aba (é necessário estar com internet nesse momento).</small>
+  </div>
+  <div class="card">
+    <div class="tab-pills">
+      <button class="tab-pill biblia-tab-pill active" data-v="ARC" onclick="selecionarVersaoBiblia('ARC')">ARC — Almeida Revista e Corrigida</button>
+      <button class="tab-pill biblia-tab-pill" data-v="NTLH" onclick="selecionarVersaoBiblia('NTLH')">NTLH — Linguagem de Hoje</button>
+      <button class="tab-pill biblia-tab-pill" data-v="NVT" onclick="selecionarVersaoBiblia('NVT')">NVT — Nova Versão Transformadora</button>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Livro</label><select id="bibliaLivro"></select></div>
+      <div class="field"><label>Capítulo</label><input type="number" id="bibliaCapitulo" min="1" value="1"></div>
+    </div>
+    <button class="btn primary" onclick="abrirCapituloBiblia()">📖 Abrir Capítulo</button>
+  </div>
+</section>
+
+<!-- ===================== ESBOÇOS E PREGAÇÕES ===================== -->
+<section id="esbocos" class="page">
+  <div class="card" style="margin-bottom:16px">
+    <div class="between" style="flex-wrap:wrap;gap:12px">
+      <div><h2 style="margin:0">📝 Esboços e Pregações</h2><small class="muted">Registre temas e mensagens — ao inserir um versículo, o texto dele é lembrado automaticamente nas próximas vezes</small></div>
+      <button class="btn primary" onclick="abrirModalSermao()">+ Novo Esboço</button>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <input type="text" id="sermaoBusca" placeholder="Buscar por tema ou pregador..." style="max-width:300px" oninput="renderSermoes()">
+  </div>
+  <div id="listaSermoes"></div>
+</section>
+
+<!-- ===================== INFORMAÇÕES ===================== -->
+<section id="informacoes" class="page">
+  <div class="card" style="margin-bottom:16px">
+    <div class="between" style="flex-wrap:wrap;gap:12px">
+      <div><h2 style="margin:0">📢 Horários de Culto</h2><small class="muted">Programação fixa semanal da igreja</small></div>
+      <button class="btn primary" onclick="abrirModalHorarioCulto()">+ Novo Horário</button>
+    </div>
+    <div id="listaHorariosCulto" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="between" style="flex-wrap:wrap;gap:12px">
+      <div><h2 style="margin:0">📣 Campanhas</h2><small class="muted">Campanha atual e campanhas futuras planejadas</small></div>
+      <button class="btn primary" onclick="abrirModalCampanha()">+ Nova Campanha</button>
+    </div>
+    <div id="listaCampanhas" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+    <div class="between" style="flex-wrap:wrap;gap:12px">
+      <div><h2 style="margin:0">🔗 Links Úteis</h2><small class="muted">Transmissão ao vivo, redes sociais, formulários, PIX de doação, etc.</small></div>
+      <button class="btn primary" onclick="abrirModalLinkUtil()">+ Novo Link</button>
+    </div>
+    <div id="listaLinksUteis" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<!-- ===================== ANIVERSARIANTES ===================== -->
+<section id="aniversarios" class="page">
+  <div class="card" style="margin-bottom:16px"><h2 style="margin:0">🎂 Aniversariantes</h2><small class="muted">Membros e colaboradores por mês de nascimento</small></div>
+  <div class="card">
+    <select id="aniversarioMesFiltro" onchange="renderAniversarios()" style="max-width:200px"></select>
+    <div id="listaAniversariantes" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<!-- ===================== USUÁRIOS ===================== -->
+<section id="usuarios" class="page">
+  <div class="card" style="margin-bottom:16px">
+    <div class="between"><h2 style="margin:0">🛡️ Usuários & Permissões</h2><button class="btn primary" onclick="abrirModalUsuario()">+ Novo Usuário</button></div>
+  </div>
+  <div class="card"><div style="overflow-x:auto"><table id="tabelaUsuarios"></table></div></div>
+</section>
+
+<!-- ===================== CONFIGURAÇÕES ===================== -->
+<section id="configuracoes" class="page">
+  <div class="card" style="margin-bottom:16px">
+    <h2 style="margin-top:0">⚙️ Identidade Visual</h2>
+    <div class="field"><label>Nome da Igreja</label><input type="text" id="cfgNomeIgreja"></div>
+    <div class="field"><label>Subtítulo</label><input type="text" id="cfgSubtitulo"></div>
+    <button class="btn primary" onclick="salvarBranding()">Salvar Identidade Visual</button>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <h2 style="margin-top:0">🛟 Código de Recuperação de Senha</h2>
+    <p class="muted" style="font-size:12px">Funciona sem internet. Se você esquecer a senha, use este código em "Esqueci a senha" na tela de login. O administrador também pode trocar a senha de qualquer pessoa em Usuários &amp; Permissões.</p>
+    <div id="eloStatusCodigo" style="font-size:12.5px;font-weight:700;margin-bottom:10px"></div>
+    <button class="btn primary" onclick="eloGerarMeuCodigo()">Gerar código de recuperação</button>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <h2 style="margin-top:0">🔒 Senha do Financeiro</h2>
+    <p class="muted" style="font-size:12px">Senha própria, diferente da senha de login, pedida para abrir o Financeiro e para ver os valores no Dashboard. Se alguém esquecer, o administrador cria uma nova aqui usando a própria senha de login.</p>
+    <div id="finStatusSenha" style="font-size:12.5px;font-weight:700;margin-bottom:10px"></div>
+    <button class="btn primary" id="finBotaoSenha" onclick="finAbrirCriarSenha(false)">Criar senha do Financeiro</button>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">🗑️ Zona de Risco</h2>
+    <p class="muted" style="font-size:12px">Apaga todos os cadastros deste sistema neste dispositivo. Faça um backup antes.</p>
+    <button class="btn danger" onclick="resetarBancoDeDadosLocal()">Zerar Sistema Local</button>
+  </div>
+</section>
+
+</main>
+</div>
+
+<nav class="mobile-nav">
+  <button onclick="show('dashboard',this)">🏠<span>Início</span></button>
+  <button onclick="show('membros',this)">👥<span>Membros</span></button>
+  <button onclick="show('financeiro',this)">💰<span>Financ.</span></button>
+  <button onclick="show('agenda',this)">📅<span>Agenda</span></button>
+  <button onclick="abrirMenuMaisMobile()">☰<span>Mais</span></button>
+</nav>
+
+<div class="modal" id="modal"><div class="modalbox" id="modalContent"></div></div>
+
+<script>
+// === REGISTRO DE SERVICE WORKER PARA INSTALAÇÃO PWA E USO OFFLINE ===
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(console.warn); }
+
+let deferredPwaPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPwaPrompt = e;
+  const topBtn = document.getElementById('topPwaInstallBtn');
+  const sideBtn = document.getElementById('sidebarPwaInstallBtn');
+  if (topBtn) topBtn.style.display = 'inline-flex';
+  if (sideBtn) sideBtn.style.display = 'inline-flex';
+});
+function triggerPwaInstall() {
+  if (deferredPwaPrompt) {
+    deferredPwaPrompt.prompt();
+    deferredPwaPrompt.userChoice.then(() => {
+      deferredPwaPrompt = null;
+      const topBtn = document.getElementById('topPwaInstallBtn');
+      const sideBtn = document.getElementById('sidebarPwaInstallBtn');
+      if (topBtn) topBtn.style.display = 'none';
+      if (sideBtn) sideBtn.style.display = 'none';
+    });
+  } else {
+    alert('Para instalar:\n1. Clique nos 3 pontinhos do navegador\n2. Escolha "Instalar app" ou "Criar atalho" marcando "Abrir como janela".');
+  }
+}
+</script>
+
+<script>
+const APP_VERSION = '2.6.0';
+const SENHA_MEUS_DADOS = "admin123"; // Senha fixa (separada da senha de login) usada só para o reset do sistema
+
+// Prefixo do nome do arquivo de backup baixado (Configurações -> Backup).
+// Em cada cópia personalizada de igreja cliente, troque este valor para que
+// o arquivo baixado já saia identificado, sem confundir com o de outra igreja.
+const BACKUP_FILE_PREFIX = 'igreja-chms';
+
+const urlParams = new URLSearchParams(window.location.search);
+const EQUIPE_ID = urlParams.get('igreja') || 'igreja_principal';
+const KEY_DB = `igreja_crm_db_${EQUIPE_ID}`;
+const KEY_USERS = `igreja_crm_users_${EQUIPE_ID}`;
+const KEY_BRAND = `igreja_crm_brand_${EQUIPE_ID}`;
+const KEY_NOTIFS = `igreja_crm_notifs_${EQUIPE_ID}`;
+
+let db = JSON.parse(localStorage.getItem(KEY_DB)) || {};
+if (!db.membros) db.membros = [];
+if (!db.financeiro) db.financeiro = [];
+if (!db.cultos) db.cultos = [];
+if (!db.eventos) db.eventos = [];
+if (!db.horariosCulto) db.horariosCulto = [];
+if (!db.linksUteis) db.linksUteis = [];
+if (!db.campanhas) db.campanhas = [];
+if (!db.sermoes) db.sermoes = [];
+if (!db.versiculos) db.versiculos = {};
+
+// ---- Cultos padrão: já vêm cadastrados numa instalação nova (ou após zerar o
+// sistema). Tudo continua editável e excluível. Se a igreja já tem cultos, nada muda.
+const DIAS_SEMANA_CULTO = ['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+const CULTOS_PADRAO = [
+  { dia: 'Segunda', nome: 'Culto de Segunda-feira', horarios: ['09:00','15:00','19:30'] },
+  { dia: 'Quarta',  nome: 'Culto de Quarta-feira',  horarios: ['09:00','15:00','19:30'] },
+  { dia: 'Sexta',   nome: 'Culto de Sexta-feira',   horarios: ['09:00','15:00','19:30'] },
+  { dia: 'Sábado',  nome: 'Grupo de Jovens',        horarios: ['18:00'] },
+  { dia: 'Domingo', nome: 'Culto de Domingo',       horarios: ['07:30','15:00','18:30'] }
+];
+function listaCultosPadrao(){
+  const out = [];
+  CULTOS_PADRAO.forEach(g => g.horarios.forEach(h => out.push({ dia: g.dia, nome: g.nome, horario: h })));
+  return out;
+}
+if (!db.cultosPadraoAplicados) {
+  if (!db.cultos.length) {
+    listaCultosPadrao().forEach((c, i) => db.cultos.push(Object.assign({ id: 'culto_padrao_' + i + '_' + Date.now() }, c)));
+  }
+  db.cultosPadraoAplicados = true;
+  localStorage.setItem(KEY_DB, JSON.stringify(db));
+}
+
+let brand = JSON.parse(localStorage.getItem(KEY_BRAND)) || { nome: 'Minha Igreja', subtitulo: 'Gestão Eclesiástica' };
+let notifications = JSON.parse(localStorage.getItem(KEY_NOTIFS)) || [];
+
+let usersList = JSON.parse(localStorage.getItem(KEY_USERS)) || [
+  { id: 'u_admin', nome: 'Administrador', email: 'igreja@crm', pass: '123456', cargo: 'Pastor Titular', isAdmin: true, canViewFinanceiro: true, canManageMembros: true, canManageUsuarios: true, avatar: '' }
+];
+
+let currentUser = JSON.parse(localStorage.getItem(`igreja_crm_active_user_${EQUIPE_ID}`)) || null;
+
+// ---- Sessão: o login vale por 24 horas. Depois disso, pede usuário e senha de novo.
+const KEY_LOGIN_TS = `igreja_crm_login_ts_${EQUIPE_ID}`;
+const SESSAO_HORAS = 24;
+function sessaoExpirada(){
+  const ts = Number(localStorage.getItem(KEY_LOGIN_TS) || 0);
+  return !ts || (Date.now() - ts) > SESSAO_HORAS * 60 * 60 * 1000;
+}
+function encerrarSessao(motivo){
+  localStorage.removeItem(`igreja_crm_active_user_${EQUIPE_ID}`);
+  localStorage.removeItem(KEY_LOGIN_TS);
+  currentUser = null;
+  window.__motivoLogin = motivo || '';
+  if (typeof finBloquear === 'function') finBloquear();
+}
+if (currentUser && sessaoExpirada()) encerrarSessao('Por segurança, sua sessão expirou (24h). Entre novamente.');
+// Também confere com o app aberto: a cada minuto e quando a tela volta a ficar visível
+function verificarSessaoAtiva(){
+  if (currentUser && sessaoExpirada()) { encerrarSessao('Por segurança, sua sessão expirou (24h). Entre novamente.'); closeModal(); initApp(); }
+}
+setInterval(verificarSessaoAtiva, 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) verificarSessaoAtiva(); });
+
+function esc(s=''){ return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m])); }
+function fmtMoeda(v){ return Number(v||0).toLocaleString('pt-BR', {style:'currency', currency:'BRL'}); }
+function fmtData(d){ if(!d) return '-'; const dt = new Date(d + 'T12:00:00'); return isNaN(dt.getTime()) ? '-' : dt.toLocaleDateString('pt-BR'); }
+function uid(prefix){ return prefix + '_' + Date.now() + '_' + Math.random().toString(36).slice(2,7); }
+
+function save(){
+  localStorage.setItem(KEY_DB, JSON.stringify(db));
+  localStorage.setItem(KEY_USERS, JSON.stringify(usersList));
+  localStorage.setItem(KEY_BRAND, JSON.stringify(brand));
+  localStorage.setItem(KEY_NOTIFS, JSON.stringify(notifications));
+  renderAll();
+  const statusEl = document.getElementById('cloudStatusBadge');
+  if (statusEl) statusEl.textContent = '💾 Dados Salvos Localmente';
+}
+
+function closeModal(){ document.getElementById('modal').classList.remove('show'); }
+function openModalHtml(html){ document.getElementById('modalContent').innerHTML = html; document.getElementById('modal').classList.add('show'); }
+
+// ===================== ÍCONES DO MENU (SVG em traço uniforme) =====================
+// Substitui os emojis coloridos do menu por ícones profissionais, no mesmo
+// estilo já usado no CRM de consórcio. Cada entrada é o conteúdo interno de
+// um <svg viewBox="0 0 24 24">.
+const ICONS = {
+  dashboard: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/>',
+  membros: '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 20v-1.5A4.5 4.5 0 0 1 8 14h2a4.5 4.5 0 0 1 4.5 4.5V20"/><circle cx="17" cy="8.5" r="2.4"/><path d="M15.5 14.2A4 4 0 0 1 20.5 18v2"/>',
+  financeiro: '<circle cx="12" cy="12" r="9"/><path d="M9.3 15a2.7 2.7 0 0 0 2.7 1.7c1.7 0 2.8-1 2.8-2.2 0-1.3-1.1-1.8-2.8-2.3S9.2 11 9.2 9.7c0-1.2 1.1-2.2 2.8-2.2A2.7 2.7 0 0 1 14.7 9"/><line x1="12" y1="5.8" x2="12" y2="7.2"/><line x1="12" y1="16.8" x2="12" y2="18.2"/>',
+  agenda: '<rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/>',
+  biblia: '<path d="M12 6.2c-1.9-1.4-4.3-2.2-7-2.2v14c2.7 0 5.1.8 7 2.2 1.9-1.4 4.3-2.2 7-2.2V4c-2.7 0-5.1.8-7 2.2Z"/><line x1="12" y1="6.2" x2="12" y2="20.2"/>',
+  esbocos: '<path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5"/><line x1="8" y1="13" x2="15" y2="13"/><line x1="8" y1="16.5" x2="13" y2="16.5"/>',
+  informacoes: '<path d="M3 10.5v3a1.5 1.5 0 0 0 1.5 1.5h1.2l3.8 4V5l-3.8 4H4.5A1.5 1.5 0 0 0 3 10.5Z"/><path d="M14.5 9a3.5 3.5 0 0 1 0 6"/><path d="M17.3 6.2a7 7 0 0 1 0 11.6"/>',
+  aniversarios: '<polygon points="12,2 14.7,8.6 22,9.2 16.4,13.9 18.2,21 12,17.1 5.8,21 7.6,13.9 2,9.2 9.3,8.6"/>',
+  usuarios: '<path d="M12 2 20 5.5v5C20 16 16.9 19.8 12 21.5 7.1 19.8 4 16 4 10.5v-5Z"/>',
+  configuracoes: '<line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="8" cy="18" r="2"/>',
+  bell: '<path d="M6 9a6 6 0 0 1 12 0v5l1.8 2.5H4.2L6 14Z"/><path d="M10 19a2 2 0 0 0 4 0"/>'
+};
+function renderIcon(name, size){
+  size = size || 18;
+  const inner = ICONS[name];
+  if(!inner) return '';
+  return `<svg class="icon-svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+}
+// Descobre a que página um botão de navegação leva olhando o próprio onclick,
+// pra escolher o ícone certo sem depender do emoji que estava no texto.
+function getNavIconId(btn){
+  const oc = btn.getAttribute('onclick') || '';
+  const m = oc.match(/show\('([^']+)'/);
+  return m ? m[1] : null;
+}
+function initSidebarLabels(){
+  document.querySelectorAll('.sidebar .nav button').forEach(btn => {
+    if(btn.querySelector('.nav-label') || btn.querySelector('.nav-icon')) return;
+    const text = btn.textContent.trim();
+    const spaceIdx = text.indexOf(' ');
+    if(spaceIdx === -1) return;
+    const rest = text.slice(spaceIdx + 1);
+    const iconId = getNavIconId(btn);
+    const svg = iconId ? renderIcon(iconId, 17) : '';
+    const iconHtml = svg ? `<span class="nav-icon">${svg}</span>` : text.slice(0, spaceIdx) + ' ';
+    btn.innerHTML = iconHtml + '<span class="nav-label">' + esc(rest) + '</span>';
+  });
+  document.querySelectorAll('.mobile-nav button').forEach(btn => {
+    if(btn.querySelector('.nav-icon')) return;
+    const iconId = getNavIconId(btn);
+    const svg = iconId ? renderIcon(iconId, 19) : '';
+    if(!svg) return;
+    const labelSpan = btn.querySelector('span');
+    btn.innerHTML = `<span class="nav-icon">${svg}</span>` + (labelSpan ? labelSpan.outerHTML : '');
+  });
+  const bellIcon = document.getElementById('notifBellIcon');
+  if(bellIcon) bellIcon.innerHTML = renderIcon('bell', 16);
+}
+
+// ===================== SENHA DO FINANCEIRO =====================
+// O Financeiro e os valores financeiros do Dashboard só aparecem depois de digitar uma
+// senha própria (diferente da senha de login). O CRM guarda só o "hash" da senha.
+// Fica liberado enquanto a pessoa está no Financeiro ou no Dashboard; ao ir para
+// qualquer outra aba, sair, ou ficar 10 minutos sem mexer, bloqueia de novo.
+var finLiberado = false;
+var finUltimoUso = 0;
+const FIN_MINUTOS_SEM_USO = 10;
+const FIN_MAX_TENTATIVAS = 5;
+const FIN_ESPERA_MIN = 5;
+const KEY_FIN_TENT = `igreja_crm_fin_tentativas_${EQUIPE_ID}`;
+function finHash(senha){ return eloSha256('igreja-fin|' + unescape(encodeURIComponent(String(senha)))); }
+function finTemSenha(){ return !!(db && db.senhaFinanceiro); }
+function finPaginaAtiva(){ const a = document.querySelector('.page.active'); return a ? a.id : ''; }
+function finBloquear(){
+  finLiberado = false;
+  // nunca deixa a tela do Financeiro aberta sem senha: volta para o Dashboard
+  if (finPaginaAtiva() === 'financeiro') {
+    document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
+    const dash = document.getElementById('dashboard'); if (dash) dash.classList.add('active');
+    document.querySelectorAll('.nav button, .mobile-nav button').forEach(x => x.classList.remove('active'));
+    const b = document.querySelector('.nav button'); if (b) b.classList.add('active');
+    const t = document.getElementById('pageTitle'); if (t) t.textContent = 'Dashboard';
+  }
+}
+function finBloquearAgora(){ finBloquear(); renderAll(); eloToast('🔒 Financeiro bloqueado.'); }
+function finEspera(){
+  try { const t = JSON.parse(localStorage.getItem(KEY_FIN_TENT) || '{}'); return (t.ate && t.ate > Date.now()) ? Math.ceil((t.ate - Date.now()) / 60000) : 0; } catch(e){ return 0; }
+}
+function finRegistrarErro(){
+  let t = {}; try { t = JSON.parse(localStorage.getItem(KEY_FIN_TENT) || '{}'); } catch(e){}
+  t.n = (t.n || 0) + 1;
+  if (t.n >= FIN_MAX_TENTATIVAS) { t = { n: 0, ate: Date.now() + FIN_ESPERA_MIN * 60000 }; }
+  localStorage.setItem(KEY_FIN_TENT, JSON.stringify(t));
+  return t;
+}
+// Abre o pedido de senha. "destino" = 'financeiro' (abre a aba) ou 'dashboard' (só mostra os valores)
+function finPedirSenha(destino){
+  window.__finDestino = destino || 'dashboard';
+  if (!currentUser) return;
+  if (!finTemSenha()) {
+    if (!currentUser.isAdmin) { alert('A senha do Financeiro ainda não foi criada. Peça ao administrador para criar em Configurações.'); return; }
+    return finAbrirCriarSenha(true);
+  }
+  const espera = finEspera();
+  openModalHtml(`
+    <div class="between"><h2>🔒 Senha do Financeiro</h2><button class="btn" onclick="closeModal()">✕</button></div>
+    <p class="muted" style="font-size:13px;margin:6px 0 12px">Os dados financeiros são protegidos por uma senha própria.</p>
+    ${espera ? `<p style="color:#b91c1c;font-weight:700;font-size:13px">Muitas tentativas erradas. Aguarde ${espera} minuto(s) para tentar de novo.</p>` : `
+    <div class="field"><label>Senha</label><input type="password" id="finSenhaInput" autocomplete="off" onkeydown="if(event.key==='Enter') finConfirmarSenha()"></div>
+    <div id="finSenhaErro" style="display:none;color:#b91c1c;font-size:12.5px;font-weight:700;margin-bottom:10px"></div>
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <small class="muted">Esqueceu? O administrador troca em Configurações.</small>
+      <button class="btn primary" onclick="finConfirmarSenha()">Entrar</button>
+    </div>`}`);
+  setTimeout(() => document.getElementById('finSenhaInput')?.focus(), 50);
+}
+function finConfirmarSenha(){
+  if (finEspera()) return finPedirSenha(window.__finDestino);
+  const v = document.getElementById('finSenhaInput')?.value || '';
+  if (!v) return;
+  if (finHash(v) !== db.senhaFinanceiro) {
+    const t = finRegistrarErro();
+    if (t.ate) return finPedirSenha(window.__finDestino);
+    const erro = document.getElementById('finSenhaErro');
+    if (erro) { erro.style.display = 'block'; erro.textContent = `Senha incorreta. Restam ${FIN_MAX_TENTATIVAS - t.n} tentativa(s).`; }
+    const inp = document.getElementById('finSenhaInput'); if (inp) { inp.value = ''; inp.focus(); }
+    return;
+  }
+  localStorage.removeItem(KEY_FIN_TENT);
+  finLiberar();
+}
+function finLiberar(){
+  finLiberado = true; finUltimoUso = Date.now();
+  closeModal();
+  if (window.__finDestino === 'financeiro') {
+    const b = document.querySelector(".nav button[onclick*=\"'financeiro'\"]");
+    show('financeiro', b);
+  } else renderAll();
+}
+// Criar (1ª vez) ou trocar a senha. Para trocar: a senha atual do Financeiro, ou — só o
+// administrador — a própria senha de login (é o caminho de quem esqueceu).
+function finAbrirCriarSenha(primeiraVez){
+  if (!currentUser) return;
+  const tem = finTemSenha();
+  if (!tem && !currentUser.isAdmin) return alert('Só o administrador pode criar a senha do Financeiro.');
+  openModalHtml(`
+    <div class="between"><h2>🔒 ${tem ? 'Trocar' : 'Criar'} senha do Financeiro</h2><button class="btn" onclick="closeModal()">✕</button></div>
+    <p class="muted" style="font-size:13px;margin:6px 0 12px">${tem ? 'Informe a senha atual do Financeiro' + (currentUser.isAdmin ? ' ou, se esqueceu, a sua senha de login de administrador.' : '.') : 'Esta senha será pedida para abrir o Financeiro e para ver os valores no Dashboard. Use uma senha diferente da senha de login.'}</p>
+    ${tem ? `<div class="field"><label>Senha atual do Financeiro${currentUser.isAdmin ? ' (ou sua senha de login)' : ''}</label><input type="password" id="finSenhaAtual" autocomplete="off"></div>` : ''}
+    <div class="field"><label>Nova senha (mínimo 4 caracteres)</label><input type="password" id="finSenhaNova" autocomplete="new-password"></div>
+    <div class="field"><label>Repita a nova senha</label><input type="password" id="finSenhaNova2" autocomplete="new-password" onkeydown="if(event.key==='Enter') finSalvarSenha(${primeiraVez ? 'true' : 'false'})"></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn primary" onclick="finSalvarSenha(${primeiraVez ? 'true' : 'false'})">Salvar senha</button></div>`);
+}
+function finSalvarSenha(abrirDepois){
+  const nova = document.getElementById('finSenhaNova')?.value || '';
+  const nova2 = document.getElementById('finSenhaNova2')?.value || '';
+  if (finTemSenha()) {
+    const atual = document.getElementById('finSenhaAtual')?.value || '';
+    const okFin = finHash(atual) === db.senhaFinanceiro;
+    const okAdmin = currentUser.isAdmin && atual && atual === currentUser.pass;
+    if (!okFin && !okAdmin) return alert('A senha atual não confere.');
+  } else if (!currentUser.isAdmin) return;
+  if (nova.length < 4) return alert('A nova senha precisa ter pelo menos 4 caracteres.');
+  if (nova !== nova2) return alert('As duas senhas novas não são iguais.');
+  if (nova === currentUser.pass) return alert('Use uma senha diferente da sua senha de login.');
+  db.senhaFinanceiro = finHash(nova);
+  localStorage.removeItem(KEY_FIN_TENT);
+  if (abrirDepois) { finLiberado = true; finUltimoUso = Date.now(); }
+  save(); closeModal();
+  eloToast('🔒 Senha do Financeiro salva.');
+  if (abrirDepois && window.__finDestino === 'financeiro') {
+    const b = document.querySelector(".nav button[onclick*=\"'financeiro'\"]");
+    show('financeiro', b);
+  }
+}
+function finAtualizarTelas(){
+  const st = document.getElementById('finStatusSenha');
+  if (st) st.textContent = finTemSenha() ? '✅ Senha criada. O Financeiro e os valores do Dashboard estão protegidos.' : '⚠️ Senha ainda não criada.';
+  const bt = document.getElementById('finBotaoSenha');
+  if (bt) bt.textContent = finTemSenha() ? 'Trocar senha do Financeiro' : 'Criar senha do Financeiro';
+  const aviso = document.getElementById('finDashAviso');
+  if (aviso) {
+    const podeVer = !currentUser || currentUser.isAdmin || currentUser.canViewFinanceiro;
+    aviso.innerHTML = !podeVer ? '' : (finLiberado
+      ? '<button class="btn" style="font-size:12px" onclick="finBloquearAgora()">🔒 Bloquear valores</button>'
+      : '<small class="muted">🔒 Valores financeiros protegidos</small> <button class="btn" style="font-size:12px" onclick="finPedirSenha(\'dashboard\')">Mostrar valores</button>');
+  }
+}
+// bloqueio automático por tempo sem uso
+document.addEventListener('click', () => { if (finLiberado) finUltimoUso = Date.now(); }, true);
+document.addEventListener('keydown', () => { if (finLiberado) finUltimoUso = Date.now(); }, true);
+setInterval(() => {
+  if (finLiberado && Date.now() - finUltimoUso > FIN_MINUTOS_SEM_USO * 60000) { finBloquear(); closeModal(); renderAll(); eloToast('🔒 Financeiro bloqueado por tempo sem uso.'); }
+}, 20000);
+
+// ===================== AUTENTICAÇÃO =====================
+function handleAuth(){
+  const emailEl = document.getElementById('authEmail');
+  const passEl = document.getElementById('authPass');
+  const emailRaw = (emailEl ? emailEl.value : '').trim();
+  const pass = (passEl ? passEl.value : '').trim();
+  if(!emailRaw || !pass) return alert('Informe usuário e senha.');
+
+  const found = usersList.find(u => u.email.toLowerCase() === emailRaw.toLowerCase());
+  if(!found) return alert('Acesso negado: usuário não cadastrado.');
+  if(found.pass !== pass) return alert('Senha incorreta.');
+
+  currentUser = found;
+  localStorage.setItem(`igreja_crm_active_user_${EQUIPE_ID}`, JSON.stringify(currentUser));
+  localStorage.setItem(KEY_LOGIN_TS, String(Date.now()));
+  window.__motivoLogin = '';
+  finBloquear();
+  document.getElementById('authScreen').style.display = 'none';
+  initApp();
+  if (!currentUser.recoveryHash) setTimeout(() => eloToast('🛟 Gere seu código de recuperação de senha em Configurações.'), 1500);
+}
+function logout(){
+  localStorage.removeItem(`igreja_crm_active_user_${EQUIPE_ID}`);
+  localStorage.removeItem(KEY_LOGIN_TS);
+  currentUser = null;
+  finBloquear();
+  initApp();
+}
+function abrirModalMeuPerfil(){
+  if(!currentUser) return;
+  openModalHtml(`
+    <div class="between"><h2>✏️ Meus Dados</h2><button class="btn" onclick="closeModal()">✕</button></div>
+    <div class="field"><label>Nome</label><input type="text" id="meuNome" value="${esc(currentUser.nome)}"></div>
+    <div class="field"><label>Cargo</label><input type="text" id="meuCargo" placeholder="Ex: Pastor, Secretária, Tesoureiro..." value="${esc(currentUser.cargo||'')}"></div>
+    <div class="field"><label>E-mail / Usuário de Login</label><input type="text" id="meuEmail" value="${esc(currentUser.email)}"></div>
+    <div class="field"><label>Nova Senha</label><input type="password" id="meuSenha" placeholder="Deixe em branco para manter a senha atual"></div>
+    <small class="muted">Essas informações são só suas — como administrador(a), você também pode editar os dados de outras pessoas em "Usuários & Permissões".</small>
+    <div class="row" style="justify-content:flex-end;margin-top:14px">
+      <button class="btn primary" onclick="salvarMeuPerfil()">Salvar</button>
+    </div>`);
+}
+function salvarMeuPerfil(){
+  const nome = document.getElementById('meuNome').value.trim();
+  const email = document.getElementById('meuEmail').value.trim();
+  if(!nome) return alert('Informe seu nome.');
+  if(!email) return alert('Informe seu e-mail/usuário de login.');
+  const senha = document.getElementById('meuSenha').value;
+  const emailEmUsoPorOutro = usersList.some(u => u.id !== currentUser.id && u.email.toLowerCase() === email.toLowerCase());
+  if(emailEmUsoPorOutro) return alert('Esse e-mail/usuário já está em uso por outra pessoa.');
+
+  currentUser.nome = nome;
+  currentUser.cargo = document.getElementById('meuCargo').value.trim();
+  currentUser.email = email;
+  if(senha.trim()) currentUser.pass = senha.trim();
+
+  const registro = usersList.find(u => u.id === currentUser.id);
+  if(registro) Object.assign(registro, currentUser);
+
+  localStorage.setItem(`igreja_crm_active_user_${EQUIPE_ID}`, JSON.stringify(currentUser));
+  document.getElementById('currentUserName').textContent = currentUser.nome;
+  document.getElementById('currentUserRole').textContent = 'Cargo: ' + (currentUser.cargo || '-');
+  document.getElementById('sidebarAvatar').textContent = (currentUser.nome || '?').charAt(0).toUpperCase();
+  save();
+  closeModal();
+}
+function initApp(){
+  if(!currentUser){
+    document.getElementById('authScreen').style.display = 'flex';
+    const aviso = document.getElementById('authAviso');
+    if (aviso) { aviso.textContent = window.__motivoLogin || ''; aviso.style.display = window.__motivoLogin ? 'block' : 'none'; }
+    return;
+  }
+  document.getElementById('authScreen').style.display = 'none';
+  document.getElementById('currentUserName').textContent = currentUser.nome;
+  document.getElementById('currentUserRole').textContent = 'Cargo: ' + (currentUser.cargo || '-');
+  document.getElementById('sidebarAvatar').textContent = (currentUser.nome || '?').charAt(0).toUpperCase();
+  aplicarBranding();
+  renderAll();
+  initSidebarLabels();
+  verificarNotificacoesDoDia();
+}
+function verificarNotificacoesDoDia(){
+  const hoje = new Date();
+  const hojeKey = `${hoje.getFullYear()}-${String(hoje.getMonth()+1).padStart(2,'0')}-${String(hoje.getDate()).padStart(2,'0')}`;
+  const KEY_LASTCHECK = `igreja_crm_lastnotifcheck_${EQUIPE_ID}`;
+  if(localStorage.getItem(KEY_LASTCHECK) === hojeKey) return;
+  localStorage.setItem(KEY_LASTCHECK, hojeKey);
+
+  db.membros.forEach(m => {
+    if(!m.nascimento) return;
+    const nasc = new Date(m.nascimento + 'T12:00:00');
+    if(nasc.getMonth() === hoje.getMonth() && nasc.getDate() === hoje.getDate()){
+      addNotification('aniversario', 'Aniversário Hoje! 🎂', `🎂 ${m.nome} faz aniversário hoje!`);
+    }
+  });
+
+  (db.campanhas||[]).forEach(c => {
+    if(c.dataInicio === hojeKey){
+      addNotification('campanha', 'Campanha Começando Hoje', `📣 A campanha "${c.nome}" começa hoje!`);
+    }
+  });
+}
+function aplicarBranding(){
+  document.getElementById('appBrandTitle').textContent = brand.nome;
+  document.getElementById('appBrandSub').textContent = brand.subtitulo;
+  document.getElementById('htmlTitle').textContent = brand.nome + ' | Gestão da Igreja';
+  try { eloAtualizarStatusCodigo(); } catch (e) {}
+}
+function salvarBranding(){
+  brand.nome = document.getElementById('cfgNomeIgreja').value || 'Minha Igreja';
+  brand.subtitulo = document.getElementById('cfgSubtitulo').value || 'Gestão Eclesiástica';
+  save();
+  aplicarBranding();
+  alert('Identidade visual salva!');
+}
+
+// ===================== NOTIFICAÇÕES =====================
+function addNotification(type, title, text){
+  notifications.unshift({ id: uid('n'), type, title, text, time: new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}), date: new Date().toLocaleDateString('pt-BR'), read: false });
+  save();
+  updateNotifBadge();
+  tocarSomNotificacao();
+}
+function updateNotifBadge(){
+  const unread = notifications.filter(n => !n.read).length;
+  const el = document.getElementById('notifBadgeCount');
+  if(el){ el.textContent = unread; el.style.display = unread > 0 ? 'inline-block' : 'none'; }
+}
+function tocarSomNotificacao(){
+  try{
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if(!Ctx) return;
+    const ctx = new Ctx();
+    const osc = ctx.createOscillator(); const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(880, ctx.currentTime);
+    osc.frequency.setValueAtTime(660, ctx.currentTime + 0.12);
+    gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.3);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.32);
+    osc.onended = () => ctx.close();
+  }catch(e){}
+}
+function openNotificationsModal(){
+  notifications.forEach(n => n.read = true); save(); updateNotifBadge();
+  const listHtml = notifications.length ? notifications.map(n => `
+    <div style="padding:10px;border-bottom:1px solid var(--line);font-size:13px">
+      <b>${esc(n.title)}</b><br><span class="muted">${esc(n.text)}</span><br>
+      <small class="muted">${n.date} ${n.time}</small>
+    </div>`).join('') : '<p class="muted">Nenhuma notificação.</p>';
+  const limparBtn = notifications.length ? `<div style="text-align:right;margin-bottom:8px"><button class="btn danger" style="font-size:12px" onclick="limparNotificacoes()">🗑️ Limpar Notificações</button></div>` : '';
+  openModalHtml(`<div class="between"><h2>🔔 Notificações</h2><button class="btn" onclick="closeModal()">✕</button></div>${limparBtn}${listHtml}`);
+}
+function limparNotificacoes(){
+  if(!confirm('Apagar todas as notificações? Essa ação não pode ser desfeita.')) return;
+  notifications = [];
+  save();
+  updateNotifBadge();
+  openNotificationsModal();
+}
+
+// ===================== BACKUP / IMPORTAR =====================
+function exportData(){
+  const blob = new Blob([JSON.stringify({db, usersList, brand, notifications}, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `backup_${BACKUP_FILE_PREFIX}_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  localStorage.setItem('ultimo_backup_igreja', Date.now().toString());
+}
+function importData(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (evt) => {
+    try{
+      const data = JSON.parse(evt.target.result);
+      if(data.db) db = data.db; else db = data;
+      if(!db.membros) db.membros = [];
+      if(!db.financeiro) db.financeiro = [];
+      if(!db.cultos) db.cultos = [];
+      if(!db.eventos) db.eventos = [];
+      if(!db.horariosCulto) db.horariosCulto = [];
+      if(!db.linksUteis) db.linksUteis = [];
+      if(!db.campanhas) db.campanhas = [];
+      if(!db.sermoes) db.sermoes = [];
+      if(!db.versiculos) db.versiculos = {};
+      if(data.usersList) usersList = data.usersList;
+      if(data.brand) brand = data.brand;
+      if(data.notifications) notifications = data.notifications;
+      if(currentUser && Array.isArray(usersList)){
+        const atualizado = usersList.find(u => u.id === currentUser.id || (u.email && currentUser.email && u.email.toLowerCase() === currentUser.email.toLowerCase()));
+        if(atualizado){ currentUser = atualizado; localStorage.setItem(`igreja_crm_active_user_${EQUIPE_ID}`, JSON.stringify(currentUser)); }
+      }
+      save();
+      aplicarBranding();
+      alert('Backup importado com sucesso!');
+    }catch(err){ alert('Arquivo inválido: ' + err.message); }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+function resetarBancoDeDadosLocal(){
+  const pass = prompt('Área protegida. Digite a senha para resetar o sistema local:');
+  if(pass === null) return;
+  if(pass !== SENHA_MEUS_DADOS){ alert('Senha incorreta! Operação cancelada.'); return; }
+  if(confirm('⚠️ Isso apaga TODOS os cadastros deste sistema neste dispositivo. Deseja continuar?')){
+    if(confirm('Tem certeza absoluta? Faça um backup antes se necessário!')){
+      localStorage.removeItem(KEY_DB); localStorage.removeItem(KEY_USERS);
+      localStorage.removeItem(`igreja_crm_active_user_${EQUIPE_ID}`);
+      localStorage.removeItem(KEY_LOGIN_TS);
+      location.reload(); // abre direto na tela de login
+    }
+  }
+}
+
+// ===================== NAVEGAÇÃO =====================
+const PAGE_TITLES = {
+  dashboard:'Dashboard', membros:'Membros e Colaboradores', financeiro:'Financeiro', agenda:'Agenda',
+  biblia:'Bíblia', esbocos:'Esboços e Pregações', informacoes:'Informações', aniversarios:'Aniversariantes',
+  usuarios:'Usuários & Permissões', configuracoes:'Configurações'
+};
+function show(id, btn){
+  if (id === 'financeiro' && !finLiberado) { finPedirSenha('financeiro'); return; }
+  if (id !== 'financeiro' && id !== 'dashboard') finLiberado = false;
+  document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
+  const target = document.getElementById(id);
+  if(target) target.classList.add('active');
+  document.querySelectorAll('.nav button, .mobile-nav button').forEach(x => x.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  document.getElementById('pageTitle').textContent = PAGE_TITLES[id] || id;
+  renderAll();
+}
+function abrirMenuMaisMobile(){
+  openModalHtml(`
+    <div class="between"><h2>Mais Opções</h2><button class="btn" onclick="closeModal()">✕</button></div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+      <button class="btn" style="justify-content:flex-start" onclick="closeModal();show('biblia')">📖 Bíblia</button>
+      <button class="btn" style="justify-content:flex-start" onclick="closeModal();show('esbocos')">📝 Esboços e Pregações</button>
+      <button class="btn" style="justify-content:flex-start" onclick="closeModal();show('informacoes')">📢 Informações</button>
+      <button class="btn" style="justify-content:flex-start" onclick="closeModal();show('aniversarios')">🎂 Aniversariantes</button>
+      <button class="btn" style="justify-content:flex-start" onclick="closeModal();show('usuarios')">🛡️ Usuários</button>
+      <button class="btn" style="justify-content:flex-start" onclick="closeModal();show('configuracoes')">⚙️ Configurações</button>
+      <hr style="border:0;border-top:1px solid var(--line);margin:6px 0">
+      <button class="btn" style="justify-content:flex-start" onclick="closeModal();exportData()">💾 Backup</button>
+      <button class="btn" style="justify-content:flex-start" onclick="closeModal();document.getElementById('importFile').click()">📥 Importar</button>
+      <button class="btn danger" style="justify-content:flex-start" onclick="closeModal();logout()">🚪 Sair</button>
+    </div>`);
+}
+
+function renderAll(){
+  try{
+    renderDashboard();
+    renderMembros();
+    renderFinanceiro();
+    renderCultos();
+    renderAgenda();
+    renderBiblia();
+    renderSermoes();
+    renderInformacoes();
+    renderAniversarios();
+    renderUsuarios();
+    if(brand){ document.getElementById('cfgNomeIgreja').value = brand.nome; document.getElementById('cfgSubtitulo').value = brand.subtitulo; }
+    updateNotifBadge();
+  }catch(err){ console.error('Erro de renderização:', err); }
+}
+
+// ===================== MEMBROS E COLABORADORES =====================
+const CATEGORIAS_MEMBRO = ['Membro','Obreiro','Levita','Ministro','Pastor','Evangelista','Apóstolo','Diácono','Tia de Escolinha','Jovens'];
+function abrirModalMembro(id){
+  const m = id ? db.membros.find(x => x.id === id) : null;
+  openModalHtml(`
+    <div class="between"><h2>${m?'Editar':'Novo'} Membro/Colaborador</h2><button class="btn" onclick="closeModal()">✕</button></div>
+    <div class="grid2">
+      <div>
+        <div class="field"><label>Nome Completo</label><input type="text" id="mNome" value="${m?esc(m.nome):''}"></div>
+        <div class="field"><label>Categoria</label>
+          <select id="mCategoria">${CATEGORIAS_MEMBRO.map(o=>`<option ${m&&m.categoria===o?'selected':''}>${o}</option>`).join('')}</select>
+        </div>
+        <div class="field"><label>Telefone</label><input type="text" id="mTel" value="${m?esc(m.tel):''}"></div>
+        <div class="field"><label>E-mail</label><input type="text" id="mEmail" value="${m?esc(m.email):''}"></div>
+        <div class="field"><label>Endereço</label><input type="text" id="mEndereco" value="${m?esc(m.endereco):''}"></div>
+        <div class="field"><label>Data de Nascimento</label><input type="date" id="mNascimento" value="${m&&m.nascimento?m.nascimento:''}"></div>
+      </div>
+      <div>
+        <div class="field"><label>Status</label>
+          <select id="mStatus">
+            ${['Ativo','Afastado','Transferido','Desligado'].map(o=>`<option ${m&&m.status===o?'selected':''}>${o}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field"><label>Batizado?</label>
+          <select id="mBatizado">
+            <option value="Não" ${m&&m.batizado==='Não'?'selected':''}>Não</option>
+            <option value="Sim" ${m&&m.batizado==='Sim'?'selected':''}>Sim</option>
+          </select>
+        </div>
+        <div class="field"><label>Data de Cadastro</label><input type="date" id="mDataCadastro" value="${m&&m.dataCadastro?m.dataCadastro:new Date().toISOString().slice(0,10)}"></div>
+        <div class="field"><label>Estado Civil</label>
+          <select id="mEstadoCivil">
+            ${['Solteiro(a)','Casado(a)','Divorciado(a)','Viúvo(a)'].map(o=>`<option ${m&&m.estadoCivil===o?'selected':''}>${o}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field"><label>Cargo/Função (opcional)</label><input type="text" id="mCargo" placeholder="Ex: Líder de Louvor..." value="${m?esc(m.cargo||''):''}"></div>
+        <div class="field"><label>Ministérios (separe por vírgula)</label><input type="text" id="mMinisterios" value="${m&&m.ministerios?esc(m.ministerios.join(', ')):''}"></div>
+      </div>
+    </div>
+    <div class="field"><label>Observações</label><textarea id="mObs" rows="2">${m?esc(m.obs||''):''}</textarea></div>
+
+    <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+    <h3 style="margin:0 0 10px">📇 Dados para a Ficha de Membro (opcional)</h3>
+    <div class="grid2">
+      <div>
+        <div class="field"><label>Nome do Pai</label><input type="text" id="mPai" value="${m?esc(m.pai||''):''}"></div>
+        <div class="field"><label>Nome da Mãe</label><input type="text" id="mMae" value="${m?esc(m.mae||''):''}"></div>
+        <div class="field"><label>Filhos(as) (separe por vírgula)</label><input type="text" id="mFilhos" value="${m&&m.filhos?esc(m.filhos.join(', ')):''}"></div>
+        <div class="field"><label>Cônjuge</label><input type="text" id="mConjuge" value="${m?esc(m.conjuge||''):''}"></div>
+        <div class="field"><label>Profissão</label><input type="text" id="mProfissao" value="${m?esc(m.profissao||''):''}"></div>
+      </div>
+      <div>
+        <div class="field"><label>Origem (sua última igreja)</label><input type="text" id="mOrigemIgreja" value="${m?esc(m.origemIgreja||''):''}"></div>
+        <div class="field"><label>Foi aceito como membro por</label>
+          <select id="mFormaAceitacao">
+            <option value="" ${!m||!m.formaAceitacao?'selected':''}>-- Selecione --</option>
+            ${['Aclamação','Batismo','Carta Transferência'].map(o=>`<option ${m&&m.formaAceitacao===o?'selected':''}>${o}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="row" style="justify-content:flex-end;margin-top:10px">
+      ${m?`<button class="btn danger" onclick="excluirMembro('${m.id}')">🗑️ Excluir</button>`:''}
+      <button class="btn primary" onclick="salvarMembro(${m?`'${m.id}'`:'null'})">Salvar</button>
+    </div>`);
+}
+function salvarMembro(id){
+  const nome = document.getElementById('mNome').value.trim();
+  if(!nome) return alert('Informe o nome do membro/colaborador.');
+  const dados = {
+    nome, categoria: document.getElementById('mCategoria').value, tel: document.getElementById('mTel').value.trim(), email: document.getElementById('mEmail').value.trim(),
+    endereco: document.getElementById('mEndereco').value.trim(), nascimento: document.getElementById('mNascimento').value,
+    estadoCivil: document.getElementById('mEstadoCivil').value, status: document.getElementById('mStatus').value,
+    batizado: document.getElementById('mBatizado').value, dataCadastro: document.getElementById('mDataCadastro').value,
+    cargo: document.getElementById('mCargo').value.trim(),
+    ministerios: document.getElementById('mMinisterios').value.split(',').map(s=>s.trim()).filter(Boolean),
+    obs: document.getElementById('mObs').value.trim(),
+    pai: document.getElementById('mPai').value.trim(),
+    mae: document.getElementById('mMae').value.trim(),
+    filhos: document.getElementById('mFilhos').value.split(',').map(s=>s.trim()).filter(Boolean),
+    conjuge: document.getElementById('mConjuge').value.trim(),
+    profissao: document.getElementById('mProfissao').value.trim(),
+    origemIgreja: document.getElementById('mOrigemIgreja').value.trim(),
+    formaAceitacao: document.getElementById('mFormaAceitacao').value
+  };
+  if(id){
+    const m = db.membros.find(x => x.id === id);
+    Object.assign(m, dados);
+  } else {
+    db.membros.push(Object.assign({ id: uid('mem') }, dados));
+    addNotification('membro', 'Novo Cadastro', `👥 ${nome} foi cadastrado(a) como ${dados.categoria}.`);
+  }
+  save(); closeModal();
+}
+function excluirMembro(id){
+  if(confirm('Excluir este registro? Essa ação não pode ser desfeita.')){
+    db.membros = db.membros.filter(x => x.id !== id);
+    save(); closeModal();
+  }
+}
+function statusPillClass(status){
+  return { 'Ativo':'st-ativo','Afastado':'st-afastado','Transferido':'st-transferido','Desligado':'st-desligado' }[status] || 'b-gray';
+}
+function renderMembros(){
+  const table = document.getElementById('tabelaMembros');
+  if(!table) return;
+  const busca = (document.getElementById('membroBusca')?.value || '').toLowerCase();
+  const filtroCategoria = document.getElementById('membroFiltroCategoria')?.value || 'all';
+  const filtroStatus = document.getElementById('membroFiltroStatus')?.value || 'all';
+
+  const selCat = document.getElementById('membroFiltroCategoria');
+  if(selCat){
+    const atual = selCat.value;
+    selCat.innerHTML = '<option value="all">Todas as Categorias</option>' + CATEGORIAS_MEMBRO.map(c => `<option value="${c}">${c}</option>`).join('');
+    selCat.value = atual;
+  }
+
+  let lista = db.membros.slice();
+  if(busca) lista = lista.filter(m => m.nome.toLowerCase().includes(busca) || (m.categoria||'').toLowerCase().includes(busca));
+  if(filtroCategoria !== 'all') lista = lista.filter(m => m.categoria === filtroCategoria);
+  if(filtroStatus !== 'all') lista = lista.filter(m => m.status === filtroStatus);
+  lista.sort((a,b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+
+  const header = `<tr><th></th><th>Nome</th><th>Categoria</th><th>Contato</th><th>Status</th><th>Batizado</th><th>Cadastro</th><th></th></tr>`;
+  const rows = lista.map(m => {
+    return `<tr>
+      <td><input type="checkbox" ${fichasSelecionadas.has(m.id)?'checked':''} onchange="toggleFichaSelecionada('${m.id}', this.checked)" title="Selecionar pra imprimir/exportar junto com outras"></td>
+      <td><b>${esc(m.nome)}</b>${m.cargo?`<br><small class="muted">${esc(m.cargo)}</small>`:''}</td>
+      <td><span class="badge b-purple">${esc(m.categoria||'Membro')}</span></td>
+      <td>${esc(m.tel||'-')}</td>
+      <td><span class="pill-status ${statusPillClass(m.status)}">${esc(m.status)}</span></td>
+      <td>${m.batizado==='Sim'?'✅ Sim':'— Não'}</td>
+      <td>${fmtData(m.dataCadastro)}</td>
+      <td style="white-space:nowrap">
+        <button class="btn" style="font-size:11px" onclick="abrirModalMembro('${m.id}')">✏️ Editar</button>
+        <button class="btn" style="font-size:11px" onclick="imprimirFichaMembro('${m.id}')" title="Imprimir Ficha de Membro">🖨️</button>
+        <button class="btn" style="font-size:11px" onclick="exportarFichaMembroPDF('${m.id}')" title="Exportar Ficha em PDF">📄 PDF</button>
+      </td>
+    </tr>`;
+  }).join('');
+  table.innerHTML = header + (rows || '<tr><td colspan="8" style="text-align:center;padding:20px" class="muted">Nenhum registro encontrado.</td></tr>');
+
+  document.getElementById('goalText').textContent = db.membros.filter(m => m.status === 'Ativo').length;
+}
+function exportarMembrosExcel(){
+  const busca = (document.getElementById('membroBusca')?.value || '').toLowerCase();
+  const filtroCategoria = document.getElementById('membroFiltroCategoria')?.value || 'all';
+  const filtroStatus = document.getElementById('membroFiltroStatus')?.value || 'all';
+  let lista = db.membros.slice();
+  if(busca) lista = lista.filter(m => m.nome.toLowerCase().includes(busca) || (m.categoria||'').toLowerCase().includes(busca));
+  if(filtroCategoria !== 'all') lista = lista.filter(m => m.categoria === filtroCategoria);
+  if(filtroStatus !== 'all') lista = lista.filter(m => m.status === filtroStatus);
+  lista.sort((a,b) => a.nome.localeCompare(b.nome,'pt-BR'));
+
+  let html = '<table border="1"><tr>' +
+    '<th>Nome</th><th>Categoria</th><th>Status</th><th>Telefone</th><th>E-mail</th><th>Batizado</th><th>Data de Cadastro</th><th>Data de Nascimento</th>' +
+    '</tr>';
+  lista.forEach(m => {
+    html += `<tr><td>${esc(m.nome)}</td><td>${esc(m.categoria||'-')}</td><td>${esc(m.status)}</td><td>${esc(m.tel||'-')}</td><td>${esc(m.email||'-')}</td><td>${m.batizado==='Sim'?'Sim':'Não'}</td><td>${fmtData(m.dataCadastro)}</td><td>${fmtData(m.nascimento)}</td></tr>`;
+  });
+  html += '</table>';
+
+  const blob = new Blob(['﻿' + html], {type:'application/vnd.ms-excel'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `membros_colaboradores_${new Date().toISOString().slice(0,10)}.xls`;
+  a.click();
+}
+
+// ===================== FICHA DE MEMBRO (IMPRIMIR / EXPORTAR PDF) =====================
+// Monta a mesma ficha em papel (título, espaço pra foto 3x4, dados do cadastro
+// e linhas em branco pro final) tanto pra imprimir direto quanto pra baixar em PDF.
+// Tudo em milímetros (não em pixel) pra que o espaço da foto saia EXATAMENTE 3x4cm
+// no papel, e não "aproximadamente", que é o que pixel garante.
+// opts.compact = true é usado quando 2 fichas vão sair na mesma folha: encolhe
+// fontes/espaçamentos (menos linhas de anotação), mas o quadro da foto continua
+// sempre 30mm x 40mm nos dois modos -- isso não muda.
+function fmtDataFichaOuVazio(d){
+  if(!d) return '';
+  const dt = new Date(d + 'T12:00:00');
+  return isNaN(dt.getTime()) ? '' : dt.toLocaleDateString('pt-BR');
+}
+// Campo com valor: rótulo + valor sublinhado numa linha só.
+// Campo SEM valor: fica com o rótulo em cima e uma linha em branco BEM MAIOR
+// embaixo (pra dar espaço de escrever à mão depois) -- antes era só um traço
+// fininho, por isso ficava pequeno demais pra escrever.
+function campoFicha(label, valor, largura, compact){
+  const estiloLargura = largura ? `display:inline-block;width:${largura};vertical-align:top;` : '';
+  const preenchido = valor && String(valor).trim();
+  if(preenchido){
+    return `<div style="margin-bottom:${compact?'1.6mm':'2.6mm'};${estiloLargura}">${esc(label)}: <b style="border-bottom:0.35mm solid #000;padding:0 1mm">${esc(valor)}</b></div>`;
+  }
+  const alturaLinha = compact ? '5mm' : '7mm';
+  return `<div style="margin-bottom:${compact?'1.6mm':'2.6mm'};${estiloLargura}">
+    <div style="font-size:${compact?'2.6mm':'2.9mm'};color:#555">${esc(label)}:</div>
+    <div style="border-bottom:0.35mm solid #000;height:${alturaLinha}"></div>
+  </div>`;
+}
+function checkboxFicha(marcado, label){
+  return `<span style="display:inline-flex;align-items:center;gap:1.4mm;margin-right:5mm;white-space:nowrap">
+    <span style="display:inline-block;width:3.4mm;height:3.4mm;border:0.4mm solid #000;text-align:center;line-height:3mm;font-size:2.6mm;font-weight:700">${marcado?'X':''}</span>${esc(label)}
+  </span>`;
+}
+function fichaMembroHtml(m, opts){
+  const compact = !!(opts && opts.compact);
+  const filhosTxt = (m.filhos && m.filhos.length) ? m.filhos.join(', ') : '';
+  const dataAceitacao = fmtDataFichaOuVazio(m.dataCadastro);
+  const fSize = compact ? '3.1mm' : '3.6mm';
+  const notasQtd = compact ? 2 : 5;
+  const notasAltura = compact ? '5mm' : '7mm';
+  return `
+  <div style="page-break-inside:avoid;width:190mm;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;box-sizing:border-box;font-size:${fSize};line-height:1.45">
+    <h1 style="text-align:center;font-size:${compact?'5.4mm':'6.5mm'};letter-spacing:0.3mm;margin:0 0 1.5mm;font-weight:800">FICHA DE MEMBROS</h1>
+    <div style="margin-bottom:${compact?'2mm':'4mm'}">Igreja: <b style="border-bottom:0.35mm solid #000;padding:0 1mm">${esc(brand.nome)}</b></div>
+
+    <div style="display:flex;gap:5mm;margin-bottom:1mm">
+      <div style="width:30mm;height:40mm;border:0.4mm dashed #777;display:flex;align-items:center;justify-content:center;text-align:center;font-size:2.8mm;color:#777;flex-shrink:0">
+        Espaço para<br>foto 3x4
+      </div>
+      <div style="flex:1">
+        ${campoFicha('Nome', m.nome, null, compact)}
+        <div style="display:flex;gap:6mm;flex-wrap:wrap">
+          ${campoFicha('Pai', m.pai, '46%', compact)}
+          ${campoFicha('Mãe', m.mae, '46%', compact)}
+        </div>
+        ${campoFicha('Filhos(as)', filhosTxt, null, compact)}
+      </div>
+    </div>
+
+    <div style="display:flex;gap:6mm;flex-wrap:wrap;margin-top:1mm">
+      ${campoFicha('Cônjuge', m.conjuge, '60%', compact)}
+      ${campoFicha('Telefone', m.tel, '34%', compact)}
+    </div>
+
+    <div style="margin-bottom:${compact?'1.6mm':'2.6mm'}">
+      Estado Civil:&nbsp;&nbsp;
+      ${checkboxFicha(m.estadoCivil==='Casado(a)', 'Casado(a)')}
+      ${checkboxFicha(m.estadoCivil==='Solteiro(a)', 'Solteiro(a)')}
+      ${checkboxFicha(m.estadoCivil==='Viúvo(a)', 'Viúvo(a)')}
+    </div>
+
+    ${campoFicha('End.', m.endereco, null, compact)}
+
+    <div style="display:flex;gap:6mm;flex-wrap:wrap">
+      ${campoFicha('Profissão', m.profissao, '55%', compact)}
+      ${campoFicha('E-mail', m.email, '40%', compact)}
+    </div>
+
+    ${campoFicha('Origem (sua última igreja)', m.origemIgreja, null, compact)}
+
+    <div style="margin-top:${compact?'1mm':'2mm'};margin-bottom:1.4mm">Foi aceito como membro nesta Igreja:</div>
+    <div style="margin-bottom:${compact?'2mm':'3.6mm'};padding-left:1.4mm">
+      ${checkboxFicha(m.formaAceitacao==='Aclamação', 'Aclamação')}
+      ${checkboxFicha(m.formaAceitacao==='Batismo', 'Batismo')}
+      ${checkboxFicha(m.formaAceitacao==='Carta Transferência', 'Carta Transferência')}
+    </div>
+    <div>Data: <b style="border-bottom:0.35mm solid #000;padding:0 2.6mm">${dataAceitacao || '____/____/______'}</b></div>
+
+    <div style="margin-top:${compact?'3mm':'6.5mm'};padding-top:${compact?'2mm':'3.6mm'};border-top:0.25mm solid #999">
+      <div style="font-weight:700;margin-bottom:${compact?'2mm':'3.6mm'}">Anotações / Observações Adicionais</div>
+      ${Array.from({length:notasQtd}).map(() => `<div style="border-bottom:0.35mm solid #000;height:${notasAltura}"></div>`).join('')}
+    </div>
+  </div>`;
+}
+// Página de impressão em branco/A4, usada tanto pra 1 ficha quanto pro lote de várias.
+function abrirJanelaImpressaoFichas(titulo, corpoHtml){
+  const win = window.open('', '_blank');
+  if(!win){ alert('Não foi possível abrir a janela de impressão. Verifique se o navegador bloqueou o pop-up.'); return null; }
+  win.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(titulo)}</title>
+    <style>@page{ size:A4; margin:10mm } body{ margin:0 }</style>
+    </head><body>${corpoHtml}</body></html>`);
+  win.document.close(); win.focus();
+  setTimeout(() => win.print(), 350);
+  return win;
+}
+function imprimirFichaMembro(id){
+  const m = db.membros.find(x => x.id === id);
+  if(!m) return;
+  abrirJanelaImpressaoFichas(`Ficha de Membro - ${m.nome}`, fichaMembroHtml(m));
+}
+async function exportarFichaMembroPDF(id){
+  const m = db.membros.find(x => x.id === id);
+  if(!m) return;
+  await exportarFichasParaPDF([m], `ficha_${(m.nome||'membro').toLowerCase().replace(/[^a-z0-9]+/g,'_')}.pdf`);
+}
+
+// ---------- Seleção de várias fichas pra imprimir/exportar juntas (2 por folha) ----------
+// Um Set preserva a ordem em que os itens foram marcados, então a ordem de
+// impressão é a mesma ordem em que a pessoa foi selecionando na tabela.
+let fichasSelecionadas = new Set();
+function toggleFichaSelecionada(id, marcado){
+  if(marcado) fichasSelecionadas.add(id); else fichasSelecionadas.delete(id);
+  atualizarBarraFichasSelecionadas();
+}
+function limparSelecaoFichas(){
+  fichasSelecionadas.clear();
+  atualizarBarraFichasSelecionadas();
+  renderMembros();
+}
+function atualizarBarraFichasSelecionadas(){
+  const bar = document.getElementById('barraFichasSelecionadas');
+  if(!bar) return;
+  const n = fichasSelecionadas.size;
+  bar.style.display = n > 0 ? 'flex' : 'none';
+  const countEl = document.getElementById('fichasSelecionadasCount');
+  if(countEl) countEl.textContent = n;
+}
+function membrosSelecionadosOrdenados(){
+  return Array.from(fichasSelecionadas).map(id => db.membros.find(x => x.id === id)).filter(Boolean);
+}
+// Agrupa de 2 em 2 -- cada grupo vira uma folha A4. Cada ficha individualmente
+// tem page-break-inside:avoid, então se as duas de um grupo não couberem juntas
+// (dado muito extenso), a impressão empurra a segunda pra folha seguinte sozinha
+// em vez de cortar ou espremer o conteúdo -- prioriza ficar legível.
+function paginarDuasPorFolha(lista){
+  const paginas = [];
+  for(let i = 0; i < lista.length; i += 2) paginas.push(lista.slice(i, i + 2));
+  return paginas;
+}
+function imprimirFichasSelecionadas(){
+  const membros = membrosSelecionadosOrdenados();
+  if(membros.length === 0) return alert('Selecione ao menos uma ficha na tabela (marque a caixinha ao lado do nome).');
+  const paginas = paginarDuasPorFolha(membros);
+  const corpo = paginas.map((par, i) => `
+    <div style="${i>0?'page-break-before:always;':''}">
+      ${par.map(m => fichaMembroHtml(m, {compact:true})).join('<div style="border-top:0.3mm dashed #bbb;margin:5mm 0"></div>')}
+    </div>
+  `).join('');
+  abrirJanelaImpressaoFichas('Fichas de Membro', corpo);
+}
+async function exportarFichasSelecionadasPDF(){
+  const membros = membrosSelecionadosOrdenados();
+  if(membros.length === 0) return alert('Selecione ao menos uma ficha na tabela (marque a caixinha ao lado do nome).');
+  await exportarFichasParaPDF(membros, `fichas_membros_${new Date().toISOString().slice(0,10)}.pdf`);
+}
+// Motor comum de exportação: recebe uma lista de membros, agrupa de 2 em 2,
+// tira um "print" em alta resolução de cada folha (fora da tela) e monta um
+// PDF de várias páginas em A4 -- usado tanto pra 1 ficha só quanto pro lote.
+async function exportarFichasParaPDF(membros, nomeArquivo){
+  const stage = document.getElementById('exportStageIgreja');
+  const paginas = paginarDuasPorFolha(membros);
+  const { jsPDF } = window.jspdf;
+  let pdf = null;
+  for(let i = 0; i < paginas.length; i++){
+    const par = paginas[i];
+    const compact = par.length > 1;
+    stage.innerHTML = `<div style="width:190mm">${par.map(m => fichaMembroHtml(m, {compact})).join('<div style="border-top:0.3mm dashed #bbb;margin:5mm 0"></div>')}</div>`;
+    const alvo = stage.firstElementChild;
+    await new Promise(r => setTimeout(r, 60));
+    const canvas = await html2canvas(alvo, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+    stage.innerHTML = '';
+    const imgData = canvas.toDataURL('image/png');
+    const larguraMM = 190;
+    const alturaMM = Math.min((canvas.height * larguraMM) / canvas.width, 277);
+    if(!pdf){
+      pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
+    } else {
+      pdf.addPage('a4', 'p');
+    }
+    pdf.addImage(imgData, 'PNG', 10, 10, larguraMM, alturaMM);
+  }
+  if(pdf) pdf.save(nomeArquivo);
+}
+
+// ===================== FINANCEIRO (POR CULTO) =====================
+const CATEGORIAS_ENTRADA = ['Dízimo','Oferta','Oferta em Geral','Oferta Especial','Campanha','Doação','Outros'];
+const FORMAS_PAGAMENTO = ['Várias formas (geral)','Dinheiro','Pix','Cartão','Transferência','Boleto'];
+const CATEGORIAS_SAIDA = ['Aluguel/Manutenção','Contas (água/luz/internet)','Missões','Ação Social','Material/Eventos','Folha/Ajuda de Custo','Outros'];
+
+function abrirModalCulto(id){
+  const c = id ? db.cultos.find(x => x.id === id) : null;
+  openModalHtml(`
+    <div class="between"><h2>${c?'Editar':'Novo'} Culto</h2><button class="btn" onclick="closeModal()">✕</button></div>
+    <div class="field"><label>Nome do Culto</label><input type="text" id="cultoNome" placeholder="Ex: Culto de Celebração" value="${c?esc(c.nome):''}"></div>
+    <div class="grid2">
+      <div class="field"><label>Dia da semana</label><select id="cultoDia"><option value="">Sem dia fixo</option>${DIAS_SEMANA_CULTO.map(d=>`<option ${diaDoCulto(c)===d?'selected':''}>${d}</option>`).join('')}</select></div>
+      <div class="field"><label>Horário</label><input type="time" id="cultoHorario" value="${c?c.horario||'':''}"></div>
+    </div>
+    <small class="muted">Cultos com o mesmo nome mas horários diferentes (ex: 9h e 18h) devem ser cadastrados separadamente, para que a arrecadação de cada um seja somada à parte.</small>
+    <div class="row" style="justify-content:flex-end;margin-top:10px">
+      ${c?`<button class="btn danger" onclick="excluirCulto('${c.id}')">🗑️ Excluir</button>`:''}
+      <button class="btn primary" onclick="salvarCulto(${c?`'${c.id}'`:'null'})">Salvar</button>
+    </div>`);
+}
+function salvarCulto(id){
+  const nome = document.getElementById('cultoNome').value.trim();
+  if(!nome) return alert('Informe o nome do culto.');
+  const dados = { nome, horario: document.getElementById('cultoHorario').value, dia: document.getElementById('cultoDia').value };
+  if(id){ Object.assign(db.cultos.find(x=>x.id===id), dados); }
+  else{ db.cultos.push(Object.assign({ id: uid('culto') }, dados)); }
+  save(); closeModal();
+}
+function excluirCulto(id){
+  if(confirm('Excluir este culto? Os lançamentos financeiros já vinculados a ele ficarão sem culto associado.')){
+    db.financeiro.forEach(f => { if(f.cultoId === id) f.cultoId = ''; });
+    db.cultos = db.cultos.filter(x => x.id !== id);
+    save(); closeModal();
+  }
+}
+// ---- Dia da semana do culto (campo novo; para cultos antigos, tenta descobrir pelo nome)
+function diaDoCulto(c){
+  if (c && c.dia) return c.dia;
+  const n = String((c && c.nome) || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  if (n.includes('segunda')) return 'Segunda';
+  if (n.includes('terca')) return 'Terça';
+  if (n.includes('quarta')) return 'Quarta';
+  if (n.includes('quinta')) return 'Quinta';
+  if (n.includes('sexta')) return 'Sexta';
+  if (n.includes('sabado')) return 'Sábado';
+  if (n.includes('domingo')) return 'Domingo';
+  return '';
+}
+function ordenarCultos(lista){
+  const pos = d => { const i = DIAS_SEMANA_CULTO.indexOf(d); return i < 0 ? 99 : i; };
+  return lista.slice().sort((a, b) => pos(diaDoCulto(a)) - pos(diaDoCulto(b)) || (a.horario || '').localeCompare(b.horario || '') || (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
+}
+function restaurarCultosPadrao(){
+  const faltando = listaCultosPadrao().filter(p => !db.cultos.some(c => diaDoCulto(c) === p.dia && (c.horario || '') === p.horario));
+  if (!faltando.length) return alert('Todos os cultos padrão já estão cadastrados.');
+  if (!confirm(`Adicionar ${faltando.length} culto(s) padrão que estão faltando?\n\n` + faltando.map(c => `• ${c.dia} ${c.horario} — ${c.nome}`).join('\n') + '\n\nOs cultos que você já tem não serão alterados.')) return;
+  faltando.forEach(c => db.cultos.push(Object.assign({ id: uid('culto') }, c)));
+  save();
+}
+
+// ---- Lançar as ofertas do dia: um campo de valor para cada horário
+const NOME_DIA_JS = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+function abrirLancamentoOfertasDia(dataStr){
+  const data = dataStr || new Date().toISOString().slice(0, 10);
+  const dia = NOME_DIA_JS[new Date(data + 'T12:00:00').getDay()];
+  const doDia = ordenarCultos(db.cultos.filter(c => diaDoCulto(c) === dia));
+  const outros = ordenarCultos(db.cultos.filter(c => diaDoCulto(c) !== dia));
+  const linha = c => `<div class="between" style="gap:10px;padding:6px 0;border-bottom:1px solid var(--line)">
+      <span style="font-size:13px"><b>${esc(rotuloCulto(c))}</b>${diaDoCulto(c) ? ` <small class="muted">(${esc(diaDoCulto(c))})</small>` : ''}</span>
+      <input type="number" step="0.01" min="0" class="ofertaDiaValor" data-culto="${c.id}" placeholder="R$ 0,00" style="max-width:140px">
+    </div>`;
+  openModalHtml(`
+    <div class="between"><h2>💰 Lançar Ofertas do Dia</h2><button class="btn" onclick="closeModal()">✕</button></div>
+    <div class="grid2">
+      <div class="field"><label>Data</label><input type="date" id="ofertaDiaData" value="${data}" onchange="abrirLancamentoOfertasDia(this.value)"></div>
+      <div class="field"><label>Categoria</label><select id="ofertaDiaCategoria">${CATEGORIAS_ENTRADA.map(c => `<option ${c === 'Oferta em Geral' ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+    </div>
+    <div class="field"><label>Forma de Pagamento</label><select id="ofertaDiaForma">${FORMAS_PAGAMENTO.map(o => `<option ${o === 'Várias formas (geral)' ? 'selected' : ''}>${o}</option>`).join('')}</select></div>
+    <p class="muted" style="font-size:12px;margin:4px 0 8px">Preencha o valor de cada horário. Os horários deixados em branco não são lançados.</p>
+    <h3 style="font-size:14px;margin:8px 0 4px">Cultos de ${esc(dia)}</h3>
+    ${doDia.length ? doDia.map(linha).join('') : '<p class="muted" style="font-size:12px">Nenhum culto cadastrado para este dia.</p>'}
+    ${outros.length ? `<details style="margin-top:10px"><summary style="cursor:pointer;font-size:13px;font-weight:700">Outros cultos (${outros.length})</summary>${outros.map(linha).join('')}</details>` : ''}
+    <div class="between" style="margin-top:12px"><b>Total: <span id="ofertaDiaTotal">${fmtMoeda(0)}</span></b>
+      <button class="btn primary" onclick="salvarOfertasDia()">Salvar lançamentos</button></div>`);
+  document.querySelectorAll('.ofertaDiaValor').forEach(inp => inp.addEventListener('input', () => {
+    const t = [...document.querySelectorAll('.ofertaDiaValor')].reduce((a, i) => a + (parseFloat(i.value) || 0), 0);
+    document.getElementById('ofertaDiaTotal').textContent = fmtMoeda(t);
+  }));
+}
+function salvarOfertasDia(){
+  const data = document.getElementById('ofertaDiaData').value;
+  if (!data) return alert('Informe a data.');
+  const categoria = document.getElementById('ofertaDiaCategoria').value;
+  const forma = document.getElementById('ofertaDiaForma').value;
+  const itens = [...document.querySelectorAll('.ofertaDiaValor')].map(i => ({ cultoId: i.dataset.culto, valor: parseFloat(i.value) || 0 })).filter(x => x.valor > 0);
+  if (!itens.length) return alert('Preencha o valor de pelo menos um horário.');
+  itens.forEach(x => db.financeiro.push({ id: uid('fin'), tipo: 'entrada', categoria, valor: x.valor, data, formaPagamento: forma, cultoId: x.cultoId, descricao: '' }));
+  save(); closeModal();
+  alert(`${itens.length} lançamento(s) salvos. Total: ${fmtMoeda(itens.reduce((a, x) => a + x.valor, 0))}`);
+}
+
+function rotuloCulto(c){ return c.horario ? `${c.nome} — ${c.horario}` : c.nome; }
+function renderCultos(){
+  const el = document.getElementById('listaCultos');
+  if(el){
+    const cultosOrdenados = ordenarCultos(db.cultos);
+    el.innerHTML = cultosOrdenados.length ? cultosOrdenados.map(c => `
+      <div class="between" style="padding:8px 0;border-bottom:1px solid var(--line)">
+        <b>⛪ ${diaDoCulto(c) && !String(c.nome||'').toLowerCase().includes(diaDoCulto(c).toLowerCase().slice(0,4)) ? esc(diaDoCulto(c)) + ' · ' : ''}${esc(rotuloCulto(c))}</b>
+        <div class="row" style="gap:6px;flex-wrap:nowrap">
+          <button class="btn green" style="font-size:11px" onclick="abrirModalFinanceiro('entrada', null, {cultoId:'${c.id}'})">💰 Lançar</button>
+          <button class="btn" style="font-size:11px" onclick="abrirModalCulto('${c.id}')">✏️ Editar</button>
+        </div>
+      </div>`).join('') : '<p class="muted">Nenhum culto cadastrado ainda. Cadastre os cultos fixos da igreja com o horário (ex: Culto de Celebração — 09:00, Culto de Celebração — 18:00) para acompanhar a arrecadação de cada um separadamente.</p>';
+  }
+
+  const resumoEl = document.getElementById('resumoCultos');
+  if(resumoEl){
+    const hoje = new Date(); hoje.setHours(0,0,0,0);
+    const inicioSemana = new Date(hoje); inicioSemana.setDate(hoje.getDate() - hoje.getDay());
+    const mesKey = `${hoje.getFullYear()}-${String(hoje.getMonth()+1).padStart(2,'0')}`;
+    const anoKey = `${hoje.getFullYear()}`;
+    const hojeKey = `${hoje.getFullYear()}-${String(hoje.getMonth()+1).padStart(2,'0')}-${String(hoje.getDate()).padStart(2,'0')}`;
+
+    function somaCulto(cultoId, filtro){
+      return db.financeiro.filter(f => f.tipo === 'entrada' && f.cultoId === cultoId && f.data && filtro(f.data)).reduce((a,f)=>a+Number(f.valor||0),0);
+    }
+    resumoEl.innerHTML = db.cultos.length ? `<table><tr><th>Culto</th><th>Hoje</th><th>Esta Semana</th><th>Este Mês</th><th>Este Ano</th></tr>` +
+      ordenarCultos(db.cultos).map(c => {
+        const dHoje = somaCulto(c.id, d => d === hojeKey);
+        const dSemana = somaCulto(c.id, d => new Date(d+'T12:00:00') >= inicioSemana);
+        const dMes = somaCulto(c.id, d => d.startsWith(mesKey));
+        const dAno = somaCulto(c.id, d => d.startsWith(anoKey));
+        return `<tr><td><b>${esc(rotuloCulto(c))}</b></td><td>${fmtMoeda(dHoje)}</td><td>${fmtMoeda(dSemana)}</td><td>${fmtMoeda(dMes)}</td><td>${fmtMoeda(dAno)}</td></tr>`;
+      }).join('') + `</table>` : '<p class="muted">Cadastre cultos acima para ver aqui o resumo de arrecadação por dia, semana, mês e ano.</p>';
+  }
+}
+
+function abrirModalFinanceiro(tipo, id, preset){
+  const f = id ? db.financeiro.find(x => x.id === id) : null;
+  preset = preset || {};
+  const categorias = (f ? f.tipo : tipo) === 'entrada' ? CATEGORIAS_ENTRADA : CATEGORIAS_SAIDA;
+  openModalHtml(`
+    <div class="between"><h2>${f?'Editar':'Nova'} ${(f?f.tipo:tipo)==='entrada'?'Entrada':'Saída'}</h2><button class="btn" onclick="closeModal()">✕</button></div>
+    <input type="hidden" id="finTipo" value="${f?f.tipo:tipo}">
+    <div class="grid2">
+      <div class="field"><label>Categoria</label><select id="finCategoria">${categorias.map(c=>`<option ${(f&&f.categoria===c)||(!f&&preset.cultoId&&c==='Oferta em Geral')?'selected':''}>${c}</option>`).join('')}</select></div>
+      <div class="field"><label>Valor (R$)</label><input type="number" step="0.01" id="finValor" value="${f?f.valor:''}"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Data</label><input type="date" id="finData" value="${f&&f.data?f.data:new Date().toISOString().slice(0,10)}"></div>
+      <div class="field"><label>Forma de Pagamento</label>
+        <select id="finForma">${FORMAS_PAGAMENTO.map(o=>`<option ${(f&&f.formaPagamento===o)||(!f&&preset.cultoId&&o==='Várias formas (geral)')?'selected':''}>${o}</option>`).join('')}</select>
+      </div>
+    </div>
+    <div class="field"><label>Culto (opcional)</label><select id="finCulto"><option value="">Não vinculado / Geral</option>${ordenarCultos(db.cultos).map(c=>`<option value="${c.id}" ${(f&&f.cultoId===c.id)||(!f&&preset.cultoId===c.id)?'selected':''}>${esc(rotuloCulto(c))}</option>`).join('')}</select></div>
+    <div class="field"><label>Descrição</label><input type="text" id="finDescricao" value="${f?esc(f.descricao||''):''}"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:10px">
+      ${f?`<button class="btn danger" onclick="excluirFinanceiro('${f.id}')">🗑️ Excluir</button>`:''}
+      <button class="btn primary" onclick="salvarFinanceiro(${f?`'${f.id}'`:'null'})">Salvar</button>
+    </div>`);
+}
+function salvarFinanceiro(id){
+  const valor = parseFloat(document.getElementById('finValor').value);
+  if(!valor || valor <= 0) return alert('Informe um valor válido.');
+  const dados = { tipo: document.getElementById('finTipo').value, categoria: document.getElementById('finCategoria').value, valor,
+    data: document.getElementById('finData').value, formaPagamento: document.getElementById('finForma').value,
+    cultoId: document.getElementById('finCulto').value, descricao: document.getElementById('finDescricao').value.trim() };
+  if(id){ Object.assign(db.financeiro.find(x=>x.id===id), dados); }
+  else{ db.financeiro.push(Object.assign({id: uid('fin')}, dados)); }
+  save(); closeModal();
+}
+function excluirFinanceiro(id){ if(confirm('Excluir este lançamento?')){ db.financeiro = db.financeiro.filter(x=>x.id!==id); save(); closeModal(); } }
+function atualizarFiltroFinanceiroTipo(){
+  const tipo = document.getElementById('finFiltroTipo').value;
+  document.getElementById('finFiltroDia').style.display = tipo === 'dia' ? 'inline-block' : 'none';
+  document.getElementById('finFiltroSemana').style.display = tipo === 'semana' ? 'inline-block' : 'none';
+  document.getElementById('finFiltroMes').style.display = tipo === 'mes' ? 'inline-block' : 'none';
+  document.getElementById('finFiltroAno').style.display = tipo === 'ano' ? 'inline-block' : 'none';
+  document.getElementById('finFiltroPersonalizadoWrap').style.display = tipo === 'personalizado' ? 'inline-flex' : 'none';
+  renderFinanceiro();
+}
+function obterFiltroFinanceiroPeriodo(){
+  const tipo = document.getElementById('finFiltroTipo')?.value || 'todos';
+  if(tipo === 'dia'){
+    const d = document.getElementById('finFiltroDia')?.value;
+    if(!d) return { ativo:false, predicate:()=>true, label:'Todo o Período' };
+    return { ativo:true, predicate: data => data === d, label: `Dia ${fmtData(d)}` };
+  }
+  if(tipo === 'semana'){
+    const d = document.getElementById('finFiltroSemana')?.value;
+    if(!d) return { ativo:false, predicate:()=>true, label:'Todo o Período' };
+    const base = new Date(d + 'T12:00:00');
+    const inicioSemana = new Date(base); inicioSemana.setDate(base.getDate() - base.getDay());
+    const fimSemana = new Date(inicioSemana); fimSemana.setDate(inicioSemana.getDate() + 6);
+    const iniStr = `${inicioSemana.getFullYear()}-${String(inicioSemana.getMonth()+1).padStart(2,'0')}-${String(inicioSemana.getDate()).padStart(2,'0')}`;
+    const fimStr = `${fimSemana.getFullYear()}-${String(fimSemana.getMonth()+1).padStart(2,'0')}-${String(fimSemana.getDate()).padStart(2,'0')}`;
+    return { ativo:true, predicate: data => data >= iniStr && data <= fimStr, label: `Semana de ${fmtData(iniStr)} até ${fmtData(fimStr)}` };
+  }
+  if(tipo === 'mes'){
+    const m = document.getElementById('finFiltroMes')?.value;
+    if(!m) return { ativo:false, predicate:()=>true, label:'Todo o Período' };
+    const [ano, mes] = m.split('-');
+    return { ativo:true, predicate: data => (data||'').startsWith(m), label: `${MESES_NOMES[Number(mes)-1]} de ${ano}` };
+  }
+  if(tipo === 'ano'){
+    const a = document.getElementById('finFiltroAno')?.value;
+    if(!a) return { ativo:false, predicate:()=>true, label:'Todo o Período' };
+    return { ativo:true, predicate: data => (data||'').startsWith(a), label: `Ano de ${a}` };
+  }
+  if(tipo === 'personalizado'){
+    const de = document.getElementById('finFiltroDe')?.value;
+    const ate = document.getElementById('finFiltroAte')?.value;
+    if(!de && !ate) return { ativo:false, predicate:()=>true, label:'Todo o Período' };
+    return { ativo:true, predicate: data => (!de || data >= de) && (!ate || data <= ate), label: `${de?fmtData(de):'Início'} até ${ate?fmtData(ate):'Hoje'}` };
+  }
+  return { ativo:false, predicate:()=>true, label:'Todo o Período' };
+}
+function renderFinanceiro(){
+  const table = document.getElementById('tabelaFinanceiro');
+  if(!table) return;
+  const canView = !currentUser || currentUser.isAdmin || currentUser.canViewFinanceiro;
+  const filtroPeriodo = obterFiltroFinanceiroPeriodo();
+  const catFiltro = document.getElementById('finFiltroCategoria')?.value || 'all';
+  const cultoFiltro = document.getElementById('finFiltroCulto')?.value || 'all';
+
+  const selAno = document.getElementById('finFiltroAno');
+  if(selAno && !selAno.dataset.populated){
+    const anoAtual = new Date().getFullYear();
+    const anos = [];
+    for(let y = anoAtual - 5; y <= anoAtual + 1; y++) anos.push(y);
+    selAno.innerHTML = anos.map(y => `<option value="${y}" ${y===anoAtual?'selected':''}>${y}</option>`).join('');
+    selAno.dataset.populated = '1';
+  }
+
+  const selCat = document.getElementById('finFiltroCategoria');
+  if(selCat){
+    const atual = selCat.value;
+    selCat.innerHTML = '<option value="all">Todas</option>' + [...CATEGORIAS_ENTRADA, ...CATEGORIAS_SAIDA].filter((v,i,a)=>a.indexOf(v)===i).map(c=>`<option value="${c}">${c}</option>`).join('');
+    selCat.value = atual;
+  }
+  const selCulto = document.getElementById('finFiltroCulto');
+  if(selCulto){
+    const atual = selCulto.value;
+    selCulto.innerHTML = '<option value="all">Todos</option>' + db.cultos.map(c=>`<option value="${c.id}">${esc(rotuloCulto(c))}</option>`).join('');
+    selCulto.value = atual;
+  }
+
+  if(!canView){
+    table.innerHTML = '<tr><td style="text-align:center;padding:30px" class="muted">🔒 Você não tem permissão para ver o financeiro.</td></tr>';
+    ['finEntradasMes','finSaidasMes','finSaldoMes','finSaldoTotal'].forEach(id => document.getElementById(id).textContent = '—');
+    return;
+  }
+
+  let lista = db.financeiro.slice();
+  if(filtroPeriodo.ativo) lista = lista.filter(f => f.data && filtroPeriodo.predicate(f.data));
+  if(catFiltro !== 'all') lista = lista.filter(f => f.categoria === catFiltro);
+  if(cultoFiltro !== 'all') lista = lista.filter(f => f.cultoId === cultoFiltro);
+  lista.sort((a,b) => new Date(b.data||0) - new Date(a.data||0));
+
+  const header = `<tr><th>Data</th><th>Tipo</th><th>Categoria</th><th>Descrição</th><th>Culto</th><th>Forma</th><th>Valor</th><th></th></tr>`;
+  const rows = lista.map(f => {
+    const culto = db.cultos.find(c => c.id === f.cultoId);
+    return `<tr>
+      <td>${fmtData(f.data)}</td>
+      <td><span class="badge ${f.tipo==='entrada'?'b-green':'b-red'}">${f.tipo==='entrada'?'Entrada':'Saída'}</span></td>
+      <td>${esc(f.categoria)}</td><td>${esc(f.descricao||'-')}</td><td>${culto?esc(rotuloCulto(culto)):'-'}</td><td>${esc(f.formaPagamento||'-')}</td>
+      <td style="font-weight:700;color:${f.tipo==='entrada'?'var(--green)':'#b91c1c'}">${f.tipo==='entrada'?'+':'-'} ${fmtMoeda(f.valor)}</td>
+      <td><button class="btn" style="font-size:11px" onclick="abrirModalFinanceiro('${f.tipo}','${f.id}')">✏️</button></td>
+    </tr>`;
+  }).join('');
+  table.innerHTML = header + (rows || '<tr><td colspan="8" style="text-align:center;padding:20px" class="muted">Nenhum lançamento encontrado.</td></tr>');
+
+  const periodoTopo = document.getElementById('finPeriodoTopoSel')?.value || 'mes';
+  const finTopoDe = document.getElementById('finTopoDe')?.value;
+  const finTopoAte = document.getElementById('finTopoAte')?.value;
+  const labelTopo = labelPeriodo(periodoTopo, finTopoDe, finTopoAte);
+  document.getElementById('finEntradasLabel').textContent = `Entradas (${labelTopo})`;
+  document.getElementById('finSaidasLabel').textContent = `Saídas (${labelTopo})`;
+  document.getElementById('finSaldoLabel').textContent = `Saldo (${labelTopo})`;
+  const filtroTopo = predicadoPeriodo(periodoTopo, finTopoDe, finTopoAte);
+  const doPeriodo = db.financeiro.filter(f => f.data && filtroTopo(f.data));
+  const entradasPeriodo = doPeriodo.filter(f=>f.tipo==='entrada').reduce((a,f)=>a+Number(f.valor||0),0);
+  const saidasPeriodo = doPeriodo.filter(f=>f.tipo==='saida').reduce((a,f)=>a+Number(f.valor||0),0);
+  const totalEntradas = db.financeiro.filter(f=>f.tipo==='entrada').reduce((a,f)=>a+Number(f.valor||0),0);
+  const totalSaidas = db.financeiro.filter(f=>f.tipo==='saida').reduce((a,f)=>a+Number(f.valor||0),0);
+  document.getElementById('finEntradasMes').textContent = fmtMoeda(entradasPeriodo);
+  document.getElementById('finSaidasMes').textContent = fmtMoeda(saidasPeriodo);
+  document.getElementById('finSaldoMes').textContent = fmtMoeda(entradasPeriodo - saidasPeriodo);
+  document.getElementById('finSaldoTotal').textContent = fmtMoeda(totalEntradas - totalSaidas);
+}
+function imprimirRelatorioFinanceiro(){
+  const filtroPeriodo = obterFiltroFinanceiroPeriodo();
+  const catFiltro = document.getElementById('finFiltroCategoria')?.value || 'all';
+  const cultoFiltro = document.getElementById('finFiltroCulto')?.value || 'all';
+
+  let lista = db.financeiro.slice();
+  if(filtroPeriodo.ativo) lista = lista.filter(f => f.data && filtroPeriodo.predicate(f.data));
+  if(catFiltro !== 'all') lista = lista.filter(f => f.categoria === catFiltro);
+  if(cultoFiltro !== 'all') lista = lista.filter(f => f.cultoId === cultoFiltro);
+  lista.sort((a,b) => new Date(a.data||0) - new Date(b.data||0));
+
+  const totalEntradas = lista.filter(f=>f.tipo==='entrada').reduce((a,f)=>a+Number(f.valor||0),0);
+  const totalSaidas = lista.filter(f=>f.tipo==='saida').reduce((a,f)=>a+Number(f.valor||0),0);
+
+  const linhas = lista.map(f => {
+    const culto = db.cultos.find(c => c.id === f.cultoId);
+    return `<tr>
+      <td>${fmtData(f.data)}</td>
+      <td>${f.tipo==='entrada'?'Entrada':'Saída'}</td>
+      <td>${esc(f.categoria)}</td>
+      <td>${esc(f.descricao||'-')}</td>
+      <td>${culto?esc(rotuloCulto(culto)):'-'}</td>
+      <td style="text-align:right">${f.tipo==='entrada'?'+ ':'- '}${fmtMoeda(f.valor)}</td>
+    </tr>`;
+  }).join('');
+
+  const cultoNome = cultoFiltro !== 'all' ? rotuloCulto(db.cultos.find(c => c.id === cultoFiltro) || {}) : '';
+
+  const win = window.open('', '_blank');
+  if(!win) return alert('Não foi possível abrir a janela de impressão. Verifique se o navegador bloqueou o pop-up.');
+  win.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Relatório Financeiro</title>
+    <style>
+      body{font-family:Arial,sans-serif;padding:24px;color:#111}
+      h1{margin:0 0 4px}
+      .meta{color:#555;margin-bottom:18px;font-size:13px}
+      table{width:100%;border-collapse:collapse;font-size:12px}
+      th,td{border:1px solid #ccc;padding:6px 8px;text-align:left}
+      th{background:#f1f1f1}
+      .totais{margin-top:16px;font-size:14px}
+      .totais div{margin-bottom:4px}
+      .totais b{display:inline-block;min-width:170px}
+    </style></head><body>
+    <h1>Relatório Financeiro</h1>
+    <div class="meta">${esc(filtroPeriodo.label)}${catFiltro!=='all'?' • Categoria: '+esc(catFiltro):''}${cultoFiltro!=='all'?' • Culto: '+esc(cultoNome):''} — gerado em ${new Date().toLocaleDateString('pt-BR')}</div>
+    <table><tr><th>Data</th><th>Tipo</th><th>Categoria</th><th>Descrição</th><th>Culto</th><th style="text-align:right">Valor</th></tr>
+    ${linhas || '<tr><td colspan="6" style="text-align:center;color:#777">Nenhum lançamento no período selecionado.</td></tr>'}
+    </table>
+    <div class="totais">
+      <div><b>Total de Entradas:</b> ${fmtMoeda(totalEntradas)}</div>
+      <div><b>Total de Saídas:</b> ${fmtMoeda(totalSaidas)}</div>
+      <div><b>Saldo do Período:</b> ${fmtMoeda(totalEntradas - totalSaidas)}</div>
+    </div>
+    </body></html>`);
+  win.document.close(); win.focus();
+  setTimeout(() => win.print(), 350);
+}
+
+// ===================== AGENDA (CALENDÁRIO VISUAL) =====================
+const MESES_NOMES_AGENDA = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+let calendarCurrentDate = new Date();
+function prevMonth(){ calendarCurrentDate.setMonth(calendarCurrentDate.getMonth()-1); renderAgenda(); }
+function nextMonth(){ calendarCurrentDate.setMonth(calendarCurrentDate.getMonth()+1); renderAgenda(); }
+function goToToday(){ calendarCurrentDate = new Date(); renderAgenda(); }
+
+function abrirModalEvento(id, dataPreset){
+  const e = id ? db.eventos.find(x => x.id === id) : null;
+  const dataInicial = e ? e.data : (dataPreset || new Date().toISOString().slice(0,10));
+  openModalHtml(`
+    <div class="between"><h2>${e?'Editar':'Novo'} Evento</h2><button class="btn" onclick="closeModal()">✕</button></div>
+    <div class="field"><label>Título</label><input type="text" id="evTitulo" value="${e?esc(e.titulo):''}"></div>
+    <div class="grid2">
+      <div class="field"><label>Data</label><input type="date" id="evData" value="${dataInicial}"></div>
+      <div class="field"><label>Hora</label><input type="time" id="evHora" value="${e?e.hora||'':''}"></div>
+    </div>
+    <div class="field"><label>Local</label><input type="text" id="evLocal" value="${e?esc(e.local||''):''}"></div>
+    <div class="field"><label>Descrição</label><textarea id="evDescricao" rows="2">${e?esc(e.descricao||''):''}</textarea></div>
+    <div class="row" style="justify-content:flex-end;margin-top:10px">
+      ${e?`<button class="btn danger" onclick="excluirEvento('${e.id}')">🗑️ Excluir</button>`:''}
+      <button class="btn primary" onclick="salvarEvento(${e?`'${e.id}'`:'null'})">Salvar</button>
+    </div>`);
+}
+function salvarEvento(id){
+  const titulo = document.getElementById('evTitulo').value.trim();
+  if(!titulo) return alert('Informe o título do evento.');
+  const dados = { titulo, data: document.getElementById('evData').value, hora: document.getElementById('evHora').value,
+    local: document.getElementById('evLocal').value.trim(), descricao: document.getElementById('evDescricao').value.trim() };
+  if(id){ Object.assign(db.eventos.find(x=>x.id===id), dados); }
+  else{ db.eventos.push(Object.assign({id: uid('evt')}, dados)); addNotification('evento','Novo Evento na Agenda', `📅 ${titulo} agendado para ${fmtData(dados.data)}.`); }
+  save(); closeModal();
+}
+function excluirEvento(id){ if(confirm('Excluir este evento?')){ db.eventos = db.eventos.filter(x=>x.id!==id); save(); closeModal(); } }
+
+function renderAgenda(){
+  const calEl = document.getElementById('calendar');
+  if(!calEl) return;
+  const year = calendarCurrentDate.getFullYear();
+  const month = calendarCurrentDate.getMonth();
+  const titleEl = document.getElementById('currentMonthYear');
+  if(titleEl) titleEl.textContent = `${MESES_NOMES_AGENDA[month]} de ${year}`;
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const totalDays = new Date(year, month + 1, 0).getDate();
+  const now = new Date();
+  const isCurMonth = (now.getFullYear() === year && now.getMonth() === month);
+
+  let cells = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(x=>`<div class="day dow">${x}</div>`).join('');
+  for(let i=0; i<firstDay; i++) cells += '<div class="day" style="background:#f8fafc;cursor:default"></div>';
+
+  for(let day=1; day<=totalDays; day++){
+    const isToday = isCurMonth && (now.getDate() === day);
+    const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+    const diaSemanaNome = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'][new Date(year, month, day).getDay()];
+
+    const cultosDia = (db.horariosCulto||[]).filter(h => h.repete !== false ? (h.dia === diaSemanaNome || h.dia === 'Todos os Dias') : h.dataUnica === dateStr)
+      .sort((a,b) => (a.horario||'').localeCompare(b.horario||''));
+    const campanhasDia = (db.campanhas||[]).filter(c => c.dataInicio && dateStr >= c.dataInicio && dateStr <= (c.dataFim || c.dataInicio)
+      && (!c.diaSemana || c.diaSemana === diaSemanaNome));
+    const eventosDia = db.eventos.filter(e => e.data === dateStr).sort((a,b) => (a.hora||'').localeCompare(b.hora||''));
+
+    const cultoHtml = cultosDia.map(c => `<div class="event-item culto" onclick="event.stopPropagation();abrirModalHorarioCulto('${c.id}')">⛪ ${c.horario?esc(c.horario)+' ':''}${esc(c.nome)}</div>`).join('');
+    const campanhaHtml = campanhasDia.map(c => `<div class="event-item campanha" onclick="event.stopPropagation();abrirModalCampanha('${c.id}')">📣 ${c.horario?esc(c.horario)+' ':''}${esc(c.nome)}</div>`).join('');
+    const eventHtml = eventosDia.map(e => `<div class="event-item" onclick="event.stopPropagation();abrirModalEvento('${e.id}')">📌 ${e.hora?esc(e.hora)+' ':''}${esc(e.titulo)}</div>`).join('');
+
+    cells += `<div class="day ${isToday?'current-today':''}" onclick="abrirModalEvento(null,'${dateStr}')" title="Clique para agendar um evento neste dia"><b>${day}</b>${cultoHtml}${campanhaHtml}${eventHtml}</div>`;
+  }
+  calEl.innerHTML = cells;
+}
+
+// ===================== BÍBLIA =====================
+const LIVROS_BIBLIA = [
+  {n:'Gênesis',c:'GEN'},{n:'Êxodo',c:'EXO'},{n:'Levítico',c:'LEV'},{n:'Números',c:'NUM'},{n:'Deuteronômio',c:'DEU'},
+  {n:'Josué',c:'JOS'},{n:'Juízes',c:'JDG'},{n:'Rute',c:'RUT'},{n:'1 Samuel',c:'1SA'},{n:'2 Samuel',c:'2SA'},
+  {n:'1 Reis',c:'1KI'},{n:'2 Reis',c:'2KI'},{n:'1 Crônicas',c:'1CH'},{n:'2 Crônicas',c:'2CH'},{n:'Esdras',c:'EZR'},
+  {n:'Neemias',c:'NEH'},{n:'Ester',c:'EST'},{n:'Jó',c:'JOB'},{n:'Salmos',c:'PSA'},{n:'Provérbios',c:'PRO'},
+  {n:'Eclesiastes',c:'ECC'},{n:'Cantares',c:'SNG'},{n:'Isaías',c:'ISA'},{n:'Jeremias',c:'JER'},{n:'Lamentações',c:'LAM'},
+  {n:'Ezequiel',c:'EZK'},{n:'Daniel',c:'DAN'},{n:'Oséias',c:'HOS'},{n:'Joel',c:'JOL'},{n:'Amós',c:'AMO'},
+  {n:'Obadias',c:'OBA'},{n:'Jonas',c:'JON'},{n:'Miquéias',c:'MIC'},{n:'Naum',c:'NAM'},{n:'Habacuque',c:'HAB'},
+  {n:'Sofonias',c:'ZEP'},{n:'Ageu',c:'HAG'},{n:'Zacarias',c:'ZEC'},{n:'Malaquias',c:'MAL'},
+  {n:'Mateus',c:'MAT'},{n:'Marcos',c:'MRK'},{n:'Lucas',c:'LUK'},{n:'João',c:'JHN'},{n:'Atos',c:'ACT'},
+  {n:'Romanos',c:'ROM'},{n:'1 Coríntios',c:'1CO'},{n:'2 Coríntios',c:'2CO'},{n:'Gálatas',c:'GAL'},{n:'Efésios',c:'EPH'},
+  {n:'Filipenses',c:'PHP'},{n:'Colossenses',c:'COL'},{n:'1 Tessalonicenses',c:'1TH'},{n:'2 Tessalonicenses',c:'2TH'},
+  {n:'1 Timóteo',c:'1TI'},{n:'2 Timóteo',c:'2TI'},{n:'Tito',c:'TIT'},{n:'Filemom',c:'PHM'},{n:'Hebreus',c:'HEB'},
+  {n:'Tiago',c:'JAS'},{n:'1 Pedro',c:'1PE'},{n:'2 Pedro',c:'2PE'},{n:'1 João',c:'1JN'},{n:'2 João',c:'2JN'},
+  {n:'3 João',c:'3JN'},{n:'Judas',c:'JUD'},{n:'Apocalipse',c:'REV'}
+];
+const VERSOES_BIBLIA = { ARC: {id:212, abrev:'ARC'}, NTLH: {id:211, abrev:'NTLH'}, NVT: {id:1930, abrev:'NVT'} };
+let bibliaVersaoAtual = 'ARC';
+function selecionarVersaoBiblia(v){
+  bibliaVersaoAtual = v;
+  document.querySelectorAll('.biblia-tab-pill').forEach(el => el.classList.toggle('active', el.dataset.v === v));
+}
+function abrirCapituloBiblia(){
+  const livroCod = document.getElementById('bibliaLivro').value;
+  const cap = parseInt(document.getElementById('bibliaCapitulo').value, 10) || 1;
+  const v = VERSOES_BIBLIA[bibliaVersaoAtual];
+  const url = `https://www.bible.com/pt/bible/${v.id}/${livroCod}.${cap}.${v.abrev}`;
+  window.open(url, '_blank', 'noopener');
+}
+function renderBiblia(){
+  const sel = document.getElementById('bibliaLivro');
+  if(sel && !sel.dataset.populated){
+    sel.innerHTML = LIVROS_BIBLIA.map(l => `<option value="${l.c}">${l.n}</option>`).join('');
+    sel.dataset.populated = '1';
+  }
+}
+
+// ===================== ESBOÇOS E PREGAÇÕES =====================
+function abrirModalSermao(id){
+  const s = id ? db.sermoes.find(x => x.id === id) : null;
+  openModalHtml(`
+    <div class="between"><h2>${s?'Editar':'Novo'} Esboço/Pregação</h2><button class="btn" onclick="closeModal()">✕</button></div>
+    <div class="grid2">
+      <div class="field"><label>Tema</label><input type="text" id="sermTema" value="${s?esc(s.tema):''}"></div>
+      <div class="field"><label>Data</label><input type="date" id="sermData" value="${s&&s.data?s.data:new Date().toISOString().slice(0,10)}"></div>
+    </div>
+    <div class="field"><label>Pregador(a)</label><input type="text" id="sermPregador" value="${s?esc(s.pregador||''):''}"></div>
+
+    <div class="field"><label>Mensagem / Esboço</label><textarea id="sermTexto" rows="12">${s?esc(s.texto||''):''}</textarea></div>
+    <div class="row" style="justify-content:flex-end;margin-top:10px">
+      ${s?`<button class="btn danger" onclick="excluirSermao('${s.id}')">🗑️ Excluir</button>`:''}
+      ${s?`<button class="btn gray" onclick="imprimirSermao('${s.id}')">🖨️ Imprimir</button>`:''}
+      <button class="btn primary" onclick="salvarSermao(${s?`'${s.id}'`:'null'})">Salvar</button>
+    </div>`);
+}
+function salvarSermao(id){
+  const tema = document.getElementById('sermTema').value.trim();
+  if(!tema) return alert('Informe o tema da mensagem.');
+  const dados = { tema, data: document.getElementById('sermData').value, pregador: document.getElementById('sermPregador').value.trim(),
+    texto: document.getElementById('sermTexto').value };
+  if(id){ Object.assign(db.sermoes.find(x=>x.id===id), dados); }
+  else{ db.sermoes.push(Object.assign({id: uid('serm')}, dados)); addNotification('sermao','Novo Esboço Cadastrado', `📝 "${tema}" foi salvo.`); }
+  save(); closeModal();
+}
+function excluirSermao(id){ if(confirm('Excluir este esboço/pregação?')){ db.sermoes = db.sermoes.filter(x=>x.id!==id); save(); closeModal(); } }
+function imprimirSermao(id){
+  const s = db.sermoes.find(x => x.id === id);
+  if(!s) return;
+  const win = window.open('', '_blank');
+  if(!win) return alert('Não foi possível abrir a janela de impressão. Verifique se o navegador bloqueou o pop-up.');
+  win.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${esc(s.tema)}</title>
+    <style>
+      body{font-family:Georgia,'Times New Roman',serif;padding:48px;color:#111;line-height:1.7;max-width:760px;margin:0 auto}
+      h1{font-size:24px;margin:0 0 4px}
+      .meta{color:#555;font-size:13px;margin-bottom:28px;border-bottom:1px solid #ccc;padding-bottom:14px}
+      .texto{white-space:pre-wrap;font-size:15px}
+      @media print{ body{padding:0} }
+    </style></head><body>
+    <h1>${esc(s.tema)}</h1>
+    <div class="meta">${s.pregador?'Pregador(a): '+esc(s.pregador)+' &nbsp;•&nbsp; ':''}${fmtData(s.data)}</div>
+    <div class="texto">${esc(s.texto||'')}</div>
+    </body></html>`);
+  win.document.close();
+  win.focus();
+  setTimeout(() => win.print(), 350);
+}
+function renderSermoes(){
+  const el = document.getElementById('listaSermoes');
+  if(!el) return;
+  const busca = (document.getElementById('sermaoBusca')?.value || '').toLowerCase();
+  let lista = db.sermoes.slice();
+  if(busca) lista = lista.filter(s => s.tema.toLowerCase().includes(busca) || (s.pregador||'').toLowerCase().includes(busca));
+  lista.sort((a,b) => new Date(b.data||0) - new Date(a.data||0));
+  el.innerHTML = lista.length ? lista.map(s => `
+    <div class="card" style="margin-bottom:10px">
+      <div class="between">
+        <div><b>${esc(s.tema)}</b><br><small class="muted">${fmtData(s.data)} ${s.pregador?'• '+esc(s.pregador):''}</small></div>
+        <div class="row">
+          <button class="btn gray" style="font-size:11px" onclick="imprimirSermao('${s.id}')">🖨️ Imprimir</button>
+          <button class="btn" style="font-size:11px" onclick="abrirModalSermao('${s.id}')">✏️ Abrir</button>
+        </div>
+      </div>
+      ${s.texto?`<p style="font-size:13px;margin:8px 0 0;white-space:pre-wrap;max-height:80px;overflow:hidden;color:#475569">${esc(s.texto.slice(0,220))}${s.texto.length>220?'...':''}</p>`:''}
+    </div>`).join('') : '<p class="muted">Nenhum esboço ou pregação cadastrada ainda.</p>';
+}
+
+// ===================== INFORMAÇÕES (Horários de Culto, Campanhas & Links Úteis) =====================
+function abrirModalHorarioCulto(id){
+  const h = id ? db.horariosCulto.find(x => x.id === id) : null;
+  const repete = !h || h.repete !== false;
+  openModalHtml(`
+    <div class="between"><h2>${h?'Editar':'Novo'} Horário de Culto</h2><button class="btn" onclick="closeModal()">✕</button></div>
+    <div class="field"><label>Nome do Culto</label><input type="text" id="hNome" placeholder="Ex: Culto de Celebração" value="${h?esc(h.nome):''}"></div>
+    <div class="field">
+      <label><input type="checkbox" id="hRepete" style="width:auto" ${repete?'checked':''} onchange="document.getElementById('hDiaWrap').style.display=this.checked?'block':'none';document.getElementById('hDataUnicaWrap').style.display=this.checked?'none':'block';"> Repete toda semana</label>
+    </div>
+    <div class="grid2">
+      <div id="hDiaWrap" class="field" style="display:${repete?'block':'none'}">
+        <label>Dia da Semana</label>
+        <select id="hDia">${['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Todos os Dias'].map(o=>`<option ${h&&h.dia===o?'selected':''}>${o}</option>`).join('')}</select>
+      </div>
+      <div id="hDataUnicaWrap" class="field" style="display:${repete?'none':'block'}">
+        <label>Data</label>
+        <input type="date" id="hDataUnica" value="${h&&h.dataUnica?h.dataUnica:''}">
+      </div>
+      <div class="field"><label>Horário</label><input type="time" id="hHorario" value="${h?h.horario||'':''}"></div>
+    </div>
+    <div class="field"><label>Local/Observação (opcional)</label><input type="text" id="hLocal" placeholder="Ex: Templo Sede, Salão 2..." value="${h?esc(h.local||''):''}"></div>
+    <small class="muted">Cultos que repetem toda semana (ex: todo domingo, toda quarta) aparecem automaticamente na Agenda em todas as ocorrências. Marque "Todos os Dias" para um culto diário, ou desmarque "Repete" para um culto de data única.</small>
+    <div class="row" style="justify-content:flex-end;margin-top:10px">
+      ${h?`<button class="btn danger" onclick="excluirHorarioCulto('${h.id}')">🗑️ Excluir</button>`:''}
+      <button class="btn primary" onclick="salvarHorarioCulto(${h?`'${h.id}'`:'null'})">Salvar</button>
+    </div>`);
+}
+function salvarHorarioCulto(id){
+  const nome = document.getElementById('hNome').value.trim();
+  if(!nome) return alert('Informe o nome do culto.');
+  const repete = document.getElementById('hRepete').checked;
+  const dataUnica = document.getElementById('hDataUnica').value;
+  if(!repete && !dataUnica) return alert('Informe a data desse culto de data única, ou marque "Repete toda semana".');
+  const dados = { nome, repete, dia: repete ? document.getElementById('hDia').value : '', dataUnica: repete ? '' : dataUnica,
+    horario: document.getElementById('hHorario').value, local: document.getElementById('hLocal').value.trim() };
+  if(id){ Object.assign(db.horariosCulto.find(x=>x.id===id), dados); }
+  else{ db.horariosCulto.push(Object.assign({id: uid('hor')}, dados)); }
+  save(); closeModal();
+}
+function excluirHorarioCulto(id){ if(confirm('Excluir este horário?')){ db.horariosCulto = db.horariosCulto.filter(x=>x.id!==id); save(); closeModal(); } }
+
+function abrirModalCampanha(id){
+  const c = id ? db.campanhas.find(x => x.id === id) : null;
+  openModalHtml(`
+    <div class="between"><h2>${c?'Editar':'Nova'} Campanha</h2><button class="btn" onclick="closeModal()">✕</button></div>
+    <div class="field"><label>Nome da Campanha</label><input type="text" id="campNome" placeholder="Ex: Campanha do Bazar Beneficente" value="${c?esc(c.nome):''}"></div>
+    <div class="grid2">
+      <div class="field"><label>Status</label><select id="campStatus">${['Planejada','Em Andamento','Concluída'].map(o=>`<option ${c&&c.status===o?'selected':''}>${o}</option>`).join('')}</select></div>
+      <div class="field"><label>Meta (opcional)</label><input type="text" id="campMeta" placeholder="Ex: R$ 20.000,00" value="${c?esc(c.meta||''):''}"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Data de Início</label><input type="date" id="campInicio" value="${c&&c.dataInicio?c.dataInicio:''}"></div>
+      <div class="field"><label>Data de Término (opcional)</label><input type="date" id="campFim" value="${c&&c.dataFim?c.dataFim:''}"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Ocorre</label><select id="campDiaSemana">
+        <option value="" ${!c||!c.diaSemana?'selected':''}>Todos os dias do período</option>
+        ${ORDEM_DIAS.map(d=>`<option value="${d}" ${c&&c.diaSemana===d?'selected':''}>Somente toda(o) ${d}</option>`).join('')}
+      </select></div>
+      <div class="field"><label>Horário (opcional)</label><input type="time" id="campHorario" value="${c?c.horario||'':''}"></div>
+    </div>
+    <small class="muted">Use "Todos os dias do período" pra uma campanha corrida (ex: bazar de 3 dias seguidos). Use "Somente toda(o) [dia]" pra uma campanha que se repete semanalmente num dia fixo dentro do período (ex: toda quarta, de março a maio).</small>
+    <div class="field" style="margin-top:8px"><label>Descrição</label><textarea id="campDescricao" rows="2">${c?esc(c.descricao||''):''}</textarea></div>
+    <div class="row" style="justify-content:flex-end;margin-top:10px">
+      ${c?`<button class="btn danger" onclick="excluirCampanha('${c.id}')">🗑️ Excluir</button>`:''}
+      <button class="btn primary" onclick="salvarCampanha(${c?`'${c.id}'`:'null'})">Salvar</button>
+    </div>`);
+}
+function salvarCampanha(id){
+  const nome = document.getElementById('campNome').value.trim();
+  if(!nome) return alert('Informe o nome da campanha.');
+  const dados = { nome, status: document.getElementById('campStatus').value, meta: document.getElementById('campMeta').value.trim(),
+    dataInicio: document.getElementById('campInicio').value, dataFim: document.getElementById('campFim').value,
+    diaSemana: document.getElementById('campDiaSemana').value, horario: document.getElementById('campHorario').value,
+    descricao: document.getElementById('campDescricao').value.trim() };
+  if(id){ Object.assign(db.campanhas.find(x=>x.id===id), dados); }
+  else{ db.campanhas.push(Object.assign({id: uid('camp')}, dados)); addNotification('campanha','Nova Campanha Cadastrada', `📣 ${nome} foi cadastrada.`); }
+  save(); closeModal();
+}
+function excluirCampanha(id){ if(confirm('Excluir esta campanha?')){ db.campanhas = db.campanhas.filter(x=>x.id!==id); save(); closeModal(); } }
+
+function abrirModalLinkUtil(id){
+  const l = id ? db.linksUteis.find(x => x.id === id) : null;
+  openModalHtml(`
+    <div class="between"><h2>${l?'Editar':'Novo'} Link</h2><button class="btn" onclick="closeModal()">✕</button></div>
+    <div class="field"><label>Título</label><input type="text" id="lTitulo" placeholder="Ex: Transmissão ao Vivo (YouTube)" value="${l?esc(l.titulo):''}"></div>
+    <div class="field"><label>URL</label><input type="text" id="lUrl" placeholder="https://..." value="${l?esc(l.url):''}"></div>
+    <div class="field"><label>Descrição (opcional)</label><input type="text" id="lDescricao" value="${l?esc(l.descricao||''):''}"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:10px">
+      ${l?`<button class="btn danger" onclick="excluirLinkUtil('${l.id}')">🗑️ Excluir</button>`:''}
+      <button class="btn primary" onclick="salvarLinkUtil(${l?`'${l.id}'`:'null'})">Salvar</button>
+    </div>`);
+}
+function salvarLinkUtil(id){
+  const titulo = document.getElementById('lTitulo').value.trim();
+  let url = document.getElementById('lUrl').value.trim();
+  if(!titulo || !url) return alert('Informe o título e a URL do link.');
+  if(!/^https?:\/\//i.test(url)) url = 'https://' + url;
+  const dados = { titulo, url, descricao: document.getElementById('lDescricao').value.trim() };
+  if(id){ Object.assign(db.linksUteis.find(x=>x.id===id), dados); }
+  else{ db.linksUteis.push(Object.assign({id: uid('link')}, dados)); }
+  save(); closeModal();
+}
+function excluirLinkUtil(id){ if(confirm('Excluir este link?')){ db.linksUteis = db.linksUteis.filter(x=>x.id!==id); save(); closeModal(); } }
+
+const ORDEM_DIAS = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+function renderInformacoes(){
+  const elHorarios = document.getElementById('listaHorariosCulto');
+  const elCampanhas = document.getElementById('listaCampanhas');
+  const elLinks = document.getElementById('listaLinksUteis');
+  if(!elHorarios || !elCampanhas || !elLinks) return;
+
+  const horarios = db.horariosCulto.slice().sort((a,b) => ORDEM_DIAS.indexOf(a.dia) - ORDEM_DIAS.indexOf(b.dia) || (a.horario||'').localeCompare(b.horario||''));
+  elHorarios.innerHTML = horarios.length ? `<table><tr><th>Culto</th><th>Recorrência</th><th>Horário</th><th>Local</th><th></th></tr>` +
+    horarios.map(h => {
+      const recorrencia = h.repete === false ? `Data única: ${fmtData(h.dataUnica)}` : (h.dia === 'Todos os Dias' ? 'Todos os dias' : `Toda(o) ${esc(h.dia)}`);
+      return `<tr>
+      <td><b>${esc(h.nome)}</b></td><td>${recorrencia}</td><td>${h.horario||'-'}</td><td>${esc(h.local||'-')}</td>
+      <td><button class="btn" style="font-size:11px" onclick="abrirModalHorarioCulto('${h.id}')">✏️</button></td>
+    </tr>`;
+    }).join('') + `</table>` : '<p class="muted">Nenhum horário de culto cadastrado ainda.</p>';
+
+  const statusBadge = { 'Planejada':'b-blue', 'Em Andamento':'b-gold', 'Concluída':'b-green' };
+  const campanhas = db.campanhas.slice().sort((a,b) => new Date(b.dataInicio||0) - new Date(a.dataInicio||0));
+  elCampanhas.innerHTML = campanhas.length ? campanhas.map(c => `
+    <div class="between" style="padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start">
+      <div>
+        <b>${esc(c.nome)}</b> <span class="badge ${statusBadge[c.status]||'b-gray'}">${esc(c.status)}</span><br>
+        <small class="muted">${c.dataInicio?fmtData(c.dataInicio):'Sem data definida'}${c.dataFim?' até '+fmtData(c.dataFim):''}${c.diaSemana?' • Somente toda(o) '+esc(c.diaSemana):''}${c.horario?' às '+c.horario:''}${c.meta?' • Meta: '+esc(c.meta):''}</small>
+        ${c.descricao?`<p style="font-size:13px;margin:6px 0 0">${esc(c.descricao)}</p>`:''}
+      </div>
+      <button class="btn" style="font-size:11px" onclick="abrirModalCampanha('${c.id}')">✏️</button>
+    </div>`).join('') : '<p class="muted">Nenhuma campanha cadastrada ainda.</p>';
+
+  elLinks.innerHTML = db.linksUteis.length ? db.linksUteis.map(l => `
+    <div class="between" style="padding:10px 0;border-bottom:1px solid var(--line)">
+      <div>
+        <b>${esc(l.titulo)}</b><br>
+        <a href="${esc(l.url)}" target="_blank" rel="noopener" style="font-size:12px;color:var(--blue)">${esc(l.url)}</a>
+        ${l.descricao?`<br><small class="muted">${esc(l.descricao)}</small>`:''}
+      </div>
+      <button class="btn" style="font-size:11px" onclick="abrirModalLinkUtil('${l.id}')">✏️</button>
+    </div>`).join('') : '<p class="muted">Nenhum link cadastrado ainda.</p>';
+}
+
+// ===================== ANIVERSARIANTES =====================
+const MESES_NOMES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+function renderAniversarios(){
+  const sel = document.getElementById('aniversarioMesFiltro');
+  if(sel && !sel.dataset.populated){
+    sel.innerHTML = MESES_NOMES.map((m,i) => `<option value="${i}">${m}</option>`).join('');
+    sel.value = new Date().getMonth();
+    sel.dataset.populated = '1';
+  }
+  const el = document.getElementById('listaAniversariantes');
+  if(!el || !sel) return;
+  const mes = parseInt(sel.value, 10);
+  const lista = db.membros.filter(m => m.nascimento && new Date(m.nascimento + 'T12:00:00').getMonth() === mes)
+    .sort((a,b) => new Date(a.nascimento+'T12:00:00').getDate() - new Date(b.nascimento+'T12:00:00').getDate());
+  el.innerHTML = lista.length ? `<table><tr><th>Dia</th><th>Nome</th><th>Idade</th></tr>` +
+    lista.map(m => {
+      const dt = new Date(m.nascimento + 'T12:00:00');
+      const idade = new Date().getFullYear() - dt.getFullYear();
+      return `<tr><td>${dt.getDate()}</td><td>${esc(m.nome)}</td><td>${idade} anos</td></tr>`;
+    }).join('') + '</table>' : '<p class="muted">Nenhum aniversariante neste mês.</p>';
+
+  // Próximos 7 dias (usado no dashboard)
+  const dashEl = document.getElementById('dashAniversariantesProximos');
+  if(dashEl){
+    const hoje = new Date(); hoje.setHours(0,0,0,0);
+    const proximos = db.membros.filter(m => m.nascimento).map(m => {
+      const nasc = new Date(m.nascimento + 'T12:00:00');
+      let prox = new Date(hoje.getFullYear(), nasc.getMonth(), nasc.getDate());
+      if(prox < hoje) prox = new Date(hoje.getFullYear()+1, nasc.getMonth(), nasc.getDate());
+      const dias = Math.round((prox - hoje) / 86400000);
+      return { nome: m.nome, dias, dataLabel: prox.toLocaleDateString('pt-BR') };
+    }).filter(x => x.dias <= 7).sort((a,b) => a.dias - b.dias);
+    dashEl.innerHTML = proximos.length ? proximos.map(p => `<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>🎂 ${esc(p.nome)}</span><span class="muted">${p.dias===0?'Hoje!':p.dataLabel}</span></div>`).join('') : '<p class="muted">Nenhum aniversariante nos próximos 7 dias.</p>';
+  }
+}
+
+function eloToast(msg){ const el = document.getElementById('eloToastBox'); if(!el) return alert(msg); el.textContent = msg; el.style.display = 'block'; clearTimeout(window.__eloT); window.__eloT = setTimeout(() => el.style.display = 'none', 4000); }
+
+// ================== RECUPERAÇÃO DE SENHA OFFLINE ==================
+// Funciona sem internet e sem banco na nuvem. Cada usuário gera um CÓDIGO DE
+// RECUPERAÇÃO em Configurações. O CRM guarda só o "hash" do código (uma impressão
+// digital irreversível), nunca o código em si. Quem esquecer a senha digita o
+// código e cadastra uma senha nova. Depois de usado, o código é trocado por outro.
+// Quem não tiver código pede ao gestor, que redefine a senha em Permissões.
+
+// SHA-256 em JavaScript puro (funciona até abrindo o arquivo direto no PC)
+function eloSha256(ascii){
+  function rr(v, n){ return (v >>> n) | (v << (32 - n)); }
+  const maxWord = Math.pow(2, 32); let result = ''; const words = []; const bitLen = ascii.length * 8;
+  let hash = [], k = []; let primeCounter = 0; const isComposite = {};
+  for (let c = 2; primeCounter < 64; c++) {
+    if (!isComposite[c]) {
+      for (let i = 0; i < 313; i += c) isComposite[i] = c;
+      hash[primeCounter] = (Math.pow(c, .5) * maxWord) | 0;
+      k[primeCounter++] = (Math.pow(c, 1 / 3) * maxWord) | 0;
+    }
+  }
+  hash = hash.slice(0, 8);
+  ascii += '\x80';
+  while (ascii.length % 64 - 56) ascii += '\x00';
+  for (let i = 0; i < ascii.length; i++) {
+    const j = ascii.charCodeAt(i);
+    if (j >> 8) return '';
+    words[i >> 2] |= j << ((3 - i) % 4) * 8;
+  }
+  words[words.length] = ((bitLen / maxWord) | 0);
+  words[words.length] = (bitLen);
+  for (let j = 0; j < words.length;) {
+    const w = words.slice(j, j += 16); const oldHash = hash; hash = hash.slice(0, 8);
+    for (let i = 0; i < 64; i++) {
+      const w15 = w[i - 15], w2 = w[i - 2]; const a = hash[0], e = hash[4];
+      const temp1 = hash[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i]
+        + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+      const temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash = [(temp1 + temp2) | 0].concat(hash); hash[4] = (hash[4] + temp1) | 0;
+    }
+    for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+  }
+  for (let i = 0; i < 8; i++) for (let j = 3; j + 1; j--) { const b = (hash[i] >> (j * 8)) & 255; result += ((b < 16) ? 0 : '') + b.toString(16); }
+  return result;
+}
+
+const ELO_CODIGO_ALFABETO = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // sem 0/O, 1/I/L pra não confundir
+function eloNormalizarCodigo(c){ return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+function eloHashCodigo(userId, codigo){ return eloSha256('elo-rec|' + userId + '|' + eloNormalizarCodigo(codigo)); }
+function eloGerarCodigoTexto(){
+  const n = new Uint32Array(12);
+  (window.crypto && crypto.getRandomValues) ? crypto.getRandomValues(n) : n.forEach((_, i) => n[i] = Math.floor(Math.random() * 4294967296));
+  let c = ''; n.forEach(v => c += ELO_CODIGO_ALFABETO[v % ELO_CODIGO_ALFABETO.length]);
+  return c.slice(0, 4) + '-' + c.slice(4, 8) + '-' + c.slice(8, 12);
+}
+
+function eloLocalizarUsuario(raw){
+  let norm = String(raw || '').trim().toLowerCase();
+  if (!norm) return null;
+  return usersList.find(u => (u.email || '').toLowerCase() === norm || (u.nome || '').toLowerCase() === norm) || null;
+}
+
+// Gera (ou troca) o código do usuário, salva só o hash e mostra o código UMA vez
+function eloCriarCodigoPara(user){
+  const codigo = eloGerarCodigoTexto();
+  user.recoveryHash = eloHashCodigo(user.id, codigo);
+  user.recoveryCreatedAt = new Date().toISOString();
+  if (currentUser && currentUser.id === user.id) {
+    currentUser.recoveryHash = user.recoveryHash;
+    currentUser.recoveryCreatedAt = user.recoveryCreatedAt;
+    localStorage.setItem(`igreja_crm_active_user_${EQUIPE_ID}`, JSON.stringify(currentUser));
+  }
+  save();
+  return codigo;
+}
+
+function eloMostrarCodigo(codigo, nome, titulo){
+  openModalHtml(`
+    <div class="between"><h2>🛟 ${titulo || 'Seu código de recuperação'}</h2><button class="btn" onclick="closeModal()">✕</button></div>
+    <p style="font-size:13px;color:#475569;margin:10px 0 14px">Guarde este código em lugar seguro (anote, tire print ou salve o arquivo). Ele é a única forma de recuperar a senha de <b>${esc(nome)}</b> sem ajuda do administrador. <b>Ele não aparece de novo.</b></p>
+    <div style="font-family:monospace;font-size:26px;font-weight:800;letter-spacing:3px;text-align:center;padding:18px;border:2px dashed #C8102E;border-radius:12px;background:#FFF6F7;color:#7A1124;user-select:all" id="eloCodigoExibido">${codigo}</div>
+    <div class="row" style="margin-top:14px;gap:8px;flex-wrap:wrap">
+      <button class="btn" onclick="navigator.clipboard && navigator.clipboard.writeText('${codigo}').then(()=>eloToast('Código copiado!'))">📋 Copiar</button>
+      <button class="btn" onclick="eloBaixarCodigo('${codigo}', '${esc(nome).replace(/'/g, '')}')">⬇️ Baixar .txt</button>
+      <button class="btn primary" style="margin-left:auto" onclick="closeModal()">Já guardei</button>
+    </div>
+  `);
+}
+
+function eloBaixarCodigo(codigo, nome){
+  const txt = `Elo CRM — Código de recuperação de senha\nUsuário: ${nome}\nCódigo: ${codigo}\nGerado em: ${new Date().toLocaleString('pt-BR')}\n\nGuarde em local seguro. Use em "Esqueci a senha" na tela de login.`;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain' }));
+  a.download = 'codigo-recuperacao-elo-crm.txt';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+// Botão em Configurações
+window.eloGerarMeuCodigo = function(){
+  if (!currentUser) return;
+  const u = usersList.find(x => x.id === currentUser.id);
+  if (!u) return;
+  if (u.recoveryHash && !confirm('Você já tem um código de recuperação. Gerar um novo vai INVALIDAR o antigo. Continuar?')) return;
+  eloMostrarCodigo(eloCriarCodigoPara(u), u.nome);
+  eloAtualizarStatusCodigo();
+};
+
+function eloAtualizarStatusCodigo(){
+  const el = document.getElementById('eloStatusCodigo');
+  if (!el || !currentUser) return;
+  const u = usersList.find(x => x.id === currentUser.id) || currentUser;
+  el.innerHTML = u.recoveryHash
+    ? `✅ Código ativo, gerado em ${new Date(u.recoveryCreatedAt).toLocaleDateString('pt-BR')}.`
+    : `⚠️ Você ainda não tem código. Se esquecer a senha, só o administrador poderá trocar.`;
+}
+
+// Limite de tentativas: 5 erros bloqueiam por 5 minutos (por usuário)
+function eloBloqueio(userId){
+  try { return JSON.parse(localStorage.getItem(`igreja_crm_rec_tentativas_${EQUIPE_ID}_${userId}`)) || { erros: 0, ate: 0 }; }
+  catch (e) { return { erros: 0, ate: 0 }; }
+}
+function eloSalvarBloqueio(userId, b){
+  try { localStorage.setItem(`igreja_crm_rec_tentativas_${EQUIPE_ID}_${userId}`, JSON.stringify(b)); } catch (e) {}
+}
+
+function openForgotPasswordModal(){
+  openModalHtml(`
+    <div class="between">
+      <h2>🔑 Recuperar senha</h2>
+      <button class="btn" onclick="closeModal()">✕</button>
+    </div>
+    <div style="margin:14px 0;padding:12px;background:#FFF6F7;border-radius:10px;border:1px solid #F3D3D8">
+      <p style="margin:0;font-size:12.5px;color:#4A1C24">
+        Digite seu usuário e o <b>código de recuperação</b> que você gerou em Configurações (formato ABCD-EFGH-JKLM).
+        Não tem o código? Peça ao administrador da igreja para trocar sua senha.
+      </p>
+    </div>
+    <div class="field"><label>Usuário ou e-mail</label><input type="text" id="forgotInputUser" placeholder="seu usuário ou e-mail" value="${esc((document.getElementById('authEmail')||{}).value || '')}"></div>
+    <div class="field"><label>Código de recuperação</label><input type="text" id="forgotInputCodigo" placeholder="ABCD-EFGH-JKLM" autocomplete="off" style="text-transform:uppercase;letter-spacing:1px"></div>
+    <div class="field"><label>Nova senha</label><input type="password" id="forgotNewPass" placeholder="mínimo 4 caracteres"></div>
+    <div class="field"><label>Confirmar nova senha</label><input type="password" id="forgotConfirmPass" placeholder="repita a nova senha"></div>
+    <div id="forgotErro" style="display:none;color:#B91C1C;font-size:12.5px;font-weight:700;margin:4px 0 8px"></div>
+    <button class="btn primary" style="width:100%;justify-content:center;margin-top:6px" onclick="verifyResetOtpAndSave()">🔒 Redefinir senha</button>
+  `);
+}
+
+function eloErroForgot(msg){
+  const el = document.getElementById('forgotErro');
+  if (el) { el.textContent = msg; el.style.display = 'block'; } else alert(msg);
+}
+
+// Mantido o nome antigo, caso algum botão ainda chame
+function requestPasswordResetOtp(){ openForgotPasswordModal(); }
+
+function verifyResetOtpAndSave(){
+  const user = eloLocalizarUsuario(document.getElementById('forgotInputUser')?.value);
+  const codigo = document.getElementById('forgotInputCodigo')?.value || '';
+  const newP = (document.getElementById('forgotNewPass')?.value || '').trim();
+  const confP = (document.getElementById('forgotConfirmPass')?.value || '').trim();
+
+  if (!user) return eloErroForgot('Usuário não encontrado neste aparelho.');
+  if (!user.recoveryHash) return eloErroForgot('Este usuário ainda não gerou código de recuperação. Peça ao administrador para trocar a senha em Usuários & Permissões.');
+
+  const b = eloBloqueio(user.id);
+  if (b.ate && Date.now() < b.ate) {
+    const min = Math.ceil((b.ate - Date.now()) / 60000);
+    return eloErroForgot(`Muitas tentativas erradas. Tente de novo em ${min} minuto(s).`);
+  }
+  if (eloNormalizarCodigo(codigo).length !== 12) return eloErroForgot('O código tem 12 letras/números (ex: ABCD-EFGH-JKLM).');
+
+  if (eloHashCodigo(user.id, codigo) !== user.recoveryHash) {
+    b.erros = (b.erros || 0) + 1;
+    if (b.erros >= 5) { b.ate = Date.now() + 5 * 60 * 1000; b.erros = 0; }
+    eloSalvarBloqueio(user.id, b);
+    return eloErroForgot('Código incorreto.');
+  }
+  if (!newP || newP.length < 4) return eloErroForgot('A nova senha deve ter pelo menos 4 caracteres.');
+  if (newP !== confP) return eloErroForgot('As senhas não coincidem.');
+
+  eloSalvarBloqueio(user.id, { erros: 0, ate: 0 });
+  user.pass = newP;
+  const novoCodigo = eloCriarCodigoPara(user); // o código usado deixa de valer
+  eloMostrarCodigo(novoCodigo, user.nome, 'Senha redefinida! Este é seu NOVO código');
+  eloToast('Senha redefinida com sucesso! Entre com a nova senha.');
+}
+
+
+// ===================== USUÁRIOS =====================
+function abrirModalUsuario(id){
+  const u = id ? usersList.find(x => x.id === id) : null;
+  openModalHtml(`
+    <div class="between"><h2>${u?'Editar':'Novo'} Usuário</h2><button class="btn" onclick="closeModal()">✕</button></div>
+    <div class="field"><label>Nome</label><input type="text" id="uNome" value="${u?esc(u.nome):''}"></div>
+    <div class="grid2">
+      <div class="field"><label>E-mail (login)</label><input type="text" id="uEmail" value="${u?esc(u.email):''}"></div>
+      <div class="field"><label>Senha</label><input type="text" id="uSenha" value="${u?esc(u.pass):''}"></div>
+    </div>
+    <div class="field"><label>Cargo</label><input type="text" id="uCargo" placeholder="Ex: Secretária, Tesoureiro, Líder..." value="${u?esc(u.cargo||''):''}"></div>
+    <div class="field"><label><input type="checkbox" id="uAdmin" style="width:auto" ${u&&u.isAdmin?'checked':''}> Administrador (acesso total)</label></div>
+    <div class="field"><label><input type="checkbox" id="uFinanceiro" style="width:auto" ${u&&u.canViewFinanceiro?'checked':''}> Pode ver o Financeiro</label></div>
+    <div class="row" style="justify-content:flex-end;margin-top:10px">
+      ${u && usersList.length>1 ?`<button class="btn danger" onclick="excluirUsuario('${u.id}')">🗑️ Excluir</button>`:''}
+      <button class="btn primary" onclick="salvarUsuario(${u?`'${u.id}'`:'null'})">Salvar</button>
+    </div>`);
+}
+function salvarUsuario(id){
+  const nome = document.getElementById('uNome').value.trim();
+  const email = document.getElementById('uEmail').value.trim();
+  const pass = document.getElementById('uSenha').value.trim();
+  if(!nome || !email || !pass) return alert('Preencha nome, e-mail e senha.');
+  const dados = { nome, email, pass, cargo: document.getElementById('uCargo').value.trim(),
+    isAdmin: document.getElementById('uAdmin').checked, canViewFinanceiro: document.getElementById('uFinanceiro').checked,
+    canManageMembros: true, canManageUsuarios: document.getElementById('uAdmin').checked };
+  if(id){ Object.assign(usersList.find(x=>x.id===id), dados); }
+  else{ usersList.push(Object.assign({id: uid('user')}, dados)); }
+  save(); closeModal();
+}
+function excluirUsuario(id){
+  if(currentUser && currentUser.id === id) return alert('Você não pode excluir seu próprio usuário logado.');
+  if(confirm('Excluir este usuário?')){ usersList = usersList.filter(x=>x.id!==id); save(); closeModal(); }
+}
+function renderUsuarios(){
+  const table = document.getElementById('tabelaUsuarios');
+  if(!table) return;
+  table.innerHTML = `<tr><th>Nome</th><th>E-mail</th><th>Cargo</th><th>Permissões</th><th></th></tr>` +
+    usersList.map(u => `<tr>
+      <td><b>${esc(u.nome)}</b></td><td>${esc(u.email)}</td><td>${esc(u.cargo||'-')}</td>
+      <td>${u.isAdmin?'<span class="badge b-purple">Admin</span>':''} ${u.canViewFinanceiro?'<span class="badge b-green">Financeiro</span>':''}</td>
+      <td><button class="btn" style="font-size:11px" onclick="abrirModalUsuario('${u.id}')">✏️</button></td>
+    </tr>`).join('');
+}
+
+// ===================== DASHBOARD =====================
+// ===================== FILTRO DE PERÍODO COMPARTILHADO (Dia/Semana/Mês/Ano) =====================
+const LABELS_PERIODO = { dia: 'Hoje', semana: 'Esta Semana', mes: 'Este Mês', ano: 'Este Ano' };
+function predicadoPeriodo(periodo, de, ate){
+  const hoje = new Date(); hoje.setHours(0,0,0,0);
+  const isoHoje = `${hoje.getFullYear()}-${String(hoje.getMonth()+1).padStart(2,'0')}-${String(hoje.getDate()).padStart(2,'0')}`;
+  if(periodo === 'personalizado') return d => (!de || d >= de) && (!ate || d <= ate);
+  if(periodo === 'dia') return d => d === isoHoje;
+  if(periodo === 'semana'){
+    const inicioSemana = new Date(hoje); inicioSemana.setDate(hoje.getDate() - hoje.getDay());
+    return d => d && new Date(d+'T12:00:00') >= inicioSemana;
+  }
+  if(periodo === 'ano'){
+    const anoKey = `${hoje.getFullYear()}`;
+    return d => (d||'').startsWith(anoKey);
+  }
+  const mesKey = `${hoje.getFullYear()}-${String(hoje.getMonth()+1).padStart(2,'0')}`;
+  return d => (d||'').startsWith(mesKey);
+}
+function labelPeriodo(periodo, de, ate){
+  if(periodo === 'personalizado') return (de || ate) ? `${de?fmtData(de):'Início'} até ${ate?fmtData(ate):'Hoje'}` : 'Período Personalizado';
+  return LABELS_PERIODO[periodo] || 'Este Mês';
+}
+function toggleDashboardPeriodoPersonalizado(){
+  const tipo = document.getElementById('dashboardPeriodoSel').value;
+  document.getElementById('dashboardPersonalizadoWrap').style.display = tipo === 'personalizado' ? 'inline-flex' : 'none';
+  renderDashboard();
+}
+function toggleFinPeriodoTopoPersonalizado(){
+  const tipo = document.getElementById('finPeriodoTopoSel').value;
+  document.getElementById('finTopoPersonalizadoWrap').style.display = tipo === 'personalizado' ? 'inline-flex' : 'none';
+  renderFinanceiro();
+}
+
+function renderDashboard(){
+  const kMembros = document.getElementById('kMembrosAtivos');
+  if(!kMembros) return;
+  kMembros.textContent = db.membros.filter(m => m.status === 'Ativo').length;
+
+  const periodo = document.getElementById('dashboardPeriodoSel')?.value || 'mes';
+  const dashDe = document.getElementById('dashDe')?.value;
+  const dashAte = document.getElementById('dashAte')?.value;
+  const label = labelPeriodo(periodo, dashDe, dashAte);
+  document.getElementById('kArrecadacaoLabel').textContent = `Arrecadação (${label})`;
+  document.getElementById('kDespesasLabel').textContent = `Despesas (${label})`;
+  document.getElementById('kSaldoLabel').textContent = `Saldo (${label})`;
+
+  const filtro = predicadoPeriodo(periodo, dashDe, dashAte);
+  const canView = !currentUser || currentUser.isAdmin || currentUser.canViewFinanceiro;
+  const doPeriodo = db.financeiro.filter(f => f.data && filtro(f.data));
+  const entradasPeriodo = doPeriodo.filter(f=>f.tipo==='entrada').reduce((a,f)=>a+Number(f.valor||0),0);
+  const saidasPeriodo = doPeriodo.filter(f=>f.tipo==='saida').reduce((a,f)=>a+Number(f.valor||0),0);
+  const mostra = v => !canView ? '—' : (finLiberado ? fmtMoeda(v) : '🔒');
+  document.getElementById('kArrecadacaoMes').textContent = mostra(entradasPeriodo);
+  document.getElementById('kDespesasMes').textContent = mostra(saidasPeriodo);
+  document.getElementById('kSaldoMes').textContent = mostra(entradasPeriodo - saidasPeriodo);
+  finAtualizarTelas();
+
+  const statusEl = document.getElementById('dashStatusBreakdown');
+  const statusCount = {};
+  db.membros.forEach(m => { statusCount[m.status] = (statusCount[m.status]||0) + 1; });
+  statusEl.innerHTML = Object.keys(statusCount).length ? Object.entries(statusCount).map(([st,ct]) => `
+    <div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)">
+      <span class="pill-status ${statusPillClass(st)}">${esc(st)}</span><b>${ct}</b>
+    </div>`).join('') : '<p class="muted">Nenhum membro cadastrado ainda.</p>';
+}
+
+// ===================== INICIALIZAÇÃO =====================
+initApp();
+</script>
+
+<!-- Usadas só pela exportação de Ficha de Membro em PDF (html2canvas tira um
+     "print" em alta resolução da ficha montada fora da tela, jsPDF encaixa
+     esse print numa página de PDF pra download). O resto do app continua
+     100% offline/sem dependências externas. -->
+<div id="exportStageIgreja" style="position:fixed;left:-99999px;top:0;z-index:-1;"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>

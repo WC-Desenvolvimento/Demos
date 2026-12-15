@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Meu Salão — Sistema de Gestão</title>
+<meta name="description" content="Agenda, clientes, cabelo, manicure, pedicure e caixa no celular e no computador.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WC Desenvolvimento de Software">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Meu Salão | WC Desenvolvimento de Software">
+<meta property="og:description" content="Agenda, clientes, cabelo, manicure, pedicure e caixa no celular e no computador.">
+<meta property="og:url" content="https://wc-desenvolvimento.github.io/Demos/meu-salao/">
+<meta property="og:image" content="https://wc-desenvolvimento.github.io/Demos/meu-salao/og-meusalao.jpg?v=2">
+<meta property="og:image:secure_url" content="https://wc-desenvolvimento.github.io/Demos/meu-salao/og-meusalao.jpg?v=2">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wc-desenvolvimento.github.io/Demos/meu-salao/og-meusalao.jpg?v=2">
+<script id="wc-instalar">
+/* Tela "Instalar app" — aparece quando o link é aberto com ?instalar (botão do e-mail) */
+(function () {
+  var NOME = "Meu Salão", ICONE = "icon-192.png", COR = "#9b3d63";
+  var q = new URLSearchParams(location.search);
+  if (!q.has('instalar')) return;
+  var instalado = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+  if (instalado) return;
+  var dp = null, caixa = null;
+  var ua = navigator.userAgent;
+  var ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /android/i.test(ua);
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); dp = e; desenha(); });
+  window.addEventListener('appinstalled', function () { dp = null; desenha('ok'); });
+
+  function fechar() {
+    if (caixa) caixa.remove();
+    try { q.delete('instalar'); var s = q.toString(); history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash); } catch (e) {}
+  }
+  function passos(lista) { return '<ol class="wci-ol">' + lista.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ol>'; }
+  function desenha(estado) {
+    if (!caixa) return;
+    var corpo;
+    if (estado === 'ok') {
+      corpo = '<p class="wci-p"><b>Pronto, app instalado!</b><br>Procure o ícone do ' + NOME + ' na tela inicial do celular ou na área de trabalho do computador.</p>' +
+              '<button class="wci-bt" data-f>Continuar</button>';
+    } else if (dp) {
+      corpo = '<p class="wci-p">Instale o app para abrir com um toque, direto da tela inicial, como qualquer aplicativo.</p>' +
+              '<button class="wci-bt" data-i>📲 Instalar agora</button>';
+    } else if (ios) {
+      corpo = '<p class="wci-p">No iPhone a instalação é feita pelo Safari, em 3 toques:</p>' +
+              passos(['Toque no botão <b>Compartilhar</b> <span class="wci-ic">⬆︎</span> na barra do Safari', 'Role e toque em <b>Adicionar à Tela de Início</b>', 'Toque em <b>Adicionar</b>']) +
+              '<p class="wci-obs">Abriu dentro do Gmail ou de outro app? Primeiro abra o link no <b>Safari</b>.</p>';
+    } else if (android) {
+      corpo = '<p class="wci-p">Para instalar no celular:</p>' +
+              passos(['Toque no menu <b>⋮</b> do Chrome (canto de cima)', 'Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>', 'Confirme em <b>Instalar</b>']) +
+              '<p class="wci-obs">Abriu dentro do Gmail? Toque em <b>⋮</b> e depois em <b>Abrir no Chrome</b>.</p>';
+    } else {
+      corpo = '<p class="wci-p">Para instalar no computador (Chrome ou Edge):</p>' +
+              passos(['Clique no ícone de <b>instalar</b> <span class="wci-ic">⊕</span> no fim da barra de endereço', 'ou abra o menu <b>⋮</b> e clique em <b>Instalar ' + NOME + '</b>']);
+    }
+    caixa.querySelector('.wci-corpo').innerHTML = corpo;
+    var bi = caixa.querySelector('[data-i]');
+    if (bi) bi.onclick = function () { dp.prompt(); dp.userChoice.then(function (r) { if (r.outcome === 'accepted') desenha('ok'); }); };
+    var bf = caixa.querySelector('[data-f]');
+    if (bf) bf.onclick = fechar;
+  }
+  function monta() {
+    var st = document.createElement('style');
+    st.textContent = '#wci{position:fixed;inset:0;z-index:2147483647;background:rgba(8,8,10,.86);display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
+      '#wci .wci-box{background:#fff;color:#1d1d1f;border-radius:22px;max-width:400px;width:100%;padding:26px 22px 18px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4);border-top:6px solid #e10600}' +
+      '#wci img{width:84px;height:84px;border-radius:20px;box-shadow:0 6px 16px rgba(0,0,0,.2)}' +
+      '#wci h2{margin:14px 0 6px;font-size:21px;line-height:1.25}' +
+      '#wci .wci-p{margin:0 0 14px;font-size:15px;line-height:1.45;color:#444}' +
+      '#wci .wci-ol{text-align:left;margin:0 0 12px;padding-left:22px;font-size:15px;line-height:1.5;color:#222}#wci .wci-ol li{margin-bottom:6px}' +
+      '#wci .wci-obs{font-size:13px;color:#777;margin:0 0 12px}#wci .wci-ic{display:inline-block;border:1px solid #ccc;border-radius:6px;padding:0 5px}' +
+      '#wci .wci-bt{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:700;color:#fff;background:' + COR + ';cursor:pointer;margin-bottom:8px}' +
+      '#wci .wci-nao{background:none;border:0;color:#777;font-size:14px;padding:8px;cursor:pointer;text-decoration:underline}' +
+      '#wci .wci-wc{margin-top:10px;font-size:11px;color:#999;letter-spacing:.3px}';
+    document.head.appendChild(st);
+    caixa = document.createElement('div');
+    caixa.id = 'wci';
+    caixa.innerHTML = '<div class="wci-box"><img src="' + ICONE + '" alt=""><h2>Instalar o ' + NOME + '</h2><div class="wci-corpo"></div>' +
+      '<button class="wci-nao" data-f2>Agora não, usar no navegador</button><div class="wci-wc">WC · Desenvolvimento de Software</div></div>';
+    document.body.appendChild(caixa);
+    caixa.querySelector('[data-f2]').onclick = fechar;
+    desenha();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', monta); else monta();
+})();
+</script>
+<meta name="theme-color" content="#7a2e4a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--pri:#9b3d63;--pri2:#7a2e4a;--pri3:#f6e7ed;--bg:#faf6f7;--card:#fff;--txt:#2b2226;--mut:#8a7c82;--line:#eee3e7;--ok:#2e8b57;--warn:#c98404;--bad:#c0392b;--cab:#9b3d63;--man:#d35d8a;--ped:#9a6bb5;--pro:#2f8585;--prd:#b07b3b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);font-size:15px;line-height:1.4}
+button,input,select,textarea{font:inherit;color:inherit}
+h1{font-size:22px;margin-bottom:4px}h2{font-size:17px;margin:4px 0 10px}h3{font-size:15px;margin:8px 0}
+.mut{color:var(--mut);font-size:13px}
+/* auth */
+#auth{min-height:100vh;display:none;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#7a2e4a,#c45d86)}
+.authbox{background:#fff;border-radius:18px;padding:28px;width:100%;max-width:400px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.authbox .logo{font-size:40px;text-align:center}.authbox h1{text-align:center}.authbox p.mut{text-align:center;margin-bottom:16px}
+/* layout */
+#app{display:none;min-height:100vh}
+.side{position:fixed;inset:0 auto 0 0;width:240px;background:var(--pri2);color:#fff;display:flex;flex-direction:column;z-index:30;transition:transform .2s}
+.side .brand{padding:18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.side .brand b{display:block;font-size:17px}.side .brand span{font-size:12px;opacity:.75}
+.side nav{flex:1;overflow:auto;padding:8px}
+.side nav a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;color:#fff;text-decoration:none;cursor:pointer;font-size:14.5px;opacity:.9}
+.side nav a:hover{background:rgba(255,255,255,.1)}.side nav a.on{background:#fff;color:var(--pri2);opacity:1;font-weight:600}
+.side nav a .lk{margin-left:auto;font-size:11px;opacity:.7}
+.side .foot{padding:12px;border-top:1px solid rgba(255,255,255,.12)}
+.side .foot button{width:100%;background:rgba(255,255,255,.12);border:0;color:#fff;padding:9px;border-radius:9px;cursor:pointer}
+.top{display:none}
+main{margin-left:240px;padding:24px;max-width:1200px}
+.ov{display:none}
+@media(max-width:860px){
+ .side{transform:translateX(-100%)}.side.open{transform:none}
+ .ov.on{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:25}
+ .top{display:flex;align-items:center;gap:10px;position:sticky;top:0;background:var(--pri2);color:#fff;padding:10px 14px;z-index:20}
+ .top button{background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+ main{margin-left:0;padding:14px}
+}
+/* comps */
+.head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.grid{display:grid;gap:12px}.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi .l{font-size:12.5px;color:var(--mut)}.kpi .v{font-size:22px;font-weight:700;margin-top:2px}
+.kpi.p{background:var(--pri);color:#fff;border:0}.kpi.p .l{color:#f8dbe6}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;background:var(--pri);color:#fff;font-weight:600;font-size:14px;white-space:nowrap}
+.btn:hover{background:var(--pri2)}.btn.sec{background:var(--pri3);color:var(--pri2)}.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--txt)}
+.btn.ok{background:var(--ok)}.btn.bad{background:var(--bad)}.btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}.btn.wa{background:#25d366}
+.ib{border:0;background:none;cursor:pointer;font-size:17px;padding:4px 6px;border-radius:7px}.ib:hover{background:var(--pri3)}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid #dccdd3;border-radius:9px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--pri);box-shadow:0 0 0 3px var(--pri3)}
+input[type=checkbox]{width:auto}
+textarea{min-height:70px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.r{text-align:right}.nw{white-space:nowrap}
+.bd{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:600}
+.st-agendado{background:#eef2fb;color:#3b5bab}.st-confirmado{background:#e6f5ec;color:var(--ok)}.st-concluido{background:#ececec;color:#555}
+.st-cancelado{background:#fbe9e7;color:var(--bad)}.st-faltou{background:#fff3dc;color:var(--warn)}
+.cat{display:inline-block;padding:1px 8px;border-radius:20px;font-size:11.5px;font-weight:600;color:#fff;margin:1px 2px 1px 0}
+.c-cab{background:var(--cab)}.c-man{background:var(--man)}.c-ped{background:var(--ped)}.c-pro{background:var(--pro)}.c-prd{background:var(--prd)}
+.ag{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-left:5px solid var(--pri);border-radius:12px;background:#fff;margin-bottom:8px;flex-wrap:wrap}
+.ag .h{font-size:20px;font-weight:700;min-width:62px}.ag .i{flex:1;min-width:180px}.ag .a{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.ag.cancelado,.ag.faltou{opacity:.55}.ag.concluido{border-left-color:#999}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+.day{flex:0 0 auto;text-align:center;padding:8px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);cursor:pointer;min-width:62px}
+.day b{display:block;font-size:18px}.day small{font-size:11px;color:var(--mut)}.day.on{background:var(--pri);color:#fff;border-color:var(--pri)}.day.on small{color:#fbe0ea}
+.day i{display:block;font-style:normal;font-size:11px;margin-top:2px}
+.bar{height:10px;background:var(--pri3);border-radius:6px;overflow:hidden}.bar>div{height:100%;background:var(--pri)}
+.alert{background:#fff7e6;border:1px solid #f3d9a4;color:#7a5600;padding:10px 12px;border-radius:10px;margin-bottom:12px;font-size:14px}
+.alert.red{background:#fdecea;border-color:#f3b8b1;color:#8b2318}
+.empty{text-align:center;color:var(--mut);padding:26px}
+.chk{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;margin:4px 0;cursor:pointer;font-size:14px;color:var(--txt)}
+.chk input{accent-color:var(--pri)}.chk .pr{margin-left:auto;color:var(--mut);font-size:12.5px}
+.chks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px 8px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs button{border:1px solid var(--line);background:#fff;padding:7px 13px;border-radius:20px;cursor:pointer;font-size:13.5px}
+.tabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.tot{display:flex;justify-content:space-between;padding:4px 0;font-size:15px}.tot.big{font-size:20px;font-weight:700;color:var(--pri2);border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+/* modal */
+#modal{display:none;position:fixed;inset:0;background:rgba(30,10,20,.5);z-index:50;align-items:flex-start;justify-content:center;padding:20px 10px;overflow:auto}
+#modal.on{display:flex}
+.mbox{background:#fff;border-radius:16px;width:100%;max-width:640px;margin:auto 0;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.mbox.wide{max-width:860px}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.mh b{font-size:17px}.mb{padding:4px 18px 16px}.mf{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#2b2226;color:#fff;padding:10px 18px;border-radius:10px;z-index:60;display:none;font-size:14px}
+</style>
+</head>
+<body>
+
+<div id="auth"><div class="authbox" id="authBox"></div></div>
+
+<div id="app">
+  <div class="top"><button onclick="menu(1)">☰</button><b id="topNome">Salão</b></div>
+  <div class="ov" id="ov" onclick="menu(0)"></div>
+  <aside class="side" id="side">
+    <div class="brand"><b id="sideNome">Salão</b><span>Gestão do salão de beleza</span></div>
+    <nav id="nav"></nav>
+    <div class="foot"><button onclick="sair()">🚪 Sair</button></div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<div id="modal"><div class="mbox" id="mbox">
+  <div class="mh"><b id="mTitle"></b><button class="ib" onclick="closeM()">✕</button></div>
+  <div class="mb" id="mBody"></div>
+  <div class="mf"><button class="btn ghost" onclick="closeM()">Fechar</button><button class="btn" id="mSave">Salvar</button></div>
+</div></div>
+<div id="toast"></div>
+<input type="file" id="fileImp" accept=".json,application/json" style="display:none" onchange="importar(this)">
+
+<script>
+/* ============ BASE ============ */
+const KEY='salao_beleza_db_v1';
+const CATS={cab:'Cabelo',man:'Manicure',ped:'Pedicure',pro:'Procedimentos'};
+const STATUS={agendado:'Agendado',confirmado:'Confirmado',concluido:'Concluído',cancelado:'Cancelado',faltou:'Faltou'};
+const PAGS=['Pix','Dinheiro','Cartão de débito','Cartão de crédito','Crédito parcelado'];
+const DESP=['Aluguel','Produtos / materiais','Água / luz / internet','Comissões','Salários','Impostos','Marketing','Manutenção','Outros'];
+const $=s=>document.querySelector(s);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pad=n=>String(n).padStart(2,'0');
+const money=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function hoje(){return iso(new Date())}
+function addDias(s,n){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return iso(d)}
+function iniMes(){const d=new Date();return iso(new Date(d.getFullYear(),d.getMonth(),1))}
+function fd(s){if(!s)return'';const[y,m,d]=s.split('-');return d+'/'+m+'/'+y}
+function diaSem(s){return['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][new Date(s+'T12:00:00').getDay()]}
+function toMin(h){const[a,b]=(h||'0:0').split(':');return(+a)*60+(+b)}
+function durTxt(m){m=+m||0;const h=Math.floor(m/60),r=m%60;return h?(h+'h'+(r?pad(r):'')):r+'min'}
+function diasEntre(a,b){return Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5)}
+function hash(str,seed=7){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}
+ h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2600)}
+function wa(tel,msg){let n=String(tel||'').replace(/\D/g,'');if(!n){alert('Cliente sem telefone cadastrado.');return}if(n.length<=11)n='55'+n;window.open('https://wa.me/'+n+'?text='+encodeURIComponent(msg),'_blank')}
+
+function servPadrao(){const L=[
+ ['cab','Corte feminino',60,45],['cab','Corte masculino',35,30],['cab','Escova',45,40],['cab','Hidratação',70,45],['cab','Coloração',150,120],['cab','Mechas / luzes',280,180],['cab','Progressiva',250,180],['cab','Penteado',120,60],
+ ['man','Manicure (mão)',30,40],['man','Esmaltação em gel',70,60],['man','Alongamento de unhas',160,120],['man','Manutenção de alongamento',100,90],['man','Spa das mãos',40,30],
+ ['ped','Pedicure (pé)',35,45],['ped','Pé e mão',60,80],['ped','Spa dos pés',50,40],['ped','Plástica dos pés',70,60],
+ ['pro','Design de sobrancelha',35,30],['pro','Sobrancelha com henna',45,40],['pro','Extensão de cílios',180,120],['pro','Lash lifting',120,60],['pro','Limpeza de pele',150,90],['pro','Depilação (cera)',50,30],['pro','Micropigmentação',450,150],['pro','Maquiagem',120,60]];
+ return L.map(x=>({id:uid(),cat:x[0],nome:x[1],preco:x[2],dur:x[3],ativo:true}))}
+function blank(){return{config:{nome:'Meu Salão',tel:'',end:'',user:'',pass:'',pin:'',ultBackup:''},clientes:[],servicos:servPadrao(),profs:[],produtos:[],agenda:[],atend:[],caixa:[]}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.config){const b=blank();for(const k in b)if(d[k]===undefined)d[k]=b[k];return d}}catch(e){}return blank()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('Não foi possível salvar os dados: '+e.message)}}
+let db=load();
+let pinOk=false,view='painel',agDia=hoje(),agProf='',per={de:iniMes(),ate:hoje()},servTab='cab',mCb=null,cmd=null;
+
+const getCli=id=>db.clientes.find(c=>c.id===id);
+const getServ=id=>db.servicos.find(s=>s.id===id);
+const getProf=id=>db.profs.find(p=>p.id===id);
+const getProd=id=>db.produtos.find(p=>p.id===id);
+const cliNome=id=>{const c=getCli(id);return c?c.nome:'Cliente avulsa'};
+const profNome=id=>{const p=getProf(id);return p?p.nome:'—'};
+const servDur=ids=>(ids||[]).reduce((s,i)=>s+(+(getServ(i)||{}).dur||0),0);
+const servPreco=ids=>(ids||[]).reduce((s,i)=>s+(+(getServ(i)||{}).preco||0),0);
+const catTag=c=>`<span class="cat c-${c}">${c==='prd'?'Produto':CATS[c]||c}</span>`;
+const byHora=(a,b)=>a.hora.localeCompare(b.hora);
+const cliOpts=(sel,avulsa)=>(avulsa?`<option value="">Cliente avulsa (sem cadastro)</option>`:`<option value="">Selecione...</option>`)+[...db.clientes].sort((a,b)=>a.nome.localeCompare(b.nome)).map(c=>`<option value="${c.id}" ${c.id===sel?'selected':''}>${esc(c.nome)}</option>`).join('');
+const profOpts=(sel,vazio='Sem profissional')=>`<option value="">${vazio}</option>`+db.profs.filter(p=>p.ativo!==false||p.id===sel).map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(p.nome)}</option>`).join('');
+const atPer=(de,ate)=>db.atend.filter(a=>a.data>=de&&a.data<=ate);
+const sumAt=(de,ate)=>atPer(de,ate).reduce((s,a)=>s+(+a.total||0),0);
+
+/* ============ AUTH ============ */
+function showAuth(html){$('#app').style.display='none';$('#auth').style.display='flex';$('#authBox').innerHTML=html}
+function boot(){if(!db.config.user)return showSetup();if(sessionStorage.getItem(KEY+'_ok')!=='1')return showLogin();showApp()}
+function showSetup(){showAuth(`<div class="logo">💇‍♀️</div><h1>Primeiro acesso</h1><p class="mut">Cadastre os dados do salão e o acesso do administrador.</p>
+ <label>Nome do salão</label><input id="sNome" placeholder="Ex.: Studio Bella">
+ <label>Usuário</label><input id="sUser" autocomplete="username">
+ <div class="row"><div><label>Senha</label><input id="sPass" type="password"></div><div><label>Repetir senha</label><input id="sPass2" type="password"></div></div>
+ <label>PIN de segurança (4 a 6 números) — protege caixa, relatórios e backup</label><input id="sPin" inputmode="numeric" maxlength="6">
+ <button class="btn" style="width:100%;justify-content:center;margin-top:16px" onclick="setup()">Começar a usar</button>
+ <button class="btn ghost" style="width:100%;justify-content:center;margin-top:8px" onclick="$('#fileImp').click()">📂 Já tenho um backup — importar</button>`)}
+function setup(){const n=$('#sNome').value.trim(),u=$('#sUser').value.trim(),p=$('#sPass').value,p2=$('#sPass2').value,pin=$('#sPin').value.trim();
+ if(!n||!u||!p)return alert('Preencha nome do salão, usuário e senha.');if(p.length<4)return alert('A senha precisa ter pelo menos 4 caracteres.');
+ if(p!==p2)return alert('As senhas não conferem.');if(!/^\d{4,6}$/.test(pin))return alert('O PIN deve ter de 4 a 6 números.');
+ Object.assign(db.config,{nome:n,user:u,pass:hash(p),pin:hash(pin)});save();sessionStorage.setItem(KEY+'_ok','1');showApp();toast('Bem-vinda! Sistema pronto para uso.')}
+function showLogin(){showAuth(`<div class="logo">💇‍♀️</div><h1>${esc(db.config.nome)}</h1><p class="mut">Entre para acessar o sistema</p>
+ <label>Usuário</label><input id="lUser" autocomplete="username">
+ <label>Senha</label><input id="lPass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
+ <button class="btn" style="width:100%;justify-content:center;margin-top:16px" onclick="login()">Entrar</button>
+ <button class="btn ghost" style="width:100%;justify-content:center;margin-top:8px" onclick="$('#fileImp').click()">📂 Restaurar backup</button>`);setTimeout(()=>$('#lUser').focus(),50)}
+function login(){if($('#lUser').value.trim()===db.config.user&&hash($('#lPass').value)===db.config.pass){sessionStorage.setItem(KEY+'_ok','1');showApp()}else alert('Usuário ou senha incorretos.')}
+function sair(){sessionStorage.removeItem(KEY+'_ok');pinOk=false;showLogin()}
+function needPin(cb){if(pinOk||!db.config.pin)return cb();
+ modal('🔒 Área protegida',`<p class="mut" style="margin-top:10px">Digite o PIN de segurança para continuar.</p><input id="pinIn" type="password" inputmode="numeric" maxlength="6" style="font-size:22px;letter-spacing:6px;text-align:center;margin-top:10px" onkeydown="if(event.key==='Enter')$('#mSave').click()">`,
+ ()=>{if(hash($('#pinIn').value)===db.config.pin){pinOk=true;setTimeout(cb,0);return true}alert('PIN incorreto.');return false},'Liberar');setTimeout(()=>$('#pinIn').focus(),50)}
+
+/* ============ APP SHELL ============ */
+const NAV=[['painel','🏠','Painel'],['agenda','📅','Agenda'],['atend','🧾','Atendimentos'],['clientes','👩','Clientes'],['servicos','💅','Serviços'],['profs','✂️','Profissionais'],['produtos','🧴','Produtos'],['aniv','🎂','Aniversariantes'],
+ ['caixa','💰','Caixa',1],['comissoes','💸','Comissões',1],['relatorios','📊','Relatórios',1],['config','⚙️','Config. e Backup',1]];
+function showApp(){$('#auth').style.display='none';$('#app').style.display='block';$('#sideNome').textContent=db.config.nome;$('#topNome').textContent=db.config.nome;render()}
+function menu(o){$('#side').classList.toggle('open',!!o);$('#ov').classList.toggle('on',!!o)}
+function go(v){const it=NAV.find(n=>n[0]===v);menu(0);if(it&&it[3])return needPin(()=>{view=v;render()});view=v;render()}
+function render(){$('#nav').innerHTML=NAV.map(n=>`<a class="${n[0]===view?'on':''}" onclick="go('${n[0]}')">${n[1]} ${n[2]}${n[3]&&!pinOk?'<span class="lk">🔒</span>':''}</a>`).join('');
+ $('#main').innerHTML=V[view]();window.scrollTo(0,0)}
+function perHTML(){return`<div class="row" style="max-width:420px"><div><label>De</label><input type="date" value="${per.de}" onchange="per.de=this.value;render()"></div><div><label>Até</label><input type="date" value="${per.ate}" onchange="per.ate=this.value;render()"></div></div>`}
+
+/* ============ MODAL ============ */
+function modal(t,body,onSave,saveTxt='Salvar',wide){$('#mTitle').textContent=t;$('#mBody').innerHTML=body;$('#mSave').textContent=saveTxt;$('#mSave').style.display=onSave?'':'none';$('#mbox').classList.toggle('wide',!!wide);mCb=onSave;$('#modal').classList.add('on')}
+function closeM(){$('#modal').classList.remove('on');mCb=null}
+$('#mSave').onclick=()=>{const cb=mCb;if(!cb)return;if(cb()!==false&&mCb===cb)closeM()};
+
+const V={};
+/* ============ PAINEL ============ */
+V.painel=()=>{const h=hoje(),ag=db.agenda.filter(a=>a.data===h&&!['cancelado','faltou'].includes(a.status)).sort(byHora);
+ const prox7=[0,1,2,3,4,5,6].map(i=>addDias(h,i)),aniv=db.clientes.filter(c=>c.nasc&&prox7.some(d=>d.slice(5)===c.nasc.slice(5))).sort((a,b)=>prox7.findIndex(d=>d.slice(5)===a.nasc.slice(5))-prox7.findIndex(d=>d.slice(5)===b.nasc.slice(5)));
+ const baixo=db.produtos.filter(p=>(+p.estoque)<=(+p.min||0));
+ const semBk=!db.config.ultBackup||diasEntre(db.config.ultBackup,h)>7;
+ const pend=ag.filter(a=>a.status!=='concluido');
+ return`<div class="head"><div><h1>Olá! 💖</h1><div class="mut">${diaSem(h)}, ${fd(h)} — ${esc(db.config.nome)}</div></div>
+ <div class="row" style="flex:0"><button class="btn" onclick="formAgenda()">+ Agendar</button><button class="btn sec" onclick="abrirComanda()">🧾 Nova comanda</button></div></div>
+ ${semBk?`<div class="alert">💾 ${db.config.ultBackup?'Seu último backup foi em '+fd(db.config.ultBackup)+'.':'Você ainda não fez nenhum backup.'} Faça um backup em <b>Config. e Backup</b> para não perder seus dados.</div>`:''}
+ ${baixo.length?`<div class="alert red">🧴 Estoque baixo: ${baixo.map(p=>esc(p.nome)+' ('+p.estoque+')').join(', ')}</div>`:''}
+ <div class="grid g4" style="margin-bottom:14px">
+ <div class="kpi p"><div class="l">Horários hoje</div><div class="v">${ag.length}</div></div>
+ <div class="kpi"><div class="l">Faltam atender hoje</div><div class="v">${pend.length}</div></div>
+ <div class="kpi"><div class="l">Atendimentos hoje</div><div class="v">${atPer(h,h).length}</div></div>
+ <div class="kpi"><div class="l">Clientes cadastradas</div><div class="v">${db.clientes.length}</div></div></div>
+ <div class="grid g2"><div class="card"><h2>📅 Agenda de hoje</h2>${ag.length?ag.map(a=>`<div class="nw" style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center">
+ <b style="min-width:48px">${a.hora}</b><div style="flex:1;white-space:normal"><b>${esc(cliNome(a.clienteId))}</b><div class="mut">${a.servs.map(s=>esc((getServ(s)||{}).nome||'')).join(', ')} · ${esc(profNome(a.profId))}</div></div>
+ <span class="bd st-${a.status}">${STATUS[a.status]}</span></div>`).join(''):'<div class="empty">Nenhum horário para hoje.</div>'}
+ <div style="margin-top:10px"><button class="btn sm sec" onclick="agDia=hoje();go('agenda')">Abrir agenda</button></div></div>
+ <div class="card"><h2>🎂 Aniversariantes da semana</h2>${aniv.length?aniv.map(c=>{const hj=c.nasc.slice(5)===h.slice(5);return`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)"><div><b>${esc(c.nome)}</b>${hj?' 🎉':''}<div class="mut">${hj?'<b style="color:var(--pri)">Hoje!</b>':fd(c.nasc).slice(0,5)}${idade(c.nasc)?' · faz '+idade(c.nasc)+' anos':''}</div></div><button class="btn sm wa" onclick="parabens('${c.id}')">Parabéns 📲</button></div>`}).join(''):'<div class="empty">Nenhuma aniversariante nos próximos 7 dias.</div>'}
+ <div style="margin-top:10px"><button class="btn sm sec" onclick="go('aniv')">Ver todas do mês</button></div>
+ <h2 style="margin-top:14px">💤 Clientes sumidas</h2><div class="mut">${sumidas(45).length} cliente(s) sem vir há mais de 45 dias. Veja em Relatórios para chamar de volta.</div></div></div>`};
+
+/* ============ AGENDA ============ */
+V.agenda=()=>{const list=db.agenda.filter(a=>a.data===agDia&&(!agProf||a.profId===agProf)).sort(byHora);
+ let days='';for(let i=-1;i<13;i++){const d=addDias(hoje(),i),n=db.agenda.filter(a=>a.data===d&&!['cancelado','faltou'].includes(a.status)).length;
+  days+=`<div class="day ${d===agDia?'on':''}" onclick="agDia='${d}';render()"><small>${i===0?'Hoje':diaSem(d)}</small><b>${d.slice(8)}</b><i>${n?n+' hor.':'—'}</i></div>`}
+ const fat=list.filter(a=>!['cancelado','faltou'].includes(a.status)).reduce((s,a)=>s+servPreco(a.servs),0);
+ return`<div class="head"><div><h1>📅 Agenda</h1><div class="mut">${diaSem(agDia)}, ${fd(agDia)} · ${list.length} horário(s) · previsão ${money(fat)}</div></div><button class="btn" onclick="formAgenda()">+ Novo agendamento</button></div>
+ <div class="days">${days}</div>
+ <div class="row" style="margin-bottom:12px;align-items:flex-end"><div style="max-width:200px"><label>Ir para data</label><input type="date" value="${agDia}" onchange="agDia=this.value||hoje();render()"></div>
+ <div style="max-width:240px"><label>Profissional</label><select onchange="agProf=this.value;render()">${profOpts(agProf,'Todas as profissionais')}</select></div>
+ <div style="flex:0;display:flex;gap:6px"><button class="btn ghost" onclick="agDia=addDias(agDia,-1);render()">◀</button><button class="btn ghost" onclick="agDia=hoje();render()">Hoje</button><button class="btn ghost" onclick="agDia=addDias(agDia,1);render()">▶</button></div></div>
+ ${list.length?list.map(a=>{const ss=a.servs.map(getServ).filter(Boolean),c=getCli(a.clienteId);
+  return`<div class="ag ${a.status}"><div class="h">${a.hora}</div><div class="i"><b>${esc(cliNome(a.clienteId))}</b>${c&&c.alergias?` <span title="${esc(c.alergias)}">⚠️</span>`:''}
+  <div>${ss.map(s=>catTag(s.cat)+' '+esc(s.nome)).join(' · ')}</div><div class="mut">✂️ ${esc(profNome(a.profId))} · ⏱ ${durTxt(servDur(a.servs))} (até ${fimHora(a)}) · ${money(servPreco(a.servs))}${a.obs?' · 📝 '+esc(a.obs):''}</div></div>
+  <div class="a"><select style="width:auto;padding:5px 8px;font-size:13px" onchange="setStatus('${a.id}',this.value)">${Object.keys(STATUS).map(k=>`<option value="${k}" ${k===a.status?'selected':''}>${STATUS[k]}</option>`).join('')}</select>
+  <button class="ib" title="Confirmar pelo WhatsApp" onclick="confirmarWa('${a.id}')">📲</button>
+  ${['concluido','cancelado'].includes(a.status)?'':`<button class="btn sm ok" onclick="abrirComanda('${a.id}')">Atender</button>`}
+  <button class="ib" title="Editar" onclick="formAgenda('${a.id}')">✏️</button><button class="ib" title="Excluir" onclick="delAgenda('${a.id}')">🗑</button></div></div>`}).join(''):`<div class="card empty">Nenhum horário neste dia.<br><br><button class="btn" onclick="formAgenda()">+ Agendar</button></div>`}`};
+function fimHora(a){const m=toMin(a.hora)+servDur(a.servs);return pad(Math.floor(m/60)%24)+':'+pad(m%60)}
+function setStatus(id,s){const a=db.agenda.find(x=>x.id===id);a.status=s;save();render();toast('Status: '+STATUS[s])}
+function delAgenda(id){if(!confirm('Excluir este agendamento?'))return;db.agenda=db.agenda.filter(a=>a.id!==id);save();render()}
+function confirmarWa(id){const a=db.agenda.find(x=>x.id===id),c=getCli(a.clienteId);if(!c)return alert('Cliente sem cadastro.');
+ wa(c.tel,`Olá, ${c.nome.split(' ')[0]}! 💖 Aqui é do ${db.config.nome}. Passando para confirmar seu horário: ${diaSem(a.data)}, ${fd(a.data)} às ${a.hora} — ${a.servs.map(s=>(getServ(s)||{}).nome).join(', ')}${a.profId?' com '+profNome(a.profId):''}. Podemos confirmar?`)}
+function servChecks(sel){return Object.keys(CATS).map(k=>{const ss=db.servicos.filter(s=>s.cat===k&&(s.ativo!==false||sel.includes(s.id)));if(!ss.length)return'';
+ return`<h3>${catTag(k)}</h3><div class="chks">${ss.map(s=>`<label class="chk"><input type="checkbox" class="svck" value="${s.id}" ${sel.includes(s.id)?'checked':''} onchange="agResumo()"> ${esc(s.nome)}<span class="pr">${money(s.preco)} · ${durTxt(s.dur)}</span></label>`).join('')}</div>`}).join('')}
+function agResumo(){const ids=[...document.querySelectorAll('.svck:checked')].map(i=>i.value);$('#agRes').textContent=ids.length?`${ids.length} serviço(s) · ${durTxt(servDur(ids))} · ${money(servPreco(ids))}`:'Nenhum serviço marcado'}
+function formAgenda(id){const a=id?db.agenda.find(x=>x.id===id):{data:agDia,hora:'09:00',clienteId:'',profId:agProf,servs:[],obs:'',status:'agendado'};
+ modal(id?'Editar agendamento':'Novo agendamento',`
+ <label>Cliente</label><select id="agCli" onchange="$('#novoCli').style.display=this.value==='__novo'?'flex':'none'">${cliOpts(a.clienteId)}<option value="__novo">+ Cadastrar nova cliente</option></select>
+ <div class="row" id="novoCli" style="display:none"><div><label>Nome da nova cliente</label><input id="ncNome"></div><div><label>WhatsApp</label><input id="ncTel" inputmode="tel" placeholder="(14) 99999-9999"></div></div>
+ <div class="row"><div><label>Data</label><input type="date" id="agData" value="${a.data}"></div><div><label>Horário</label><input type="time" id="agHora" value="${a.hora}" step="300"></div>
+ <div><label>Profissional</label><select id="agProf">${profOpts(a.profId)}</select></div></div>
+ <label>Serviços</label>${servChecks(a.servs)}<div class="alert" style="margin-top:10px" id="agRes"></div>
+ <label>Observação</label><input id="agObs" value="${esc(a.obs)}" placeholder="Ex.: trazer foto da cor desejada">`,()=>{
+  let cli=$('#agCli').value;const servs=[...document.querySelectorAll('.svck:checked')].map(i=>i.value),data=$('#agData').value,hora=$('#agHora').value,profId=$('#agProf').value;
+  if(cli==='__novo'){const n=$('#ncNome').value.trim();if(!n){alert('Digite o nome da nova cliente.');return false}const c={id:uid(),nome:n,tel:$('#ncTel').value.trim(),nasc:'',email:'',alergias:'',pref:'',obs:'',criado:hoje()};db.clientes.push(c);cli=c.id}
+  if(!cli){alert('Selecione a cliente.');return false}if(!servs.length){alert('Marque pelo menos um serviço.');return false}if(!data||!hora){alert('Informe data e horário.');return false}
+  const ini=toMin(hora),fim=ini+servDur(servs);
+  const conf=profId&&db.agenda.find(x=>x.id!==id&&x.data===data&&x.profId===profId&&!['cancelado','faltou'].includes(x.status)&&toMin(x.hora)<fim&&toMin(x.hora)+servDur(x.servs)>ini);
+  if(conf&&!confirm(`${profNome(profId)} já tem ${cliNome(conf.clienteId)} às ${conf.hora} nesse período. Agendar mesmo assim?`))return false;
+  const o={data,hora,clienteId:cli,profId,servs,obs:$('#agObs').value.trim()};
+  if(id)Object.assign(a,o);else db.agenda.push({id:uid(),status:'agendado',...o});
+  save();agDia=data;if(view!=='agenda')view='agenda';render();toast('Agendamento salvo!')},'Salvar',true);agResumo()}
+
+/* ============ COMANDA ============ */
+function abrirComanda(agId){const a=agId?db.agenda.find(x=>x.id===agId):null;
+ cmd={agendaId:agId||null,clienteId:a?a.clienteId:'',itens:[],desconto:0};
+ if(a)a.servs.forEach(sid=>{const s=getServ(sid);if(s)cmd.itens.push({tipo:'s',refId:s.id,nome:s.nome,cat:s.cat,preco:+s.preco,qtd:1,profId:a.profId||''})});
+ const sOpts=Object.keys(CATS).map(k=>`<optgroup label="${CATS[k]}">${db.servicos.filter(s=>s.cat===k&&s.ativo!==false).map(s=>`<option value="${s.id}">${esc(s.nome)} — ${money(s.preco)}</option>`).join('')}</optgroup>`).join('');
+ const pOpts=db.produtos.map(p=>`<option value="${p.id}">${esc(p.nome)} — ${money(p.preco)} (estoque ${p.estoque})</option>`).join('');
+ modal('🧾 Comanda de atendimento',`
+ <div class="row"><div style="flex:2"><label>Cliente</label><select id="cmdCli">${cliOpts(cmd.clienteId,true)}</select></div><div><label>Data</label><input type="date" id="cmdData" value="${hoje()}"></div></div>
+ <h3 style="margin-top:14px">Itens</h3><div id="cmdItens"></div>
+ <div class="card" style="background:var(--bg);margin-top:10px"><b>+ Adicionar serviço</b><div class="row" style="align-items:flex-end"><div style="flex:2"><select id="cmdServ"><option value="">Escolha o serviço...</option>${sOpts}</select></div>
+ <div><select id="cmdProf">${profOpts(a?a.profId:'')}</select></div><div style="flex:0"><button class="btn sm" onclick="cmdAddServ()">Adicionar</button></div></div>
+ ${db.produtos.length?`<b style="display:block;margin-top:12px">+ Vender produto</b><div class="row" style="align-items:flex-end"><div style="flex:2"><select id="cmdProd"><option value="">Escolha o produto...</option>${pOpts}</select></div><div style="max-width:90px"><input id="cmdQtd" type="number" min="1" value="1"></div><div style="flex:0"><button class="btn sm" onclick="cmdAddProd()">Adicionar</button></div></div>`:''}</div>
+ <div class="row"><div><label>Desconto (R$)</label><input id="cmdDesc" type="number" min="0" step="0.01" value="0" oninput="updTotal()"></div><div><label>Forma de pagamento</label><select id="cmdPag">${PAGS.map(p=>`<option>${p}</option>`).join('')}</select></div></div>
+ <label>Observação / ficha técnica (cor usada, produtos, reações...)</label><input id="cmdObs" placeholder="Ex.: coloração 7.1 + 6.0, ox 20 vol">
+ <div style="margin-top:12px"><div class="tot"><span>Subtotal</span><span id="cmdSubt"></span></div><div class="tot big"><span>Total a receber</span><span id="cmdTotal"></span></div></div>`,salvarComanda,'✔ Finalizar e receber',true);refreshCmd()}
+function cmdItensHTML(){if(!cmd.itens.length)return'<div class="empty">Nenhum item. Adicione serviços ou produtos abaixo.</div>';
+ return`<div class="tw"><table><tr><th>Item</th><th>Profissional</th><th>Qtd</th><th>Valor un.</th><th class="r">Total</th><th></th></tr>${cmd.itens.map((it,i)=>`<tr>
+ <td>${catTag(it.tipo==='p'?'prd':it.cat)} ${esc(it.nome)}</td>
+ <td>${it.tipo==='s'?`<select style="padding:6px" onchange="cmd.itens[${i}].profId=this.value">${profOpts(it.profId)}</select>`:'—'}</td>
+ <td style="width:70px"><input type="number" min="1" value="${it.qtd}" style="padding:6px" onchange="cmd.itens[${i}].qtd=Math.max(1,+this.value||1);refreshCmd()"></td>
+ <td style="width:110px"><input type="number" min="0" step="0.01" value="${it.preco}" style="padding:6px" onchange="cmd.itens[${i}].preco=Math.max(0,+this.value||0);refreshCmd()"></td>
+ <td class="r nw">${money(it.preco*it.qtd)}</td><td><button class="ib" onclick="cmd.itens.splice(${i},1);refreshCmd()">✕</button></td></tr>`).join('')}</table></div>`}
+function refreshCmd(){$('#cmdItens').innerHTML=cmdItensHTML();updTotal()}
+const cmdSub=()=>cmd.itens.reduce((s,i)=>s+i.preco*i.qtd,0);
+function updTotal(){cmd.desconto=Math.max(0,+($('#cmdDesc').value||0));$('#cmdSubt').textContent=money(cmdSub());$('#cmdTotal').textContent=money(Math.max(0,cmdSub()-cmd.desconto))}
+function cmdAddServ(){const s=getServ($('#cmdServ').value);if(!s)return alert('Escolha o serviço.');cmd.itens.push({tipo:'s',refId:s.id,nome:s.nome,cat:s.cat,preco:+s.preco,qtd:1,profId:$('#cmdProf').value});$('#cmdServ').value='';refreshCmd()}
+function cmdAddProd(){const p=getProd($('#cmdProd').value);if(!p)return alert('Escolha o produto.');const q=Math.max(1,+$('#cmdQtd').value||1);
+ if(q>+p.estoque&&!confirm(`Estoque atual de ${p.nome}: ${p.estoque}. Vender mesmo assim?`))return;cmd.itens.push({tipo:'p',refId:p.id,nome:p.nome,preco:+p.preco,qtd:q,profId:''});$('#cmdProd').value='';refreshCmd()}
+function salvarComanda(){if(!cmd.itens.length){alert('Adicione pelo menos um item.');return false}
+ const sub=cmdSub(),desc=Math.min(cmd.desconto,sub),total=+(sub-desc).toFixed(2),pag=$('#cmdPag').value,data=$('#cmdData').value||hoje(),cli=$('#cmdCli').value;
+ const at={id:uid(),data,clienteId:cli,itens:cmd.itens.map(i=>({...i})),sub,desconto:desc,total,pag,obs:$('#cmdObs').value.trim(),agendaId:cmd.agendaId};
+ db.atend.push(at);
+ db.caixa.push({id:uid(),data,tipo:'e',desc:'Atendimento — '+cliNome(cli),valor:total,forma:pag,cat:'Atendimentos',origem:'atend',refId:at.id});
+ at.itens.filter(i=>i.tipo==='p').forEach(i=>{const p=getProd(i.refId);if(p)p.estoque=(+p.estoque)-i.qtd});
+ if(cmd.agendaId){const a=db.agenda.find(x=>x.id===cmd.agendaId);if(a)a.status='concluido'}
+ save();render();toast('Atendimento finalizado: '+money(total));
+ const c=getCli(cli);if(c&&c.tel&&confirm('Enviar o recibo para a cliente pelo WhatsApp?'))enviarRecibo(at.id)}
+function reciboTxt(at){return`🧾 *${db.config.nome}*\nRecibo de atendimento — ${fd(at.data)}\nCliente: ${cliNome(at.clienteId)}\n\n`+at.itens.map(i=>`• ${i.nome}${i.qtd>1?' x'+i.qtd:''}: ${money(i.preco*i.qtd)}`).join('\n')+
+ (at.desconto?`\nDesconto: -${money(at.desconto)}`:'')+`\n*Total: ${money(at.total)}* (${at.pag})\n\nObrigada pela preferência! 💖`}
+function enviarRecibo(id){const at=db.atend.find(a=>a.id===id),c=getCli(at.clienteId);if(!c)return alert('Atendimento sem cliente cadastrada.');wa(c.tel,reciboTxt(at))}
+
+/* ============ ATENDIMENTOS ============ */
+V.atend=()=>{const l=atPer(per.de,per.ate).sort((a,b)=>b.data.localeCompare(a.data));const t=l.reduce((s,a)=>s+a.total,0);
+ return`<div class="head"><div><h1>🧾 Atendimentos</h1><div class="mut">${l.length} atendimento(s) · ${money(t)}</div></div><button class="btn" onclick="abrirComanda()">+ Nova comanda</button></div>
+ <div class="card">${perHTML()}</div>
+ <div class="card tw">${l.length?`<table><tr><th>Data</th><th>Cliente</th><th>Itens</th><th>Pagamento</th><th class="r">Total</th><th></th></tr>${l.map(a=>`<tr><td class="nw">${fd(a.data)}</td><td><b>${esc(cliNome(a.clienteId))}</b></td>
+ <td>${a.itens.map(i=>esc(i.nome)+(i.tipo==='s'&&i.profId?' <span class="mut">('+esc(profNome(i.profId))+')</span>':'')).join('<br>')}${a.obs?'<div class="mut">📝 '+esc(a.obs)+'</div>':''}</td>
+ <td class="nw">${esc(a.pag)}</td><td class="r nw"><b>${money(a.total)}</b>${a.desconto?'<div class="mut">desc. '+money(a.desconto)+'</div>':''}</td>
+ <td class="nw"><button class="ib" title="Recibo WhatsApp" onclick="enviarRecibo('${a.id}')">📲</button><button class="ib" title="Excluir" onclick="delAtend('${a.id}')">🗑</button></td></tr>`).join('')}</table>`:'<div class="empty">Nenhum atendimento no período.</div>'}</div>`};
+function delAtend(id){needPin(()=>{if(!confirm('Excluir este atendimento? O valor sai do caixa e os produtos voltam ao estoque.'))return;const at=db.atend.find(a=>a.id===id);
+ at.itens.filter(i=>i.tipo==='p').forEach(i=>{const p=getProd(i.refId);if(p)p.estoque=(+p.estoque)+i.qtd});
+ db.caixa=db.caixa.filter(c=>!(c.origem==='atend'&&c.refId===id));if(at.agendaId){const a=db.agenda.find(x=>x.id===at.agendaId);if(a)a.status='confirmado'}
+ db.atend=db.atend.filter(a=>a.id!==id);save();render();toast('Atendimento excluído')})}
+
+/* ============ CLIENTES ============ */
+let cliBusca='';
+function cliStats(id){const l=db.atend.filter(a=>a.clienteId===id);return{n:l.length,gasto:l.reduce((s,a)=>s+a.total,0),ult:l.map(a=>a.data).sort().pop()||''}}
+V.clientes=()=>`<div class="head"><div><h1>👩 Clientes</h1><div class="mut">${db.clientes.length} cadastrada(s)</div></div><button class="btn" onclick="formCli()">+ Nova cliente</button></div>
+ <div class="card"><input placeholder="🔎 Buscar por nome ou telefone..." value="${esc(cliBusca)}" oninput="cliBusca=this.value;$('#cliList').innerHTML=cliListHTML()"></div><div class="card tw" id="cliList">${cliListHTML()}</div>`;
+function cliListHTML(){const q=cliBusca.toLowerCase().trim(),qd=q.replace(/\D/g,'');const l=db.clientes.filter(c=>!q||c.nome.toLowerCase().includes(q)||(qd&&String(c.tel).replace(/\D/g,'').includes(qd))).sort((a,b)=>a.nome.localeCompare(b.nome));
+ if(!l.length)return'<div class="empty">Nenhuma cliente encontrada.</div>';
+ return`<table><tr><th>Nome</th><th>WhatsApp</th><th>Aniversário</th><th>Última visita</th><th class="r">Total gasto</th><th></th></tr>${l.map(c=>{const s=cliStats(c.id);return`<tr>
+ <td><b style="cursor:pointer" onclick="fichaCli('${c.id}')">${esc(c.nome)}</b>${c.alergias?' <span title="'+esc(c.alergias)+'">⚠️</span>':''}</td><td class="nw">${esc(c.tel)}</td><td class="nw">${c.nasc?fd(c.nasc).slice(0,5):''}</td>
+ <td class="nw">${s.ult?fd(s.ult):'<span class="mut">nunca</span>'}</td><td class="r nw">${money(s.gasto)}</td>
+ <td class="nw"><button class="ib" title="Ficha" onclick="fichaCli('${c.id}')">📋</button><button class="ib" title="WhatsApp" onclick="wa('${esc(c.tel)}','Olá, ${esc(c.nome.split(' ')[0])}! 💖')">📲</button><button class="ib" title="Editar" onclick="formCli('${c.id}')">✏️</button><button class="ib" title="Excluir" onclick="delCli('${c.id}')">🗑</button></td></tr>`}).join('')}</table>`}
+function formCli(id){const c=id?getCli(id):{nome:'',tel:'',nasc:'',email:'',alergias:'',pref:'',obs:''};
+ modal(id?'Editar cliente':'Nova cliente',`<label>Nome completo *</label><input id="cNome" value="${esc(c.nome)}">
+ <div class="row"><div><label>WhatsApp</label><input id="cTel" inputmode="tel" value="${esc(c.tel)}" placeholder="(14) 99999-9999"></div><div><label>Data de nascimento</label><input type="date" id="cNasc" value="${c.nasc}"></div></div>
+ <label>E-mail / Instagram</label><input id="cEmail" value="${esc(c.email)}">
+ <label>⚠️ Alergias, restrições e cuidados (importante para química e procedimentos)</label><textarea id="cAlerg" placeholder="Ex.: alergia a henna, gestante, pele sensível, usa ácido...">${esc(c.alergias)}</textarea>
+ <label>Preferências (tipo de cabelo, cor de esmalte, formato de unha...)</label><textarea id="cPref">${esc(c.pref)}</textarea>
+ <label>Observações</label><textarea id="cObs">${esc(c.obs)}</textarea>`,()=>{const nome=$('#cNome').value.trim();if(!nome){alert('Informe o nome.');return false}
+  const o={nome,tel:$('#cTel').value.trim(),nasc:$('#cNasc').value,email:$('#cEmail').value.trim(),alergias:$('#cAlerg').value.trim(),pref:$('#cPref').value.trim(),obs:$('#cObs').value.trim()};
+  if(id)Object.assign(c,o);else db.clientes.push({id:uid(),criado:hoje(),...o});save();render();toast('Cliente salva!')})}
+function delCli(id){const s=cliStats(id);if(!confirm(s.n?`Esta cliente tem ${s.n} atendimento(s). Excluir mesmo assim? (os atendimentos continuam no caixa como "cliente avulsa")`:'Excluir esta cliente?'))return;
+ db.clientes=db.clientes.filter(c=>c.id!==id);db.agenda=db.agenda.filter(a=>!(a.clienteId===id&&a.data>=hoje()));save();render()}
+function fichaCli(id){const c=getCli(id),s=cliStats(id),hist=db.atend.filter(a=>a.clienteId===id).sort((a,b)=>b.data.localeCompare(a.data)),prox=db.agenda.filter(a=>a.clienteId===id&&a.data>=hoje()&&!['cancelado','faltou','concluido'].includes(a.status)).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
+ const faltas=db.agenda.filter(a=>a.clienteId===id&&a.status==='faltou').length;
+ modal('📋 Ficha — '+c.nome,`<div class="grid g4" style="margin-top:10px"><div class="kpi"><div class="l">Visitas</div><div class="v">${s.n}</div></div><div class="kpi"><div class="l">Total gasto</div><div class="v">${money(s.gasto)}</div></div>
+ <div class="kpi"><div class="l">Ticket médio</div><div class="v">${money(s.n?s.gasto/s.n:0)}</div></div><div class="kpi"><div class="l">Faltas</div><div class="v">${faltas}</div></div></div>
+ <p style="margin-top:12px">📱 ${esc(c.tel)||'—'} ${c.nasc?'· 🎂 '+fd(c.nasc):''} ${c.email?'· '+esc(c.email):''}</p>
+ ${c.alergias?`<div class="alert red" style="margin-top:10px">⚠️ <b>Alergias / cuidados:</b> ${esc(c.alergias)}</div>`:''}${c.pref?`<p><b>Preferências:</b> ${esc(c.pref)}</p>`:''}${c.obs?`<p><b>Obs.:</b> ${esc(c.obs)}</p>`:''}
+ <h3>Próximos horários</h3>${prox.length?prox.map(a=>`<div>• ${diaSem(a.data)} ${fd(a.data)} ${a.hora} — ${a.servs.map(x=>esc((getServ(x)||{}).nome||'')).join(', ')}</div>`).join(''):'<div class="mut">Nenhum.</div>'}
+ <h3>Histórico</h3>${hist.length?`<div class="tw"><table>${hist.map(a=>`<tr><td class="nw">${fd(a.data)}</td><td>${a.itens.map(i=>esc(i.nome)).join(', ')}${a.obs?'<div class="mut">📝 '+esc(a.obs)+'</div>':''}</td><td class="r nw">${money(a.total)}</td></tr>`).join('')}</table></div>`:'<div class="mut">Ainda sem atendimentos.</div>'}`,null,'',true)}
+
+/* ============ SERVIÇOS ============ */
+V.servicos=()=>{const l=db.servicos.filter(s=>s.cat===servTab);
+ return`<div class="head"><div><h1>💅 Serviços</h1><div class="mut">Cabelo, manicure, pedicure e procedimentos — preços e tempo de cada um</div></div><button class="btn" onclick="formServ()">+ Novo serviço</button></div>
+ <div class="tabs">${Object.keys(CATS).map(k=>`<button class="${k===servTab?'on':''}" onclick="servTab='${k}';render()">${CATS[k]} (${db.servicos.filter(s=>s.cat===k).length})</button>`).join('')}</div>
+ <div class="card tw">${l.length?`<table><tr><th>Serviço</th><th>Duração</th><th class="r">Preço</th><th>Situação</th><th></th></tr>${l.map(s=>`<tr><td><b>${esc(s.nome)}</b></td><td>${durTxt(s.dur)}</td><td class="r">${money(s.preco)}</td>
+ <td>${s.ativo!==false?'<span class="bd st-confirmado">Ativo</span>':'<span class="bd st-concluido">Inativo</span>'}</td><td class="nw"><button class="ib" onclick="formServ('${s.id}')">✏️</button><button class="ib" onclick="delServ('${s.id}')">🗑</button></td></tr>`).join('')}</table>`:'<div class="empty">Nenhum serviço nesta categoria.</div>'}</div>`};
+function formServ(id){const s=id?getServ(id):{nome:'',cat:servTab,preco:'',dur:60,ativo:true};
+ modal(id?'Editar serviço':'Novo serviço',`<label>Nome do serviço</label><input id="svNome" value="${esc(s.nome)}">
+ <div class="row"><div><label>Categoria</label><select id="svCat">${Object.keys(CATS).map(k=>`<option value="${k}" ${k===s.cat?'selected':''}>${CATS[k]}</option>`).join('')}</select></div>
+ <div><label>Preço (R$)</label><input id="svPreco" type="number" step="0.01" min="0" value="${s.preco}"></div><div><label>Duração (minutos)</label><input id="svDur" type="number" min="5" step="5" value="${s.dur}"></div></div>
+ <label class="chk" style="margin-top:12px"><input type="checkbox" id="svAtivo" ${s.ativo!==false?'checked':''}> Serviço ativo (aparece na agenda e na comanda)</label>`,()=>{const nome=$('#svNome').value.trim();if(!nome){alert('Informe o nome.');return false}
+  const o={nome,cat:$('#svCat').value,preco:+$('#svPreco').value||0,dur:+$('#svDur').value||30,ativo:$('#svAtivo').checked};if(id)Object.assign(s,o);else db.servicos.push({id:uid(),...o});servTab=o.cat;save();render();toast('Serviço salvo!')})}
+function delServ(id){if(db.agenda.some(a=>a.servs.includes(id)&&a.data>=hoje()&&!['cancelado','concluido','faltou'].includes(a.status)))return alert('Este serviço tem agendamentos futuros. Desative-o em vez de excluir.');
+ if(!confirm('Excluir este serviço?'))return;db.servicos=db.servicos.filter(s=>s.id!==id);save();render()}
+
+/* ============ PROFISSIONAIS ============ */
+V.profs=()=>`<div class="head"><div><h1>✂️ Profissionais</h1><div class="mut">Cabeleireiras, manicures, esteticistas e o % de comissão de cada uma</div></div><button class="btn" onclick="formProf()">+ Nova profissional</button></div>
+ <div class="card tw">${db.profs.length?`<table><tr><th>Nome</th><th>Especialidades</th><th>WhatsApp</th><th class="r">Comissão</th><th>Situação</th><th></th></tr>${db.profs.map(p=>`<tr><td><b>${esc(p.nome)}</b></td><td>${(p.esp||[]).map(catTag).join('')}</td><td>${esc(p.tel)}</td><td class="r">${+p.com||0}%</td>
+ <td>${p.ativo!==false?'<span class="bd st-confirmado">Ativa</span>':'<span class="bd st-concluido">Inativa</span>'}</td><td class="nw"><button class="ib" onclick="formProf('${p.id}')">✏️</button><button class="ib" onclick="delProf('${p.id}')">🗑</button></td></tr>`).join('')}</table>`:'<div class="empty">Cadastre as profissionais do salão para usar a agenda por profissional e calcular comissões.</div>'}</div>`;
+function formProf(id){const p=id?getProf(id):{nome:'',tel:'',com:40,esp:[],ativo:true};
+ modal(id?'Editar profissional':'Nova profissional',`<label>Nome</label><input id="pfNome" value="${esc(p.nome)}">
+ <div class="row"><div><label>WhatsApp</label><input id="pfTel" value="${esc(p.tel)}"></div><div><label>Comissão sobre serviços (%)</label><input id="pfCom" type="number" min="0" max="100" value="${p.com}"></div></div>
+ <label>Especialidades</label><div class="chks">${Object.keys(CATS).map(k=>`<label class="chk"><input type="checkbox" class="pfEsp" value="${k}" ${(p.esp||[]).includes(k)?'checked':''}> ${CATS[k]}</label>`).join('')}</div>
+ <label class="chk" style="margin-top:12px"><input type="checkbox" id="pfAtivo" ${p.ativo!==false?'checked':''}> Profissional ativa</label>`,()=>{const nome=$('#pfNome').value.trim();if(!nome){alert('Informe o nome.');return false}
+  const o={nome,tel:$('#pfTel').value.trim(),com:+$('#pfCom').value||0,esp:[...document.querySelectorAll('.pfEsp:checked')].map(i=>i.value),ativo:$('#pfAtivo').checked};if(id)Object.assign(p,o);else db.profs.push({id:uid(),...o});save();render();toast('Profissional salva!')})}
+function delProf(id){if(db.atend.some(a=>a.itens.some(i=>i.profId===id)))return alert('Esta profissional tem atendimentos registrados. Marque como inativa em vez de excluir (para manter o histórico de comissões).');
+ if(!confirm('Excluir esta profissional?'))return;db.profs=db.profs.filter(p=>p.id!==id);save();render()}
+
+/* ============ PRODUTOS ============ */
+V.produtos=()=>`<div class="head"><div><h1>🧴 Produtos</h1><div class="mut">Produtos para venda (shampoo, esmalte, finalizador...) com controle de estoque</div></div><button class="btn" onclick="formProd()">+ Novo produto</button></div>
+ <div class="card tw">${db.produtos.length?`<table><tr><th>Produto</th><th class="r">Custo</th><th class="r">Preço venda</th><th class="r">Estoque</th><th></th></tr>${db.produtos.map(p=>`<tr><td><b>${esc(p.nome)}</b></td><td class="r">${money(p.custo)}</td><td class="r">${money(p.preco)}</td>
+ <td class="r">${(+p.estoque)<=(+p.min||0)?'<span class="bd st-cancelado">'+p.estoque+'</span>':p.estoque}</td><td class="nw"><button class="btn sm sec" onclick="entradaProd('${p.id}')">+ Estoque</button><button class="ib" onclick="formProd('${p.id}')">✏️</button><button class="ib" onclick="delProd('${p.id}')">🗑</button></td></tr>`).join('')}</table>`:'<div class="empty">Nenhum produto cadastrado.</div>'}</div>`;
+function formProd(id){const p=id?getProd(id):{nome:'',custo:'',preco:'',estoque:0,min:2};
+ modal(id?'Editar produto':'Novo produto',`<label>Nome</label><input id="prNome" value="${esc(p.nome)}">
+ <div class="row"><div><label>Custo (R$)</label><input id="prCusto" type="number" step="0.01" value="${p.custo}"></div><div><label>Preço de venda (R$)</label><input id="prPreco" type="number" step="0.01" value="${p.preco}"></div></div>
+ <div class="row"><div><label>Estoque atual</label><input id="prEst" type="number" value="${p.estoque}"></div><div><label>Avisar quando chegar a</label><input id="prMin" type="number" value="${p.min}"></div></div>`,()=>{const nome=$('#prNome').value.trim();if(!nome){alert('Informe o nome.');return false}
+  const o={nome,custo:+$('#prCusto').value||0,preco:+$('#prPreco').value||0,estoque:+$('#prEst').value||0,min:+$('#prMin').value||0};if(id)Object.assign(p,o);else db.produtos.push({id:uid(),...o});save();render();toast('Produto salvo!')})}
+function entradaProd(id){const p=getProd(id);modal('Entrada de estoque — '+p.nome,`<div class="row"><div><label>Quantidade que chegou</label><input id="eQ" type="number" min="1" value="1"></div><div><label>Valor pago total (R$) — opcional, lança saída no caixa</label><input id="eV" type="number" step="0.01" min="0"></div></div>`,()=>{
+ const q=+$('#eQ').value||0,v=+$('#eV').value||0;if(q<=0){alert('Informe a quantidade.');return false}p.estoque=(+p.estoque)+q;
+ if(v>0)db.caixa.push({id:uid(),data:hoje(),tipo:'s',desc:`Compra: ${p.nome} (${q} un.)`,valor:v,forma:'Pix',cat:'Produtos / materiais',origem:'manual'});save();render();toast('Estoque atualizado')})}
+function delProd(id){if(!confirm('Excluir este produto?'))return;db.produtos=db.produtos.filter(p=>p.id!==id);save();render()}
+
+/* ============ ANIVERSARIANTES ============ */
+let anivMes=new Date().getMonth()+1;
+V.aniv=()=>{const totM=db.clientes.filter(c=>c.nasc).length;const M=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+ const l=db.clientes.filter(c=>c.nasc&&+c.nasc.slice(5,7)===anivMes).sort((a,b)=>a.nasc.slice(8).localeCompare(b.nasc.slice(8)));const hj=hoje().slice(5);
+ return`<div class="head"><div><h1>🎂 Aniversariantes</h1><div class="mut">Mande parabéns com um mimo e traga a cliente de volta · ${totM} de ${db.clientes.length} clientes com data de nascimento</div></div><select style="max-width:180px" onchange="anivMes=+this.value;render()">${M.map((m,i)=>`<option value="${i+1}" ${i+1===anivMes?'selected':''}>${m}</option>`).join('')}</select></div>
+ <div class="card tw">${l.length?`<table><tr><th>Dia</th><th>Cliente</th><th>Idade</th><th>WhatsApp</th><th>Última visita</th><th></th></tr>${l.map(c=>`<tr ${c.nasc.slice(5)===hj?'style="background:var(--pri3)"':''}><td><b>${c.nasc.slice(8)}</b></td><td>${esc(c.nome)}${c.nasc.slice(5)===hj?' 🎉 hoje':''}</td><td>${idade(c.nasc)?idade(c.nasc)+' anos':'—'}</td><td>${esc(c.tel)}</td>
+ <td>${cliStats(c.id).ult?fd(cliStats(c.id).ult):'—'}</td><td><button class="btn sm wa" onclick="parabens('${c.id}')">Parabéns 📲</button></td></tr>`).join('')}</table>`:'<div class="empty">Nenhuma aniversariante neste mês.</div>'}</div>`};
+function idade(n){if(!n||n.slice(0,4)<'1900')return 0;const h=hoje();const a=+h.slice(0,4)-+n.slice(0,4);return a>0&&a<120?a:0}
+function parabens(id){const c=getCli(id);wa(c.tel,`Parabéns, ${c.nome.split(' ')[0]}! 🎉🎂 Toda a equipe do ${db.config.nome} deseja um ano lindo pra você! Neste mês do seu aniversário você tem um presente especial aqui com a gente. Vamos agendar seu horário? 💖`)}
+
+/* ============ CAIXA ============ */
+V.caixa=()=>{const l=db.caixa.filter(c=>c.data>=per.de&&c.data<=per.ate).sort((a,b)=>b.data.localeCompare(a.data));
+ const e=l.filter(c=>c.tipo==='e').reduce((s,c)=>s+(+c.valor),0),s=l.filter(c=>c.tipo==='s').reduce((t,c)=>t+(+c.valor),0);
+ const fm={};l.filter(c=>c.tipo==='e').forEach(c=>fm[c.forma]=(fm[c.forma]||0)+(+c.valor));
+ return`<div class="head"><div><h1>💰 Caixa</h1><div class="mut">Entradas e saídas do salão</div></div><div class="row" style="flex:0"><button class="btn ok" onclick="formCaixa('e')">+ Entrada</button><button class="btn bad" onclick="formCaixa('s')">− Saída / despesa</button></div></div>
+ <div class="card">${perHTML()}</div>
+ <div class="grid g4" style="margin-bottom:14px"><div class="kpi"><div class="l">Entradas</div><div class="v" style="color:var(--ok)">${money(e)}</div></div><div class="kpi"><div class="l">Saídas</div><div class="v" style="color:var(--bad)">${money(s)}</div></div>
+ <div class="kpi p"><div class="l">Saldo do período</div><div class="v">${money(e-s)}</div></div></div>
+ ${Object.keys(fm).length?`<div class="card"><h2>Entradas por forma de pagamento</h2>${Object.entries(fm).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="tot"><span>${esc(k)}</span><b>${money(v)}</b></div>`).join('')}</div>`:''}
+ <div class="card tw">${l.length?`<table><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Forma</th><th class="r">Valor</th><th></th></tr>${l.map(c=>`<tr><td class="nw">${fd(c.data)}</td><td>${esc(c.desc)}</td><td>${esc(c.cat||'')}</td><td>${esc(c.forma||'')}</td>
+ <td class="r nw" style="color:${c.tipo==='e'?'var(--ok)':'var(--bad)'}"><b>${c.tipo==='e'?'+':'−'} ${money(c.valor)}</b></td><td>${c.origem==='atend'?'<span class="mut" title="Exclua pelo menu Atendimentos">🔗</span>':`<button class="ib" onclick="delCaixa('${c.id}')">🗑</button>`}</td></tr>`).join('')}</table>`:'<div class="empty">Nenhum lançamento no período.</div>'}</div>`};
+function formCaixa(t){modal(t==='e'?'Nova entrada':'Nova saída / despesa',`<label>Descrição</label><input id="cxDesc" placeholder="${t==='e'?'Ex.: venda de vale-presente':'Ex.: aluguel de dezembro'}">
+ <div class="row"><div><label>Valor (R$)</label><input id="cxVal" type="number" step="0.01" min="0"></div><div><label>Data</label><input id="cxData" type="date" value="${hoje()}"></div></div>
+ <div class="row"><div><label>Categoria</label><select id="cxCat">${(t==='e'?['Outras entradas','Vale-presente','Pacote','Aporte']:DESP).map(x=>`<option>${x}</option>`).join('')}</select></div><div><label>Forma</label><select id="cxForma">${PAGS.map(p=>`<option>${p}</option>`).join('')}</select></div></div>`,()=>{
+ const v=+$('#cxVal').value,d=$('#cxDesc').value.trim();if(!d||!(v>0)){alert('Informe descrição e valor.');return false}
+ db.caixa.push({id:uid(),data:$('#cxData').value||hoje(),tipo:t,desc:d,valor:v,forma:$('#cxForma').value,cat:$('#cxCat').value,origem:'manual'});save();render();toast('Lançamento salvo')})}
+function delCaixa(id){if(!confirm('Excluir este lançamento?'))return;db.caixa=db.caixa.filter(c=>c.id!==id);save();render()}
+
+/* ============ COMISSÕES ============ */
+function comissoes(de,ate){const r={};atPer(de,ate).forEach(a=>{const f=a.sub>0?a.total/a.sub:1;a.itens.filter(i=>i.tipo==='s'&&i.profId).forEach(i=>{
+ const p=getProf(i.profId),o=r[i.profId]||(r[i.profId]={id:i.profId,nome:p?p.nome:'(excluída)',pct:p?+p.com||0:0,n:0,valor:0,itens:[]});const v=i.preco*i.qtd*f;o.n+=i.qtd;o.valor+=v;o.itens.push({data:a.data,cli:cliNome(a.clienteId),nome:i.nome,v})})});
+ return Object.values(r).map(o=>({...o,com:o.valor*o.pct/100})).sort((a,b)=>b.valor-a.valor)}
+V.comissoes=()=>{const l=comissoes(per.de,per.ate);
+ return`<div class="head"><div><h1>💸 Comissões</h1><div class="mut">Calculadas sobre os serviços de cada profissional (já com desconto proporcional)</div></div></div><div class="card">${perHTML()}</div>
+ <div class="card tw">${l.length?`<table><tr><th>Profissional</th><th class="r">Serviços</th><th class="r">Valor produzido</th><th class="r">%</th><th class="r">Comissão</th><th></th></tr>${l.map(o=>`<tr><td><b>${esc(o.nome)}</b></td><td class="r">${o.n}</td><td class="r">${money(o.valor)}</td><td class="r">${o.pct}%</td>
+ <td class="r"><b>${money(o.com)}</b></td><td class="nw"><button class="btn sm sec" onclick="detCom('${o.id}')">Detalhes</button> <button class="btn sm" onclick="pagarCom('${o.id}')">Lançar pagamento</button></td></tr>`).join('')}
+ <tr><td><b>Total</b></td><td class="r">${l.reduce((s,o)=>s+o.n,0)}</td><td class="r">${money(l.reduce((s,o)=>s+o.valor,0))}</td><td></td><td class="r"><b>${money(l.reduce((s,o)=>s+o.com,0))}</b></td><td></td></tr></table>`:'<div class="empty">Nenhum serviço com profissional no período.</div>'}</div>`};
+function detCom(id){const o=comissoes(per.de,per.ate).find(x=>x.id===id);modal('Comissão — '+o.nome,`<p class="mut" style="margin:10px 0">${fd(per.de)} a ${fd(per.ate)} · ${o.pct}%</p><div class="tw"><table><tr><th>Data</th><th>Cliente</th><th>Serviço</th><th class="r">Valor</th><th class="r">Comissão</th></tr>
+ ${o.itens.map(i=>`<tr><td>${fd(i.data)}</td><td>${esc(i.cli)}</td><td>${esc(i.nome)}</td><td class="r">${money(i.v)}</td><td class="r">${money(i.v*o.pct/100)}</td></tr>`).join('')}</table></div><div class="tot big"><span>Total</span><span>${money(o.com)}</span></div>`,null,'',true)}
+function pagarCom(id){const o=comissoes(per.de,per.ate).find(x=>x.id===id);const desc=`Comissão ${o.nome} (${fd(per.de)} a ${fd(per.ate)})`;
+ if(db.caixa.some(c=>c.desc===desc)&&!confirm('Já existe um lançamento dessa comissão nesse período. Lançar de novo?'))return;
+ if(!confirm(`Lançar saída de ${money(o.com)} no caixa referente à ${desc}?`))return;
+ db.caixa.push({id:uid(),data:hoje(),tipo:'s',desc,valor:+o.com.toFixed(2),forma:'Pix',cat:'Comissões',origem:'manual'});save();toast('Pagamento lançado no caixa')}
+
+/* ============ RELATÓRIOS ============ */
+function sumidas(dias){const h=hoje();return db.clientes.map(c=>({c,u:cliStats(c.id).ult})).filter(x=>x.u&&diasEntre(x.u,h)>dias&&!db.agenda.some(a=>a.clienteId===x.c.id&&a.data>=h&&!['cancelado','faltou'].includes(a.status))).sort((a,b)=>a.u.localeCompare(b.u))}
+V.relatorios=()=>{const l=atPer(per.de,per.ate),fat=l.reduce((s,a)=>s+a.total,0),cl=new Set(l.filter(a=>a.clienteId).map(a=>a.clienteId)).size;
+ const cat={},sv={},pr={};l.forEach(a=>{const f=a.sub>0?a.total/a.sub:1;a.itens.forEach(i=>{const k=i.tipo==='p'?'prd':i.cat,v=i.preco*i.qtd*f;cat[k]=(cat[k]||0)+v;
+  if(i.tipo==='s'){const o=sv[i.nome]||(sv[i.nome]={n:0,v:0});o.n+=i.qtd;o.v+=v}else{const o=pr[i.nome]||(pr[i.nome]={n:0,v:0});o.n+=i.qtd;o.v+=v}})});
+ const mx=Math.max(1,...Object.values(cat)),top=Object.entries(sv).sort((a,b)=>b[1].v-a[1].v).slice(0,10),com=comissoes(per.de,per.ate);
+ const ag=db.agenda.filter(a=>a.data>=per.de&&a.data<=per.ate),falt=ag.filter(a=>a.status==='faltou').length,canc=ag.filter(a=>a.status==='cancelado').length;
+ const desp=db.caixa.filter(c=>c.tipo==='s'&&c.data>=per.de&&c.data<=per.ate).reduce((s,c)=>s+(+c.valor),0),sm=sumidas(45);
+ return`<div class="head"><div><h1>📊 Relatórios</h1><div class="mut">Visão do salão no período</div></div></div><div class="card">${perHTML()}</div>
+ <div class="grid g4" style="margin-bottom:14px"><div class="kpi p"><div class="l">Faturamento</div><div class="v">${money(fat)}</div></div><div class="kpi"><div class="l">Atendimentos</div><div class="v">${l.length}</div></div>
+ <div class="kpi"><div class="l">Ticket médio</div><div class="v">${money(l.length?fat/l.length:0)}</div></div><div class="kpi"><div class="l">Clientes atendidas</div><div class="v">${cl}</div></div>
+ <div class="kpi"><div class="l">Despesas</div><div class="v">${money(desp)}</div></div><div class="kpi"><div class="l">Resultado (fat. − despesas)</div><div class="v">${money(fat-desp)}</div></div>
+ <div class="kpi"><div class="l">Faltas</div><div class="v">${falt}</div></div><div class="kpi"><div class="l">Cancelamentos</div><div class="v">${canc}</div></div></div>
+ <div class="grid g2"><div class="card"><h2>Faturamento por área</h2>${Object.keys(cat).length?Object.entries(cat).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div style="margin:8px 0"><div class="tot"><span>${catTag(k)}</span><b>${money(v)} <span class="mut">(${Math.round(v/(fat||1)*100)}%)</span></b></div><div class="bar"><div style="width:${v/mx*100}%"></div></div></div>`).join(''):'<div class="empty">Sem dados.</div>'}</div>
+ <div class="card"><h2>Por profissional</h2>${com.length?com.map(o=>`<div class="tot"><span>${esc(o.nome)} <span class="mut">(${o.n} serv.)</span></span><b>${money(o.valor)}</b></div>`).join(''):'<div class="empty">Sem dados.</div>'}</div></div>
+ <div class="grid g2"><div class="card tw"><h2>🏆 Serviços mais vendidos</h2>${top.length?`<table><tr><th>Serviço</th><th class="r">Qtd</th><th class="r">Valor</th></tr>${top.map(([n,o])=>`<tr><td>${esc(n)}</td><td class="r">${o.n}</td><td class="r">${money(o.v)}</td></tr>`).join('')}</table>`:'<div class="empty">Sem dados.</div>'}</div>
+ <div class="card tw"><h2>🧴 Produtos vendidos</h2>${Object.keys(pr).length?`<table><tr><th>Produto</th><th class="r">Qtd</th><th class="r">Valor</th></tr>${Object.entries(pr).sort((a,b)=>b[1].v-a[1].v).map(([n,o])=>`<tr><td>${esc(n)}</td><td class="r">${o.n}</td><td class="r">${money(o.v)}</td></tr>`).join('')}</table>`:'<div class="empty">Nenhum produto vendido.</div>'}</div></div>
+ <div class="card tw"><h2>💤 Clientes sumidas (mais de 45 dias sem vir e sem horário marcado)</h2>${sm.length?`<table><tr><th>Cliente</th><th>Última visita</th><th>Dias</th><th></th></tr>${sm.map(x=>`<tr><td><b>${esc(x.c.nome)}</b></td><td>${fd(x.u)}</td><td>${diasEntre(x.u,hoje())}</td><td><button class="btn sm wa" onclick="saudade('${x.c.id}')">Chamar de volta 📲</button></td></tr>`).join('')}</table>`:'<div class="empty">Nenhuma cliente sumida. 👏</div>'}</div>`};
+function saudade(id){const c=getCli(id);wa(c.tel,`Oi, ${c.nome.split(' ')[0]}! 💖 Que saudade de você aqui no ${db.config.nome}! Que tal reservar um horário pra se cuidar esta semana? Temos horários disponíveis. É só me responder aqui. 😊`)}
+
+/* ============ CONFIG E BACKUP ============ */
+V.config=()=>`<div class="head"><div><h1>⚙️ Configurações e Backup</h1></div></div>
+ <div class="grid g2"><div class="card"><h2>Dados do salão</h2><label>Nome do salão</label><input id="cfNome" value="${esc(db.config.nome)}"><label>Telefone / WhatsApp</label><input id="cfTel" value="${esc(db.config.tel)}">
+ <label>Endereço</label><input id="cfEnd" value="${esc(db.config.end)}"><div style="margin-top:12px"><button class="btn" onclick="salvarCfg()">Salvar dados</button></div></div>
+ <div class="card"><h2>💾 Backup dos dados</h2><p class="mut">Os dados ficam salvos neste aparelho/navegador. Faça backup com frequência e guarde o arquivo no Google Drive, e-mail ou pendrive. Com ele você abre seus dados em qualquer outro computador ou celular.</p>
+ <p style="margin:10px 0">Último backup: <b>${db.config.ultBackup?fd(db.config.ultBackup):'nunca'}</b></p>
+ <div class="row"><button class="btn" onclick="exportar()">⬇️ Exportar backup</button><button class="btn sec" onclick="$('#fileImp').click()">⬆️ Importar backup</button></div>
+ <div class="row" style="margin-top:8px"><button class="btn ghost" onclick="csv('clientes')">Clientes em planilha (CSV)</button><button class="btn ghost" onclick="csv('caixa')">Caixa em planilha (CSV)</button></div></div>
+ <div class="card"><h2>🔐 Acesso</h2><label>Usuário</label><input id="cfUser" value="${esc(db.config.user)}"><div class="row"><div><label>Nova senha (deixe vazio para manter)</label><input id="cfPass" type="password"></div><div><label>Novo PIN (deixe vazio para manter)</label><input id="cfPin" inputmode="numeric" maxlength="6"></div></div>
+ <div style="margin-top:12px"><button class="btn" onclick="salvarAcesso()">Salvar acesso</button></div></div>
+ <div class="card"><h2>⚠️ Zona de cuidado</h2><p class="mut">Restaura a lista de serviços padrão (adiciona os que faltam) ou apaga todos os dados deste aparelho.</p><div class="row" style="margin-top:10px"><button class="btn ghost" onclick="restServ()">Restaurar serviços padrão</button><button class="btn bad" onclick="apagarTudo()">Apagar todos os dados</button></div></div></div>
+ <p class="mut" style="text-align:center;margin-top:10px">Sistema Salão de Beleza · v1.0 · dados salvos localmente</p>`;
+function salvarCfg(){const n=$('#cfNome').value.trim();if(!n)return alert('Informe o nome.');Object.assign(db.config,{nome:n,tel:$('#cfTel').value.trim(),end:$('#cfEnd').value.trim()});save();showApp();toast('Dados salvos')}
+function salvarAcesso(){const u=$('#cfUser').value.trim(),p=$('#cfPass').value,pin=$('#cfPin').value.trim();if(!u)return alert('Informe o usuário.');
+ if(p&&p.length<4)return alert('A senha precisa ter pelo menos 4 caracteres.');if(pin&&!/^\d{4,6}$/.test(pin))return alert('O PIN deve ter de 4 a 6 números.');
+ db.config.user=u;if(p)db.config.pass=hash(p);if(pin)db.config.pin=hash(pin);save();render();toast('Acesso atualizado')}
+function baixar(nome,conteudo,tipo){const b=new Blob([conteudo],{type:tipo}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function slug(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'salao'}
+function exportar(){db.config.ultBackup=hoje();save();baixar(`backup-${slug(db.config.nome)}-${hoje()}.json`,JSON.stringify({app:'salao-beleza',versao:1,exportado:new Date().toISOString(),dados:db},null,1),'application/json');render();toast('Backup exportado!')}
+function importar(inp){const f=inp.files[0];inp.value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result),d=j.dados||j;
+ if(!d.config||!Array.isArray(d.clientes)||!Array.isArray(d.agenda))throw new Error('Arquivo não é um backup deste sistema.');
+ if(!confirm(`Importar backup de "${d.config.nome}"?\n${d.clientes.length} clientes · ${(d.atend||[]).length} atendimentos.\n\nOs dados atuais deste aparelho serão SUBSTITUÍDOS.`))return;
+ const b=blank();for(const k in b)if(d[k]===undefined)d[k]=b[k];db=d;save();pinOk=false;sessionStorage.removeItem(KEY+'_ok');alert('Backup importado com sucesso! Entre com o usuário e a senha desse backup.');boot()}catch(e){alert('Não foi possível importar: '+e.message)}};r.readAsText(f)}
+function csv(t){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';let rows;
+ if(t==='clientes')rows=[['Nome','WhatsApp','Nascimento','E-mail/Instagram','Alergias/cuidados','Preferências','Observações','Visitas','Total gasto','Última visita']].concat(db.clientes.map(c=>{const s=cliStats(c.id);return[c.nome,c.tel,fd(c.nasc),c.email,c.alergias,c.pref,c.obs,s.n,s.gasto.toFixed(2).replace('.',','),fd(s.ult)]}));
+ else rows=[['Data','Tipo','Descrição','Categoria','Forma','Valor']].concat([...db.caixa].sort((a,b)=>a.data.localeCompare(b.data)).map(c=>[fd(c.data),c.tipo==='e'?'Entrada':'Saída',c.desc,c.cat,c.forma,(c.tipo==='e'?1:-1)*(+c.valor).toFixed(2)]).map(r=>{r[5]=String(r[5]).replace('.',',');return r}));
+ baixar(`${t}-${slug(db.config.nome)}-${hoje()}.csv`,'﻿'+rows.map(r=>r.map(q).join(';')).join('\n'),'text/csv;charset=utf-8')}
+function restServ(){const nomes=new Set(db.servicos.map(s=>s.nome.toLowerCase()));const novos=servPadrao().filter(s=>!nomes.has(s.nome.toLowerCase()));db.servicos.push(...novos);save();toast(novos.length+' serviço(s) adicionado(s)')}
+function apagarTudo(){if(!confirm('Tem certeza? TODOS os dados serão apagados deste aparelho. Faça um backup antes!'))return;if(prompt('Digite APAGAR para confirmar')!=='APAGAR')return;
+ localStorage.removeItem(KEY);sessionStorage.removeItem(KEY+'_ok');db=blank();pinOk=false;boot()}
+
+boot();
+</script>
+</body>
+</html>

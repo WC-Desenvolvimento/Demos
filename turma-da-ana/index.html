@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Turma da Ana</title>
+<meta name="description" content="Colorir, letrinhas e joguinhos para aprender brincando com a Ana e os Bolelecos.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WC Desenvolvimento de Software">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Turma da Ana">
+<meta property="og:description" content="Colorir, letrinhas e joguinhos para aprender brincando com a Ana e os Bolelecos.">
+<meta property="og:url" content="https://wc-desenvolvimento.github.io/Demos/turma-da-ana/">
+<meta property="og:image" content="https://wc-desenvolvimento.github.io/Demos/turma-da-ana/og-turma-da-ana.jpg?v=2">
+<meta property="og:image:secure_url" content="https://wc-desenvolvimento.github.io/Demos/turma-da-ana/og-turma-da-ana.jpg?v=2">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wc-desenvolvimento.github.io/Demos/turma-da-ana/og-turma-da-ana.jpg?v=2">
+<script id="wc-instalar">
+/* Tela "Instalar app" — aparece quando o link é aberto com ?instalar (botão do e-mail) */
+(function () {
+  var NOME = "Turma da Ana", ICONE = "icon-192.png", COR = "#e0a800";
+  var q = new URLSearchParams(location.search);
+  if (!q.has('instalar')) return;
+  var instalado = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+  if (instalado) return;
+  var dp = null, caixa = null;
+  var ua = navigator.userAgent;
+  var ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /android/i.test(ua);
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); dp = e; desenha(); });
+  window.addEventListener('appinstalled', function () { dp = null; desenha('ok'); });
+
+  function fechar() {
+    if (caixa) caixa.remove();
+    try { q.delete('instalar'); var s = q.toString(); history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash); } catch (e) {}
+  }
+  function passos(lista) { return '<ol class="wci-ol">' + lista.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ol>'; }
+  function desenha(estado) {
+    if (!caixa) return;
+    var corpo;
+    if (estado === 'ok') {
+      corpo = '<p class="wci-p"><b>Pronto, app instalado!</b><br>Procure o ícone do ' + NOME + ' na tela inicial do celular ou na área de trabalho do computador.</p>' +
+              '<button class="wci-bt" data-f>Continuar</button>';
+    } else if (dp) {
+      corpo = '<p class="wci-p">Instale o app para abrir com um toque, direto da tela inicial, como qualquer aplicativo.</p>' +
+              '<button class="wci-bt" data-i>📲 Instalar agora</button>';
+    } else if (ios) {
+      corpo = '<p class="wci-p">No iPhone a instalação é feita pelo Safari, em 3 toques:</p>' +
+              passos(['Toque no botão <b>Compartilhar</b> <span class="wci-ic">⬆︎</span> na barra do Safari', 'Role e toque em <b>Adicionar à Tela de Início</b>', 'Toque em <b>Adicionar</b>']) +
+              '<p class="wci-obs">Abriu dentro do Gmail ou de outro app? Primeiro abra o link no <b>Safari</b>.</p>';
+    } else if (android) {
+      corpo = '<p class="wci-p">Para instalar no celular:</p>' +
+              passos(['Toque no menu <b>⋮</b> do Chrome (canto de cima)', 'Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>', 'Confirme em <b>Instalar</b>']) +
+              '<p class="wci-obs">Abriu dentro do Gmail? Toque em <b>⋮</b> e depois em <b>Abrir no Chrome</b>.</p>';
+    } else {
+      corpo = '<p class="wci-p">Para instalar no computador (Chrome ou Edge):</p>' +
+              passos(['Clique no ícone de <b>instalar</b> <span class="wci-ic">⊕</span> no fim da barra de endereço', 'ou abra o menu <b>⋮</b> e clique em <b>Instalar ' + NOME + '</b>']);
+    }
+    caixa.querySelector('.wci-corpo').innerHTML = corpo;
+    var bi = caixa.querySelector('[data-i]');
+    if (bi) bi.onclick = function () { dp.prompt(); dp.userChoice.then(function (r) { if (r.outcome === 'accepted') desenha('ok'); }); };
+    var bf = caixa.querySelector('[data-f]');
+    if (bf) bf.onclick = fechar;
+  }
+  function monta() {
+    var st = document.createElement('style');
+    st.textContent = '#wci{position:fixed;inset:0;z-index:2147483647;background:rgba(8,8,10,.86);display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
+      '#wci .wci-box{background:#fff;color:#1d1d1f;border-radius:22px;max-width:400px;width:100%;padding:26px 22px 18px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4);border-top:6px solid #e10600}' +
+      '#wci img{width:84px;height:84px;border-radius:20px;box-shadow:0 6px 16px rgba(0,0,0,.2)}' +
+      '#wci h2{margin:14px 0 6px;font-size:21px;line-height:1.25}' +
+      '#wci .wci-p{margin:0 0 14px;font-size:15px;line-height:1.45;color:#444}' +
+      '#wci .wci-ol{text-align:left;margin:0 0 12px;padding-left:22px;font-size:15px;line-height:1.5;color:#222}#wci .wci-ol li{margin-bottom:6px}' +
+      '#wci .wci-obs{font-size:13px;color:#777;margin:0 0 12px}#wci .wci-ic{display:inline-block;border:1px solid #ccc;border-radius:6px;padding:0 5px}' +
+      '#wci .wci-bt{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:700;color:#fff;background:' + COR + ';cursor:pointer;margin-bottom:8px}' +
+      '#wci .wci-nao{background:none;border:0;color:#777;font-size:14px;padding:8px;cursor:pointer;text-decoration:underline}' +
+      '#wci .wci-wc{margin-top:10px;font-size:11px;color:#999;letter-spacing:.3px}';
+    document.head.appendChild(st);
+    caixa = document.createElement('div');
+    caixa.id = 'wci';
+    caixa.innerHTML = '<div class="wci-box"><img src="' + ICONE + '" alt=""><h2>Instalar o ' + NOME + '</h2><div class="wci-corpo"></div>' +
+      '<button class="wci-nao" data-f2>Agora não, usar no navegador</button><div class="wci-wc">WC · Desenvolvimento de Software</div></div>';
+    document.body.appendChild(caixa);
+    caixa.querySelector('[data-f2]').onclick = fechar;
+    desenha();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', monta); else monta();
+})();
+</script>
+<meta name="theme-color" content="#FFD60A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Turma da Ana">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="modos.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 32 32"><path d="M20 6L10 16l10 10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-next" viewBox="0 0 32 32"><path d="M12 6l10 10-10 10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 32 32"><path d="M10 12h11a7 7 0 0 1 0 14h-6M10 12l5-5M10 12l5 5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 32 32"><path d="M7 9h18M13 9V6h6v3M9 9l1.5 17h11L23 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 32 32"><path d="M6 17l7 7L26 9" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-print" viewBox="0 0 32 32"><path d="M9 12V5h14v7M9 22H6V12h20v10h-3M10 18h12v9H10z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 32 32"><path d="M5 12h5l7-6v20l-7-6H5z" fill="currentColor"/><path d="M21 11a6 6 0 0 1 0 10M24 7a11 11 0 0 1 0 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 32 32"><path d="M16 4a8 8 0 0 0-5 14v4h10v-4a8 8 0 0 0-5-14zM12 26h8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-eraser" viewBox="0 0 32 32"><path d="M6 20l10-12 10 8-8 10h-7z" fill="#FF85C0" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 26h15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-frame" viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 22l6-7 4 4 3-3 4 6z" fill="currentColor"/><circle cx="21" cy="11" r="2.5" fill="currentColor"/></symbol>
+  <symbol id="i-star" viewBox="0 0 32 32"><path d="M16 3l4 8.5 9.3 1.2-6.8 6.4 1.8 9.2L16 23.8 7.7 28.3l1.8-9.2-6.8-6.4 9.3-1.2z" fill="currentColor"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 32 32"><circle cx="16" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-tap" viewBox="0 0 32 32"><path d="M8 14l9-9 9 9-9 9z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M8 14h18l-9 9z" fill="currentColor"/><path d="M27 20c0 3-2 5-2 6a2 2 0 0 0 4 0c0-1-2-3-2-6z" fill="currentColor"/></symbol>
+  <symbol id="i-stamp" viewBox="0 0 32 32"><path d="M12 4h8v8l4 3v4H8v-4l4-3z" fill="currentColor"/><rect x="6" y="22" width="20" height="5" rx="2" fill="currentColor"/></symbol>
+</svg>
+
+<!-- INÍCIO -->
+<section id="home" class="view on" aria-label="Início">
+  <header class="hbar">
+    <img src="img/logo.jpg" alt="" class="hlogo">
+    <h1>Turma da Ana<small class="hsub">e os Bolelecos</small></h1>
+    <button class="hbig" data-go="galeria" aria-label="Galeria de arte"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="6" width="40" height="34" rx="5" fill="#C98B4E" stroke="#2E2440" stroke-width="3"/><rect x="9" y="11" width="30" height="24" fill="#BDE6FF"/><path d="M9 35l10-12 7 8 5-5 8 9z" fill="#4CC764"/><circle cx="31" cy="17" r="4" fill="#FFD60A"/></svg><span>Galeria</span></button>
+    <button class="hbig" data-go="adesivos" aria-label="Meus adesivos"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="38" height="38" rx="8" fill="#FFF4D2" stroke="#2E2440" stroke-width="3"/><path d="M24 9l4.3 9.2 10 1.2-7.4 6.9 2 9.9L24 31.3l-8.9 4.9 2-9.9-7.4-6.9 10-1.2z" fill="#FFD60A" stroke="#2E2440" stroke-width="2.5" stroke-linejoin="round"/><circle cx="12" cy="36" r="4" fill="#FF85C0"/><circle cx="37" cy="11" r="3" fill="#4FB3F0"/></svg><span>Adesivos</span></button>
+    <button class="ico" data-go="pais" aria-label="Para os pais"><svg><use href="#i-gear"/></svg></button>
+  </header>
+  <div class="hmain">
+    <div class="hero">
+      <img src="img/ana.png" alt="Ana, de laço verde" class="hana">
+      <div class="hpets"><img src="img/pets/zuzu.png" alt="Zuzu"><img src="img/pets/lelo.png" alt="Lelo"><img src="img/pets/pituca.png" alt="Pituca"><img src="img/pets/bubu.png" alt="Bubu"></div>
+    </div>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
+
+<!-- ESCOLHER DESENHO -->
+<section id="escolher" class="view" aria-label="Escolher desenho">
+  <div class="bar">
+    <button class="ico" data-go="home" aria-label="Voltar"><svg><use href="#i-back"/></svg></button>
+    <h2 id="pickTitle">Escolha um desenho</h2>
+    <span class="sp"></span>
+  </div>
+  <div class="row ltabs ptabs" id="pickTabs"></div>
+  <div class="gal" id="pickGal"></div>
+</section>
+
+<!-- PINTAR SOBRE O DESENHO (balde, giz, respingo, números) -->
+<section id="pintar" class="view" aria-label="Pintar">
+  <div class="bar">
+    <button class="ico" id="pBack" aria-label="Voltar"><svg><use href="#i-back"/></svg></button>
+    <h2 id="pTitle">Pintar</h2>
+    <button class="ico" id="pUndo" aria-label="Desfazer"><svg><use href="#i-undo"/></svg></button>
+    <button class="ico" id="pPrint" aria-label="Imprimir folha para colorir"><svg><use href="#i-print"/></svg></button>
+<button class="ico eraser" id="pErase" aria-label="Borracha: toque no que quer apagar"><svg><use href="#i-eraser"/></svg></button>
+    <button class="ico" id="pClear" aria-label="Recomeçar"><svg><use href="#i-trash"/></svg></button>
+    <button class="ico go txt pronto" id="pDone" aria-label="Pronto! Guardar na galeria"><svg><use href="#i-ok"/></svg>Pronto</button>
+  </div>
+  <div class="work">
+    <div class="paper"><div id="page"></div><img class="peek" alt=""></div>
+    <div class="tools">
+      <div class="pal" id="palP" role="group" aria-label="Cores"></div>
+      <div class="row toolrow" id="toolRow">
+        <button class="ico tool on" data-tool="balde" aria-label="Tocar para pintar tudo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 14l9-9 10 10-9 9z" fill="currentColor"/><path d="M26 18c0 3 2 4 2 6a2 2 0 0 1-4 0c0-2 2-3 2-6z" fill="#4FB3F0"/><path d="M4 28h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+        <button class="ico tool" data-tool="giz" aria-label="Rabiscar dentro da linha"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 4l8 8-14 14H6v-8z" fill="#FF9F1C"/><path d="M6 18v8h8" fill="#2E2440"/><path d="M4 30c6-4 10 2 16-2" stroke="#FF4D4D" stroke-width="3" fill="none" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="row" id="texRow">
+        <button class="ico tex on" data-tex="liso" aria-label="Cor lisa"><span class="dot" style="width:24px;height:24px;background:#9B5DE5"></span></button>
+        <button class="ico tex" data-tex="giz" aria-label="Textura de giz de cera"><span class="dot tx-giz"></span></button>
+        <button class="ico tex" data-tex="brilho" aria-label="Purpurina"><span class="dot tx-brilho"></span></button>
+      </div>
+      <div class="row" id="sizeRow">
+        <button class="ico psize" data-w="10" aria-label="Fino"><span class="dot" style="width:12px;height:12px"></span></button>
+        <button class="ico psize on" data-w="22" aria-label="Grosso"><span class="dot" style="width:24px;height:24px"></span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TELA LIVRE (desenhar, brilho, espelho, aquarela) -->
+<section id="tela" class="view" aria-label="Desenhar">
+  <div class="bar">
+    <button class="ico" id="tBack" aria-label="Voltar"><svg><use href="#i-back"/></svg></button>
+    <h2 id="tTitle">Desenhar</h2>
+    <button class="ico" id="tUndo" aria-label="Desfazer"><svg><use href="#i-undo"/></svg></button>
+    <button class="ico" id="tClear" aria-label="Apagar tudo"><svg><use href="#i-trash"/></svg></button>
+    <button class="ico go txt pronto" id="tDone" aria-label="Pronto! Guardar na galeria"><svg><use href="#i-ok"/></svg>Pronto</button>
+  </div>
+  <div class="work">
+    <div class="paper" id="tPaper"><canvas id="cv" class="full"></canvas><div id="aquaOver"></div><div id="mirLines"></div><img class="peek" alt=""></div>
+    <div class="tools">
+      <div class="pal" id="palT" role="group" aria-label="Cores"></div>
+      <div class="row" id="stampRow"></div>
+      <div class="row">
+        <button class="ico tsize" data-s="0.014" aria-label="Fino"><span class="dot" style="width:10px;height:10px"></span></button>
+        <button class="ico tsize on" data-s="0.028" aria-label="Médio"><span class="dot" style="width:18px;height:18px"></span></button>
+        <button class="ico tsize" data-s="0.055" aria-label="Grosso"><span class="dot" style="width:28px;height:28px"></span></button>
+        <button class="ico" id="tEraser" aria-label="Borracha"><svg><use href="#i-eraser"/></svg></button>
+        <button class="ico" id="tStamp" aria-label="Carimbos dos Bolelecos"><svg><use href="#i-stamp"/></svg></button>
+        <button class="ico" id="tRainbow" aria-label="Arco-íris"><span class="dot rbdot"></span></button>
+        <button class="ico txt" id="tMir" aria-label="Trocar espelho">2×</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PIXEL -->
+<section id="pixel" class="view" aria-label="Pixel por números">
+  <div class="bar">
+    <button class="ico" data-go="pixpick" aria-label="Voltar"><svg><use href="#i-back"/></svg></button>
+    <h2 id="xTitle">Pixel</h2>
+<button class="ico eraser" id="xErase" aria-label="Borracha: toque no que quer apagar"><svg><use href="#i-eraser"/></svg></button>
+    <button class="ico" id="xHint" aria-label="Mostrar onde vai a cor escolhida"><svg><use href="#i-bulb"/></svg></button>
+    <button class="ico" id="xClear" aria-label="Recomeçar"><svg><use href="#i-trash"/></svg></button>
+  </div>
+  <div class="work">
+    <div class="paper"><div id="pxWrap"><div id="pxGrid"></div></div><img class="peek" alt=""></div>
+    <div class="tools">
+      <canvas id="pxPrev" width="110" height="110" aria-label="Como vai ficar"></canvas>
+      <div class="pal" id="palX" role="group" aria-label="Cores numeradas"></div>
+    </div>
+  </div>
+</section>
+<section id="pixpick" class="view" aria-label="Escolher pixel">
+  <div class="bar"><button class="ico" data-go="home" aria-label="Voltar"><svg><use href="#i-back"/></svg></button><h2>Pixel por números</h2><span class="sp"></span></div>
+  <div class="gal" id="pixGal"></div>
+</section>
+
+<!-- REVELAR -->
+<section id="revelar" class="view" aria-label="Revelar">
+  <div class="bar">
+    <button class="ico" data-go="revpick" aria-label="Voltar"><svg><use href="#i-back"/></svg></button>
+    <h2 id="rTitle">Revelar</h2>
+    <button class="ico" id="rAgain" aria-label="Começar de novo"><svg><use href="#i-undo"/></svg></button>
+  </div>
+  <div class="work"><div class="paper" id="rPaper"><canvas id="rvBase" class="full"></canvas><canvas id="rvCover" class="full"></canvas><img class="peek" alt=""></div></div>
+  <p class="hint">Esfregue o dedo para descobrir as cores!</p>
+</section>
+<section id="revpick" class="view" aria-label="Escolher imagem para revelar">
+  <div class="bar"><button class="ico" data-go="home" aria-label="Voltar"><svg><use href="#i-back"/></svg></button><h2>Revelar</h2><span class="sp"></span></div>
+  <div class="gal" id="revGal"></div>
+</section>
+
+<!-- LETRAS -->
+<section id="letras" class="view" aria-label="Escrever letras">
+  <div class="bar">
+    <button class="ico" data-go="home" aria-label="Voltar"><svg><use href="#i-back"/></svg></button>
+    <button class="ico" id="lPrev" aria-label="Letra anterior"><svg><use href="#i-back"/></svg></button>
+    <h2 id="lTitle">A</h2>
+    <button class="ico" id="lNext" aria-label="Próxima letra"><svg><use href="#i-next"/></svg></button>
+<button class="ico eraser" id="lErase" aria-label="Borracha: toque no que quer apagar"><svg><use href="#i-eraser"/></svg></button>
+    <button class="ico" id="lClear" aria-label="Escrever de novo"><svg><use href="#i-trash"/></svg></button>
+  </div>
+  <div class="cap"><span class="pic" id="lPic" aria-hidden="true"></span><span id="lWord"></span><button class="ico" id="lSay" aria-label="Ouvir"><svg><use href="#i-sound"/></svg></button></div>
+  <div class="work">
+    <div class="paper"><canvas id="tcv" class="full"></canvas><div class="stars" id="lStars"></div></div>
+    <div class="tools">
+      <div class="pal" id="palL" role="group" aria-label="Cores"></div>
+      <div class="row">
+        <button class="ico lset txt on" data-set="up" aria-label="Letras maiúsculas">ABC</button>
+        <button class="ico lset txt" data-set="low" aria-label="Letras minúsculas">abc</button>
+        <button class="ico lset txt" data-set="num" aria-label="Números">123</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PALAVRAS -->
+<section id="palavras" class="view" aria-label="Formar palavras">
+  <div class="bar">
+    <button class="ico" data-go="home" aria-label="Voltar"><svg><use href="#i-back"/></svg></button>
+    <h2>Palavras</h2>
+    <button class="ico" id="wEdit" aria-label="Palavras da família, para os pais escreverem"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26l2-7L21 6l5 5-13 13z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M18 9l5 5" stroke="currentColor" stroke-width="3"/></svg></button>
+    <button class="ico" id="wHint" aria-label="Mostrar dica das letras"><svg><use href="#i-bulb"/></svg></button>
+    <button class="ico" id="wSay" aria-label="Ouvir a palavra"><svg><use href="#i-sound"/></svg></button>
+    <button class="ico" id="wNext" aria-label="Próxima palavra"><svg><use href="#i-next"/></svg></button>
+  </div>
+  <div id="wordBox">
+    <div id="wPic" aria-hidden="true"></div>
+    <div class="slots" id="slots"></div>
+    <div class="ltiles" id="ltiles"></div>
+  </div>
+  <div class="row wlv" id="wLv">
+    <button class="ico txt" data-lv="facil">Fácil</button>
+    <button class="ico txt" data-lv="medio">Médio</button>
+    <button class="ico txt" data-lv="dificil">Difícil</button>
+    <button class="ico txt" data-lv="familia">Família</button>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria" class="view" aria-label="Galeria de arte">
+  <div class="bar"><button class="ico" data-go="home" aria-label="Voltar"><svg><use href="#i-back"/></svg></button><h2>Galeria de arte</h2><span class="sp"></span></div>
+  <div class="row ltabs ptabs" id="galTabs"></div>
+  <div class="gal wall" id="artGal"></div>
+</section>
+
+<!-- ADESIVOS -->
+<section id="adesivos" class="view" aria-label="Meus adesivos">
+  <div class="bar"><button class="ico" data-go="home" aria-label="Voltar"><svg><use href="#i-back"/></svg></button><h2 id="stTitle">Meus adesivos</h2><span class="sp"></span></div>
+  <div class="album" id="album"></div>
+</section>
+
+<!-- PAIS -->
+<section id="pais" class="view" aria-label="Para os pais">
+  <div class="bar"><button class="ico" data-go="home" aria-label="Voltar"><svg><use href="#i-back"/></svg></button><h2>Para os pais</h2><span class="sp"></span></div>
+  <div class="pbox" id="gate">
+    <p>Esta área é para adultos. Quanto é <b id="gq"></b>?</p>
+    <div class="row" id="gopts"></div>
+  </div>
+  <div class="pbox" id="panel" hidden>
+    <label class="opt"><input type="checkbox" id="cfgSom"> Sons dos botões</label>
+    <label class="opt"><input type="checkbox" id="cfgVoz"> Voz que fala as letras e palavras</label>
+    <h3 class="psec">Criança</h3>
+    <div class="cfgrow"><label for="cfgNome">Nome:</label><input id="cfgNome" maxlength="14" placeholder="Ana" autocomplete="off"></div>
+    <div class="cfgrow"><label for="cfgIdade">Idade:</label><select id="cfgIdade"><option value="2">2 anos</option><option value="3">3 anos</option><option value="4">4 anos</option><option value="5">5 anos ou mais</option></select></div>
+    <p class="small">A idade escolhe o degrau do "Aprender a ler" e da "Matemática": 2 anos começa em Primeiras palavras, 3 anos em Primeiras letras e 4 anos ou mais em Aprender a ler. A criança sobe sozinha quando termina um degrau.</p>
+    <div class="cfgrow"><label for="cfgPausa">Lembrete de pausa:</label><select id="cfgPausa"><option value="0">Desligado</option><option value="15">15 minutos por dia</option><option value="20">20 minutos por dia</option><option value="30">30 minutos por dia</option><option value="45">45 minutos por dia</option><option value="60">1 hora por dia</option></select></div>
+    <p class="small">A Sociedade Brasileira de Pediatria recomenda, de 2 a 5 anos, no máximo 1 hora de tela por dia (somando TV, celular e tablet), sempre com um adulto por perto.</p>
+    <h3 class="psec">Voz</h3>
+    <div class="vozrow"><span>Voz:</span><label class="opt"><input type="radio" name="vozTipo" value="masc"> Masculina</label><label class="opt"><input type="radio" name="vozTipo" value="fem"> Feminina</label><button class="pbtn" id="vozTeste">Testar voz</button></div>
+    <div class="row left">
+      <button class="pbtn" id="clrArt">Apagar a galeria</button>
+      <button class="pbtn" id="clrSt">Zerar adesivos</button>
+      <button class="pbtn" id="clrWip">Apagar pinturas em andamento</button>
+    </div>
+    <h3 class="psec">Backup</h3>
+    <p class="small">Guarde tudo num arquivo (desenhos da galeria, pinturas em andamento, estrelas, adesivos, carros e compras da loja). Para passar para outro celular ou se precisar reinstalar o app, use "Importar backup".</p>
+    <div class="row left">
+      <button class="pbtn go2" id="bkExport">Fazer backup</button>
+      <button class="pbtn" id="bkImport">Importar backup</button>
+      <input type="file" id="bkFile" accept=".json,application/json" hidden>
+    </div>
+    <p class="small">Para instalar: no Android, abra no Chrome e toque em "Instalar app". No iPhone, abra no Safari, toque em Compartilhar e depois em "Adicionar à Tela de Início". Depois de instalado, funciona sem internet.</p>
+    <div class="row left"><button class="pbtn go2" id="forceUpd">Atualizar o app agora</button><span class="small" id="appVer"></span></div>
+    <p class="small">Tudo fica guardado só neste aparelho. Nenhuma informação da criança é enviada para a internet.</p>
+  </div>
+</section>
+
+<!-- APRENDER A LER (trilha estilo Duolingo) -->
+<section id="ler" class="view" aria-label="Aprender a ler">
+  <div class="bar"><button class="ico" data-go="home" aria-label="Voltar"><svg><use href="#i-back"/></svg></button><h2>Aprender a ler</h2><span class="lerst" id="lerStat"></span></div>
+  <div id="lerPath"></div>
+</section>
+<section id="mat" class="view" aria-label="Matemática">
+  <div class="bar"><button class="ico" data-go="home" aria-label="Voltar"><svg><use href="#i-back"/></svg></button><h2>Matemática</h2><span class="lerst" id="matStat"></span></div>
+  <div id="matPath"></div>
+</section>
+<section id="licao" class="view" aria-label="Lição">
+  <div class="lctop"><button class="ico" id="lcX" aria-label="Sair da lição"><svg viewBox="0 0 32 32"><path d="M8 8l16 16M24 8L8 24" stroke="#AFAFAF" stroke-width="4" stroke-linecap="round"/></svg></button><div class="lprog"><i id="lcBar"></i></div></div>
+  <div id="lcBody"></div>
+  <div id="lcFootW"><div id="lcFoot"><div id="lcMsg"></div><button id="lcBtn" class="lbtn">VERIFICAR</button></div></div>
+</section>
+
+<!-- GARAGEM -->
+<section id="garagem" class="view" aria-label="Garagem">
+  <div class="bar"><button class="ico" data-go="home" aria-label="Voltar"><svg><use href="#i-back"/></svg></button><h2>Garagem da Ana</h2><span class="ecount"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M16 2l4.2 9 9.8 1.2-7.2 6.8 1.9 9.8L16 24 7.3 28.8l1.9-9.8L2 12.2 11.8 11z" fill="#FFD60A" stroke="#2E2440" stroke-width="2"/></svg><b class="walletN">0</b></span><button class="ico go" id="garLoja" aria-label="Loja"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 11h20l-2 16H8z" fill="currentColor"/><path d="M11 11V9a5 5 0 0 1 10 0v2" fill="none" stroke="currentColor" stroke-width="3"/></svg></button></div>
+  <div class="gal cars" id="garGal"></div>
+</section>
+<section id="montar" class="view" aria-label="Montar carrinho">
+  <div class="bar">
+    <button class="ico" data-go="garagem" aria-label="Voltar"><svg><use href="#i-back"/></svg></button>
+    <h2 id="cTitle">Montar</h2>
+    <button class="ico" id="cAgain" aria-label="Desmontar e montar de novo"><svg><use href="#i-undo"/></svg></button>
+    <button class="ico go" id="cNext" aria-label="Ir abastecer" hidden><svg><use href="#i-next"/></svg></button>
+  </div>
+  <div class="mstage" id="mStage"></div>
+  <p class="hint">Arraste cada peça para o lugar certo!</p>
+</section>
+<section id="posto" class="view" aria-label="Abastecer">
+  <div class="bar">
+    <button class="ico" data-go="garagem" aria-label="Voltar"><svg><use href="#i-back"/></svg></button>
+    <h2>Posto de gasolina</h2>
+    <div class="gauge" id="gauge" aria-label="Combustível"><i></i></div>
+    <button class="ico go" id="fNext" aria-label="Ir passear" hidden><svg><use href="#i-next"/></svg></button>
+  </div>
+  <div class="scene" id="fScene">
+    <svg id="pump" viewBox="0 0 160 300" aria-hidden="true"><rect x="10" y="20" width="110" height="260" rx="20" fill="#FF4D4D" stroke="#2E2440" stroke-width="6"/><rect x="30" y="50" width="70" height="56" rx="10" fill="#fff" stroke="#2E2440" stroke-width="5"/><path d="M42 92 L65 64" stroke="#FF4D4D" stroke-width="5" stroke-linecap="round"/><circle cx="65" cy="92" r="6" fill="#2E2440"/><rect x="40" y="130" width="50" height="16" rx="6" fill="#FFD60A" stroke="#2E2440" stroke-width="4"/><rect x="0" y="270" width="140" height="22" rx="8" fill="#9A9A9A" stroke="#2E2440" stroke-width="5"/><rect x="118" y="110" width="22" height="40" rx="8" fill="#2E2440"/></svg>
+    <svg id="hose" aria-hidden="true"><path d="" fill="none" stroke="#2E2440" stroke-width="12" stroke-linecap="round"/></svg>
+    <div id="fCar" class="scar"></div>
+    <div id="noz" role="button" aria-label="Mangueira de gasolina"><svg viewBox="0 0 52 52"><path d="M6 14h26l12 10-6 8-10-6H6z" fill="#3D5AFE" stroke="#2E2440" stroke-width="4" stroke-linejoin="round"/><rect x="10" y="24" width="12" height="20" rx="4" fill="#2E2440"/></svg></div>
+  </div>
+</section>
+<section id="estrada" class="view" aria-label="Passear">
+  <div class="bar">
+    <button class="ico" data-go="garagem" aria-label="Voltar"><svg><use href="#i-back"/></svg></button>
+    <h2>Passeio</h2>
+    <span class="ecount"><svg viewBox="0 0 32 32" width="30" height="30"><path d="M16 2l4.2 9 9.8 1.2-7.2 6.8 1.9 9.8L16 24 7.3 28.8l1.9-9.8L2 12.2 11.8 11z" fill="#FFD60A" stroke="#2E2440" stroke-width="2"/></svg><b id="eCount">0</b>/10</span>
+    <button class="ico" id="eHonk" aria-label="Buzina"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12h6l10-6v20l-10-6H5z" fill="currentColor"/><path d="M25 10v12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+    <button class="ico go" id="eJump" aria-label="Pular"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 6v20M8 14l8-8 8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div class="scene road" id="eScene">
+    <div class="strip clouds"></div><div class="strip hills"></div><div class="strip trees"></div><div class="strip lane"></div>
+    <div id="eCar" class="ecar"></div>
+  </div>
+</section>
+
+<section id="loja" class="view" aria-label="Loja">
+  <div class="bar"><button class="ico" data-go="garagem" aria-label="Voltar"><svg><use href="#i-back"/></svg></button><h2>Loja da garagem</h2><span class="ecount"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M16 2l4.2 9 9.8 1.2-7.2 6.8 1.9 9.8L16 24 7.3 28.8l1.9-9.8L2 12.2 11.8 11z" fill="#FFD60A" stroke="#2E2440" stroke-width="2"/></svg><b class="walletN">0</b></span></div>
+  <div class="lmain">
+    <div class="lprev"><div id="lCar" class="lcar"></div><div class="lpick" id="lPick"></div></div>
+    <div class="lside"><div class="row ltabs" id="lTabs"></div><div class="litems" id="lItems"></div></div>
+  </div>
+</section>
+<section id="pistas" class="view" aria-label="Escolher a pista">
+  <div class="bar"><button class="ico" data-go="garagem" aria-label="Voltar"><svg><use href="#i-back"/></svg></button><h2>Escolha a pista</h2><span class="ecount"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M16 2l4.2 9 9.8 1.2-7.2 6.8 1.9 9.8L16 24 7.3 28.8l1.9-9.8L2 12.2 11.8 11z" fill="#FFD60A" stroke="#2E2440" stroke-width="2"/></svg><b class="walletN">0</b></span></div>
+  <div class="pigrid" id="piGrid"></div>
+</section>
+<section id="pista" class="view" aria-label="Pista">
+  <div class="bar">
+    <button class="ico" data-go="garagem" aria-label="Voltar"><svg><use href="#i-back"/></svg></button>
+    <h2 id="pTitle2">Pista</h2>
+    <span class="ecount"><svg viewBox="0 0 32 32" width="30" height="30"><path d="M16 2l4.2 9 9.8 1.2-7.2 6.8 1.9 9.8L16 24 7.3 28.8l1.9-9.8L2 12.2 11.8 11z" fill="#FFD60A" stroke="#2E2440" stroke-width="2"/></svg><b id="psCount">0</b>/<span id="psTot">0</span></span>
+    <button class="ico" id="pHonk" aria-label="Buzina"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12h6l10-6v20l-10-6H5z" fill="currentColor"/><path d="M25 10v12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+    <button class="ico" id="pRestart" aria-label="Começar a corrida de novo"><svg><use href="#i-undo"/></svg></button>
+  </div>
+  <div class="ppaper" id="pPaper">
+    <canvas id="pcv" aria-label="Pista de corrida"></canvas>
+    <button class="pedal" id="brkP" aria-label="Freio e ré"><svg viewBox="0 0 40 48" aria-hidden="true"><rect x="6" y="3" width="28" height="38" rx="7" fill="#B71C1C" stroke="#2E2440" stroke-width="2.5"/><path d="M10 11h20M10 18h20M10 25h20M10 32h20" stroke="#FF8A80" stroke-width="3" stroke-linecap="round"/><path d="M14 44h12" stroke="#2E2440" stroke-width="4" stroke-linecap="round"/><path d="M27 6l-6 4 6 4" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/></svg></button>
+    <button class="pedal" id="jmpP" aria-label="Pular"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34v-5l4-1 4-6h12l4 6 4 1v5z" fill="#FFD60A" stroke="#2E2440" stroke-width="2.5" stroke-linejoin="round"/><circle cx="15" cy="35" r="4" fill="#2B2B2B"/><circle cx="31" cy="35" r="4" fill="#2B2B2B"/><path d="M24 18V4M17 10l7-7 7 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 44q18-8 36 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 4"/></svg></button>
+    <button class="pedal" id="gasP" aria-label="Acelerar"><svg viewBox="0 0 40 48" aria-hidden="true"><rect x="6" y="3" width="28" height="38" rx="7" fill="#1B7F3A" stroke="#2E2440" stroke-width="2.5"/><path d="M10 11h20M10 18h20M10 25h20M10 32h20" stroke="#8EE6A8" stroke-width="3" stroke-linecap="round"/><path d="M14 44h12" stroke="#2E2440" stroke-width="4" stroke-linecap="round"/><path d="M14 6l6 4-6 4" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/></svg></button>
+  </div>
+  <p class="rot" style="color:var(--ink)">Vire o aparelho de lado para correr melhor</p>
+</section>
+
+<!-- MUNDINHO -->
+<section id="mundo" class="view" aria-label="Mundinho">
+  <div class="bar mbar">
+    <button class="ico" data-go="home" aria-label="Voltar"><svg><use href="#i-back"/></svg></button>
+    <h2 id="mTitle">Parque</h2>
+    <button class="ico go" id="mCook" hidden aria-label="Cozinhar"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 18a6 6 0 1 1 3-11 6 6 0 0 1 8 0 6 6 0 1 1 3 11v7H9z" fill="currentColor"/><path d="M9 21h14" stroke="#FFD60A" stroke-width="2"/></svg></button>
+    <div class="scenes" id="scenes"></div>
+  </div>
+  <div class="mwrap" id="mwrap"><div class="stage" id="stage"><img class="sbg" alt=""><div class="night"></div></div></div>
+  <p class="rot">Vire o aparelho de lado para brincar melhor</p>
+  <div class="cook" id="cook" hidden>
+    <div class="cbox">
+      <div class="ctop"><h3 id="ckTitle">O que vamos cozinhar?</h3><button class="ico" id="cClose" aria-label="Fechar"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 8l16 16M24 8L8 24" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button></div>
+      <div class="cpick" id="cPick"></div>
+      <div class="cplay" id="cPlay" hidden>
+        <div class="cing" id="cIng"></div>
+        <div class="cpot" id="cPot"></div>
+        <div class="cact"><button class="cbtn" id="cBtn"></button><div class="cbar"><i id="cBar"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- sobreposições -->
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <div class="dlg"><span id="dlgT">Apagar tudo?</span>
+    <div class="row">
+      <button id="no" class="big2" style="background:#eee" aria-label="Não"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 14l20 20M34 14L14 34" stroke="#2E2440" stroke-width="6" stroke-linecap="round"/></svg></button>
+      <button id="yes" class="big2" style="background:#4CC764" aria-label="Sim"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 25l9 9 17-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+</div>
+<div class="veil" id="wdlg" role="dialog" aria-modal="true" aria-labelledby="wdT">
+  <div class="dlg wide">
+    <span id="wdT">Palavras da família</span>
+    <p class="small">Escreva uma palavra (até 10 letras), como o nome de alguém da família. A criança monta a palavra com as letras.</p>
+    <input id="wIn" maxlength="10" autocomplete="off" autocapitalize="characters" placeholder="Ex.: MAMÃE" aria-label="Palavra">
+    <div class="row" id="wEmo"></div>
+    <div class="row"><button id="wAdd" class="pbtn go2">Adicionar</button><button id="wPlay" class="pbtn">Brincar com elas</button><button id="wClose" class="pbtn">Fechar</button></div>
+    <div id="wList" class="wlist"></div>
+  </div>
+</div>
+<div class="veil" id="parab" role="dialog" aria-modal="true" aria-labelledby="pbT">
+  <div class="dlg wide">
+    <div class="pbt" id="pbT">Parabéns!</div>
+    <div class="pbcar" id="pbCar"></div>
+    <span class="pbs" id="pbS"></span>
+    <div class="pbst" id="pbSt" hidden></div>
+    <div class="row" id="pbB"></div>
+  </div>
+</div>
+<div class="veil" id="done" role="dialog" aria-modal="true" aria-label="Muito bem!">
+  <div class="dlg wide">
+    <div class="frame"><img id="doneImg" alt="Sua arte"></div>
+    <div id="doneSt" class="donest"></div>
+    <span id="doneT">Que lindo!</span>
+    <button id="doneOk" class="big2" style="background:#4CC764" aria-label="Continuar"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 25l9 9 17-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</div>
+<div class="veil" id="viewer" role="dialog" aria-modal="true" aria-label="Arte">
+  <div class="dlg wide">
+    <div class="frame"><img id="viewImg" alt="Arte guardada"></div>
+    <div class="row">
+      <button id="viewSave" class="big2" style="background:#4FB3F0;color:#fff" aria-label="Salvar no aparelho"><svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true"><path d="M16 5v15M10 14l6 6 6-6M7 26h18" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button id="viewDel" class="big2" style="background:#FF4D4D" aria-label="Apagar desenho"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 10h16l-1.5 17h-13z" fill="#fff"/><path d="M6 9h20M13 9V6h6v3" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></button>
+      <button id="viewClose" class="big2" style="background:#eee" aria-label="Fechar"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 14l20 20M34 14L14 34" stroke="#2E2440" stroke-width="6" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</div>
+<div id="tr" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 2l14 31 34 4-25 23 7 34-30-17-30 17 7-34L2 37l34-4z" fill="#FFD60A" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M50 30l6 13 14 2-10 10 3 14-13-7-13 7 3-14-10-10 14-2z" fill="#FF85C0"/></svg></div>
+<div id="trp" aria-hidden="true"><img src="img/poses/zuzu-pulando.webp" alt=""><img src="img/poses/lelo-pulando.webp" alt=""><img src="img/poses/pituca-pulando.webp" alt=""><img src="img/poses/bubu-feliz.webp" alt=""></div>
+<div id="party" aria-hidden="true"></div>
+<div id="pausa" role="dialog" aria-label="Hora da pausa"><div class="pzbox"><img src="img/prof/c-acolhe.webp" alt="Professora Clara"><h2>Hora de descansar os olhinhos!</h2><p>Que tal brincar lá fora, desenhar no papel ou ler uma historinha com a família?</p><button class="pbtn" id="pzMais">Segure aqui (adulto): mais 10 minutos</button></div></div>
+<div id="toast" role="status"></div>
+<div id="print"></div>
+
+<script src="data.js"></script>
+<script src="data2.js"></script>
+<script src="data3.js"></script>
+<script src="data4.js"></script>
+<script src="app.js"></script>
+<script src="mundo.js"></script>
+<script src="carros.js"></script>
+<script src="cozinha.js"></script>
+<script src="ler.js"></script>
+<script src="salao.js"></script>
+<script src="doces.js"></script>
+<script src="casinha.js"></script>
+<script src="corrida.js"></script>
+<script src="jogos.js"></script>
+<script src="jogos2.js"></script>
+<script src="modos.js"></script>
+<script type="module" src="blocos.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-mail de entrega | WC Vendas</title>
+<meta name="theme-color" content="#c8102e">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0e0e11;color:#eee}
+header{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#000;border-bottom:3px solid #e10600}
+header img{width:40px;height:40px;border-radius:10px}
+header h1{font-size:18px;margin:0}header span{font-size:12px;color:#aaa;display:block}
+main{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:18px;padding:18px;max-width:1200px;margin:auto}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+.painel{background:#18181d;border:1px solid #2a2a31;border-radius:14px;padding:16px}
+label{display:block;font-size:13px;color:#bbb;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #33333b;background:#0e0e11;color:#fff;font:inherit;font-size:15px}
+textarea{min-height:110px;resize:vertical}
+.linha{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bt{display:block;width:100%;margin-top:12px;padding:14px;border:0;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;color:#fff;background:#e10600}
+.bt.sec{background:#2a2a31}
+.dica{font-size:13px;color:#aaa;line-height:1.5;margin-top:14px}
+.dica b{color:#fff}
+.prev-tit{font-size:13px;color:#aaa;margin:0 0 8px}
+#assuntoPrev{background:#fff;color:#222;padding:10px 14px;border-radius:10px 10px 0 0;font-size:14px;border-bottom:1px solid #eee}
+#preview{background:#f2f2f4;border-radius:0 0 10px 10px;padding:16px 8px;overflow:auto}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f9d55;color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;display:none;z-index:9}
+</style>
+</head>
+<body>
+<header><img src="icon-192.png" alt=""><div><h1>E-mail de entrega do sistema</h1><span>WC Desenvolvimento de Software</span></div></header>
+<main>
+  <section class="painel">
+    <label for="sis">Sistema</label>
+    <select id="sis"></select>
+    <label for="nome">Nome do cliente</label>
+    <input id="nome" placeholder="Ex.: Aldair">
+    <label for="msg">Mensagem</label>
+    <textarea id="msg"></textarea>
+    <div class="linha">
+      <div><label for="usu">Usuário (opcional)</label><input id="usu" autocomplete="off"></div>
+      <div><label for="sen">Senha (opcional)</label><input id="sen" autocomplete="off"></div>
+    </div>
+    <label for="sup">WhatsApp de suporte (opcional)</label>
+    <input id="sup" placeholder="(14) 99999-9999">
+    <button class="bt" id="copiar">📋 Copiar e-mail</button>
+    <button class="bt sec" id="copiarAssunto">Copiar assunto</button>
+    <button class="bt sec" id="gmail">Abrir o Gmail</button>
+    <p class="dica"><b>Como enviar:</b> clique em <b>Copiar e-mail</b>, abra um e-mail novo no Gmail (ou Outlook) e <b>cole</b> no corpo (Ctrl+V ou segurar e Colar). O botão “Instalar o app” vai junto, sem aparecer o link.</p>
+  </section>
+  <section>
+    <p class="prev-tit">Prévia de como o cliente vai receber</p>
+    <div id="assuntoPrev"></div>
+    <div id="preview"></div>
+  </section>
+</main>
+<div id="toast"></div>
+<script>
+var SIS = [
+ ["Sistema Oficina","https://consultor-pro.github.io/OFICINA-MECANICA/","og-oficina.jpg","#d9480f","o sistema da sua oficina: clientes, ordens de serviço, caixa e relatórios"],
+ ["Meu Salão","https://wc-desenvolvimento.github.io/MeuSalao/","og-meusalao.jpg","#9b3d63","o sistema do seu salão: agenda, clientes e caixa"],
+ ["MasterDriver360","https://wc-desenvolvimento.github.io/MasterDriver360/","og-masterdriver360.jpg","#0f2547","o app de vistorias, avaliações, NR12 e treinamentos de motoristas"],
+ ["WC-CRM","https://consultor-pro.github.io/WC-CRM/","og-wc-crm.jpg","#2f6fe0","o CRM para consultores de consórcio"],
+ ["Elo CRM","https://consultor-pro.github.io/ELO-CRM-Oficial/","og-elo-crm.jpg","#c8102e","o CRM de clientes e vendas da sua equipe"],
+ ["Turma da Ana","https://wc-desenvolvimento.github.io/Turma-da-Ana/","og-turma-da-ana.jpg","#e0a800","o app para aprender brincando com a Ana e os Bolelecos"],
+ ["Turma do Thur","https://consultor-pro.github.io/Turma-do-Thur/","og-turma-do-thur.jpg","#e0a800","o app para aprender brincando com o Thur e os Bolelecos"],
+ ["WC Vendas","https://consultor-pro.github.io/WC-Sistemasdevendas/","og-wc-vendas.jpg","#c8102e","o sistema de vendas, contratos e licenças"],
+ ["Amigos do Bilhar","https://consultor-pro.github.io/AMIGOS-do-BILHAR/","og-amigos-do-bilhar.jpg","#2e7d32","o app dos campeonatos de sinuca"],
+ ["Venda do Terreno","https://consultor-pro.github.io/VENDAdoTERRENO/","og-venda-do-terreno.jpg","#E30613","o controle das parcelas e comprovantes da venda"],
+ ["Palavra Divina","https://consultor-pro.github.io/PALAVRA-DIVINA/","og-palavra-divina.jpg","#8a5a1c","o app do pregador"],
+ ["Cantinho Caseiro","https://consultor-pro.github.io/CANTINHOCASEIRO-CRM/","og-cantinho-caseiro.jpg","#8a6a2f","o sistema de caixa do restaurante"],
+ ["Igreja CRM","https://consultor-pro.github.io/ChMS-igreja/","og-igreja-crm.jpg","#7c3aed","o sistema de gestão da igreja"]
+];
+var LOGO = "https://consultor-pro.github.io/WC-Sistemasdevendas/icon-192.png";
+var $ = function (id) { return document.getElementById(id); };
+var msgEditada = false;
+SIS.forEach(function (s, i) { var o = document.createElement('option'); o.value = i; o.textContent = s[0]; $('sis').appendChild(o); });
+function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function msgPadrao() { var s = SIS[$('sis').value]; return 'Seu acesso está pronto! Aqui está ' + s[4] + '.\n\nToque no botão abaixo para instalar o app no celular ou no computador. Depois é só abrir pelo ícone, como qualquer aplicativo.'; }
+function assunto() { var s = SIS[$('sis').value]; return 'Seu ' + s[0] + ' está pronto para instalar 📲'; }
+function emailHTML() {
+  var s = SIS[$('sis').value], nome = $('nome').value.trim(), usu = $('usu').value.trim(), sen = $('sen').value.trim(), sup = $('sup').value.trim();
+  var link = s[1] + '?instalar=1', img = s[1] + s[2] + '?v=2', cor = s[3];
+  var paras = esc($('msg').value).split(/\n\s*\n/).map(function (p) { return '<p style="margin:0 0 14px;font-size:16px;line-height:1.55;color:#333333">' + p.replace(/\n/g, '<br>') + '</p>'; }).join('');
+  var acesso = (usu || sen) ? '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 18px;background:#f6f6f8;border-radius:10px"><tr><td style="padding:14px 16px;font-size:15px;color:#333333;line-height:1.6"><b>Seus dados de acesso</b><br>' + (usu ? 'Usuário: <b>' + esc(usu) + '</b><br>' : '') + (sen ? 'Senha: <b>' + esc(sen) + '</b>' : '') + '</td></tr></table>' : '';
+  var suporte = sup ? '<p style="margin:16px 0 0;font-size:14px;color:#666666;text-align:center">Dúvidas? Fale com o suporte no WhatsApp: <b>' + esc(sup) + '</b></p>' : '';
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f2f4;font-family:Arial,Helvetica,sans-serif"><tr><td align="center" style="padding:8px">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:14px;overflow:hidden;border-top:5px solid #e10600">' +
+    '<tr><td><a href="' + link + '" target="_blank" style="text-decoration:none"><img src="' + img + '" width="600" alt="' + esc(s[0]) + '" style="display:block;width:100%;max-width:600px;height:auto;border:0"></a></td></tr>' +
+    '<tr><td style="padding:26px 26px 8px">' +
+      '<p style="margin:0 0 14px;font-size:20px;font-weight:bold;color:#111111">Olá' + (nome ? ', ' + esc(nome) : '') + '! 👋</p>' + paras + acesso +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:6px 0 4px">' +
+        '<a href="' + link + '" target="_blank" style="display:inline-block;background:' + cor + ';color:#ffffff;font-size:18px;font-weight:bold;text-decoration:none;padding:16px 34px;border-radius:12px">📲 Instalar o app</a>' +
+      '</td></tr></table>' +
+      '<p style="margin:12px 0 0;font-size:13px;color:#888888;text-align:center;line-height:1.5">No iPhone, abra pelo Safari e toque em Compartilhar → Adicionar à Tela de Início.</p>' + suporte +
+    '</td></tr>' +
+    '<tr><td style="padding:22px 26px;border-top:1px solid #eeeeee"><table role="presentation" cellpadding="0" cellspacing="0" align="center"><tr>' +
+      '<td style="padding-right:10px"><img src="' + LOGO + '" width="36" height="36" alt="WC" style="display:block;border-radius:8px"></td>' +
+      '<td style="font-size:13px;color:#555555"><b style="color:#111111">WC</b> Desenvolvimento de Software</td></tr></table></td></tr>' +
+    '</table></td></tr></table>';
+}
+function atualiza() {
+  if (!msgEditada) $('msg').value = msgPadrao();
+  $('assuntoPrev').innerHTML = '<b>Assunto:</b> ' + esc(assunto());
+  $('preview').innerHTML = emailHTML();
+}
+function toast(t) { var e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(function () { e.style.display = 'none'; }, 2500); }
+function copiaTexto(t) { if (navigator.clipboard) return navigator.clipboard.writeText(t); var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); return Promise.resolve(); }
+$('copiar').onclick = function () {
+  var html = emailHTML();
+  var plano = $('preview').innerText;
+  if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+    navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([plano], { type: 'text/plain' }) })])
+      .then(function () { toast('E-mail copiado! Agora cole no Gmail.'); }, copiaSelecao);
+  } else copiaSelecao();
+};
+function copiaSelecao() {
+  var r = document.createRange(); r.selectNodeContents($('preview'));
+  var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  try { document.execCommand('copy'); toast('E-mail copiado! Agora cole no Gmail.'); } catch (e) { toast('Selecione a prévia e copie manualmente.'); }
+  sel.removeAllRanges();
+}
+$('copiarAssunto').onclick = function () { copiaTexto(assunto()).then(function () { toast('Assunto copiado!'); }); };
+$('gmail').onclick = function () { window.open('https://mail.google.com/mail/?view=cm&fs=1&su=' + encodeURIComponent(assunto()), '_blank'); };
+$('sis').onchange = function () { msgEditada = false; atualiza(); };
+$('msg').oninput = function () { msgEditada = true; atualiza(); };
+['nome', 'usu', 'sen', 'sup'].forEach(function (id) { $(id).oninput = atualiza; });
+atualiza();
+</script>
+</body>
+</html>

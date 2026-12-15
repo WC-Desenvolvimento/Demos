@@ -1,0 +1,30 @@
+{
+  "name": "Turma da Ana",
+  "short_name": "Turma da Ana",
+  "description": "Desenhar, colorir e aprender com a Ana e os Bolelecos.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#FFF7EC",
+  "theme_color": "#FFD60A",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "id": "./"
+}
