@@ -656,6 +656,7 @@ async function garantirLogin() {
  if (!D.cfg.usuario) { D.cfg.usuario = LOGIN_INICIAL.usuario; D.cfg.senhaH = await hash(LOGIN_INICIAL.senha); D.cfg.pinH = await hash('pin' + LOGIN_INICIAL.pin); salvar(); }
 }
 function pedirPin(titulo = 'Digite o PIN') {
+ return Promise.resolve(true); /* DEMO: sem PIN */
  return new Promise(res => {
   modal(`<h3>${ic('shield')} ${esc(titulo)}</h3><p class="muted">Área protegida. Informe o PIN de segurança.</p>
   <div class="fld"><input id="pinI" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN"></div>
@@ -2174,7 +2175,7 @@ window.addEventListener('hashchange', () => { const h = location.hash.slice(1); 
  }
  carregar(); await abrirIDB(); await garantirLogin(); mostrarInstalar();
  let s = null; try { s = localStorage.getItem('md360_sessao') || sessionStorage.getItem('md360_sessao'); } catch (x) { }
- if (s && s === D.cfg.senhaH.slice(0, 16)) entrar();
+ entrar(); /* DEMO: sem login */
  if ('serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js').catch(() => { }); } catch (x) { } }
 })();
 

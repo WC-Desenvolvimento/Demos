@@ -1060,6 +1060,7 @@ atualizarBotoesInstalar();
 let veioPorLink = capturarLinkImportacao();
 if (location.hash === '#backup-recebido') { veioPorLink = true; history.replaceState(null, '', location.pathname + location.search); }
 window.addEventListener('hashchange', () => { if (capturarLinkImportacao() && sessaoValida() && !$('#app').classList.contains('hidden')) aplicarImportacaoPendente(); });
+/* DEMO: sem login */ localStorage.setItem(LS_SESSAO, JSON.stringify({ usuario: getAuth().usuario, loginEm: Date.now() }));
 if (sessaoValida()) entrarApp(); else {
   const havia = !!getSessao(); localStorage.removeItem(LS_SESSAO);
   mostrarLogin(veioPorLink || localStorage.getItem(LS_IMPORT) ? 'Entre com sua senha para receber a atualização.' : (havia ? 'Sua sessão expirou (limite de 6 horas). Entre novamente.' : ''));

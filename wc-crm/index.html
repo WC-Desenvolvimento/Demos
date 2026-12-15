@@ -28176,5 +28176,8 @@ body.vl-simples .sidebar .nav > .nav-section-label { display: none !important; }
   varrer(document);
 })();
 </script>
+<script>/* DEMO: entra sozinho, sem pedir login */
+(function(){function auto(){var t=document.getElementById('authScreen');if(!t||getComputedStyle(t).display==='none')return;var e=document.getElementById('authEmail'),s=document.getElementById('authPass');if(!e||!s||typeof handleAuth!=='function')return;e.value='wc@crm';s.value='123456';handleAuth();}
+addEventListener('load',function(){setTimeout(auto,150);setTimeout(auto,900);});})();</script>
 </body>
 </html>

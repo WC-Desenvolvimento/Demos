@@ -2606,5 +2606,8 @@ initApp();
 <div id="exportStageIgreja" style="position:fixed;left:-99999px;top:0;z-index:-1;"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>/* DEMO: entra sozinho, sem pedir login */
+(function(){function auto(){var t=document.getElementById('authScreen');if(!t||getComputedStyle(t).display==='none')return;var e=document.getElementById('authEmail'),s=document.getElementById('authPass');if(!e||!s||typeof handleAuth!=='function')return;e.value='igreja@crm';s.value='123456';handleAuth();}
+addEventListener('load',function(){setTimeout(auto,150);setTimeout(auto,900);});})();</script>
 </body>
 </html>

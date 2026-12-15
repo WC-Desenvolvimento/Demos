@@ -259,7 +259,7 @@ const sumAt=(de,ate)=>atPer(de,ate).reduce((s,a)=>s+(+a.total||0),0);
 
 /* ============ AUTH ============ */
 function showAuth(html){$('#app').style.display='none';$('#auth').style.display='flex';$('#authBox').innerHTML=html}
-function boot(){if(!db.config.user)return showSetup();if(sessionStorage.getItem(KEY+'_ok')!=='1')return showLogin();showApp()}
+function boot(){/* DEMO: sem login */if(!db.config.user){Object.assign(db.config,{nome:db.config.nome||'Salão Demonstração',user:'teste',pass:hash('1234'),pin:''});save()}if(db.config.pin){db.config.pin='';save()}sessionStorage.setItem(KEY+'_ok','1');showApp()}
 function showSetup(){showAuth(`<div class="logo">💇‍♀️</div><h1>Primeiro acesso</h1><p class="mut">Cadastre os dados do salão e o acesso do administrador.</p>
  <label>Nome do salão</label><input id="sNome" placeholder="Ex.: Studio Bella">
  <label>Usuário</label><input id="sUser" autocomplete="username">

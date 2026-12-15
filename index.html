@@ -64,7 +64,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 20px 30px}
     <div id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
   </div>
   <div class="grid" id="grid"></div>
-  <footer>Toque no código de acesso para copiar. "📱 QR" abre o sistema no celular do cliente. As demonstrações guardam os dados só no aparelho em que forem usadas.</footer>
+  <footer>As demonstrações abrem direto, sem login. "📱 QR" abre o sistema no celular do cliente. As demonstrações guardam os dados só no aparelho em que forem usadas.</footer>
 </div>
 
 <div class="modal" id="mQr"><div class="c">
@@ -79,31 +79,31 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 20px 30px}
 <script>
 /* ===== LISTA DOS SISTEMAS (edite aqui) ===== */
 const SISTEMAS = [
-  { id: 'oficina', nome: 'Sistema Oficina', cat: 'Negócios', img: 'oficina/og-oficina.jpg', desc: 'Orçamento e OS no WhatsApp, histórico por placa, revisões, estoque, caixa e relatórios.', acesso: [['Usuário', 'teste'], ['Senha', '1234']], preco: 'R$ 697 · página de vendas', precoLink: 'https://wc-desenvolvimento.github.io/Wc-solutions/oficina/',
+  { id: 'oficina', nome: 'Sistema Oficina', cat: 'Negócios', img: 'oficina/og-oficina.jpg', desc: 'Orçamento e OS no WhatsApp, histórico por placa, revisões, estoque, caixa e relatórios.', preco: 'R$ 697 · página de vendas', precoLink: 'https://wc-desenvolvimento.github.io/Wc-solutions/oficina/',
     mostrar: ['Fazer um orçamento escolhendo peças do catálogo', 'Enviar o orçamento pelo WhatsApp', 'Buscar um carro pela placa e ver o histórico', 'Lembrete de revisão e aniversariantes', 'Caixa e relatório do mês'] },
-  { id: 'meu-salao', nome: 'Meu Salão', cat: 'Negócios', img: 'meu-salao/og-meusalao.jpg', desc: 'Agenda, clientes, serviços (cabelo, manicure, pedicure), aniversariantes e caixa.', acesso: [['Primeiro acesso', 'criar na hora']],
-    mostrar: ['Criar o salão no primeiro acesso com o nome do cliente', 'Agendar um atendimento', 'Ficha da cliente e aniversariantes', 'Caixa e PIN de segurança'] },
+  { id: 'meu-salao', nome: 'Meu Salão', cat: 'Negócios', img: 'meu-salao/og-meusalao.jpg', desc: 'Agenda, clientes, serviços (cabelo, manicure, pedicure), aniversariantes e caixa.',
+    mostrar: ['Agendar um atendimento', 'Ficha da cliente e aniversariantes', 'Caixa e PIN de segurança'] },
   { id: null, nome: 'Financeiro Restaurante', cat: 'Negócios', img: 'catalogo/og-cantinho-caseiro.jpg', desc: 'Entradas, saídas e caixa do restaurante (sistema do Cantinho Caseiro, com banco de dados online).', semDemo: 'Sem demonstração aqui: é o sistema real de um cliente. Mostre por vídeo ou prints.',
     mostrar: ['Lançar entrada e saída', 'Caixa do dia', 'Relatório por categoria'] },
-  { id: 'igreja', nome: 'Igreja CRM', cat: 'Igrejas', img: 'igreja/og-igreja-crm.jpg', desc: 'Membros, colaboradores, aniversariantes, financeiro protegido e agenda.', acesso: [['Usuário', 'igreja@crm'], ['Senha', '123456']],
+  { id: 'igreja', nome: 'Igreja CRM', cat: 'Igrejas', img: 'igreja/og-igreja-crm.jpg', desc: 'Membros, colaboradores, aniversariantes, financeiro protegido e agenda.',
     mostrar: ['Cadastro de membro', 'Aniversariantes do mês', 'Financeiro com senha separada', 'Agenda da igreja'] },
-  { id: 'palavra-divina', nome: 'Palavra Divina', cat: 'Igrejas', img: 'palavra-divina/og-palavra-divina.jpg', desc: 'Para pregadores: Bíblia, esboços, dicionário bíblico e ferramentas.', acesso: [['Acesso', 'livre']],
+  { id: 'palavra-divina', nome: 'Palavra Divina', cat: 'Igrejas', img: 'palavra-divina/og-palavra-divina.jpg', desc: 'Para pregadores: Bíblia, esboços, dicionário bíblico e ferramentas.',
     mostrar: ['Criar um esboço a partir de modelo', 'Abrir a Bíblia sem internet', 'Dicionário bíblico'] },
-  { id: 'wc-crm', nome: 'WC-CRM', cat: 'Vendas', img: 'wc-crm/og-wc-crm.jpg', desc: 'CRM de consultor: leads, funil, agenda, comissões, metas e relatórios.', acesso: [['Usuário', 'wc@crm'], ['Senha', '123456']],
+  { id: 'wc-crm', nome: 'WC-CRM', cat: 'Vendas', img: 'wc-crm/og-wc-crm.jpg', desc: 'CRM de consultor: leads, funil, agenda, comissões, metas e relatórios.',
     mostrar: ['Cadastrar um lead e mover no funil', 'Agenda e lembretes', 'Comissões e metas', 'Exportar relatório'] },
-  { id: 'elo-crm', nome: 'Elo CRM (online)', cat: 'Vendas', img: 'elo-crm/og-elo-crm.jpg', desc: 'CRM online para equipes, com hierarquia e dados na nuvem.', acesso: [['Acesso', 'sua conta']],
+  { id: 'elo-crm', nome: 'Elo CRM (online)', cat: 'Vendas', img: 'elo-crm/og-elo-crm.jpg', desc: 'CRM online para equipes, com hierarquia e dados na nuvem.', acesso: [['Login', 'sua conta do Elo (online)']],
     mostrar: ['Equipe e hierarquia', 'Líder vendo os resultados do time', 'Mesmo acesso no celular e no PC'] },
-  { id: 'wc-vendas', nome: 'WC Vendas', cat: 'Vendas', img: 'wc-vendas/og-wc-vendas.jpg', desc: 'Orçamentos PF/PJ em PDF, pedidos, termos de uso, vendas, licenças e mensalidades.', acesso: [['Usuário', 'teste'], ['Senha', '1234']],
+  { id: 'wc-vendas', nome: 'WC Vendas', cat: 'Vendas', img: 'wc-vendas/og-wc-vendas.jpg', desc: 'Orçamentos PF/PJ em PDF, pedidos, termos de uso, vendas, licenças e mensalidades.',
     mostrar: ['Montar um orçamento com produtos e desconto', 'Gerar o PDF do orçamento', 'Transformar em pedido e finalizar a venda'] },
-  { id: 'masterdriver360', nome: 'MasterDriver360', cat: 'Empresas', img: 'masterdriver360/og-masterdriver360.jpg', desc: 'Instrutor de motoristas: vistorias, NR12, treinamentos, operação assistida e relatórios.', acesso: [['Usuário', 'teste'], ['Senha', '1234'], ['PIN', '1234']],
+  { id: 'masterdriver360', nome: 'MasterDriver360', cat: 'Empresas', img: 'masterdriver360/og-masterdriver360.jpg', desc: 'Instrutor de motoristas: vistorias, NR12, treinamentos, operação assistida e relatórios.',
     mostrar: ['Registrar um treinamento', 'Checklist / NR12', 'Gerar relatório em PDF'] },
-  { id: 'venda-do-terreno', nome: 'Controle de Recebíveis', cat: 'Finanças', img: 'venda-do-terreno/og-venda-do-terreno.jpg', desc: 'Parcelas, sinal, balão, atrasos e comprovantes de uma venda parcelada (dados de exemplo).', acesso: [['Usuário', 'teste'], ['Senha', '1234']],
+  { id: 'venda-do-terreno', nome: 'Controle de Recebíveis', cat: 'Finanças', img: 'venda-do-terreno/og-venda-do-terreno.jpg', desc: 'Parcelas, sinal, balão, atrasos e comprovantes de uma venda parcelada (dados de exemplo).',
     mostrar: ['Resumo do que já entrou e do que falta', 'Registrar um recebimento com comprovante', 'Parcelas em atraso com multa e juros'] },
-  { id: 'amigos-do-bilhar', nome: 'Amigos do Bilhar', cat: 'Lazer', img: 'amigos-do-bilhar/og-amigos-do-bilhar.jpg', desc: 'Campeonatos de sinuca: pontos corridos, mata-mata, tabela e classificação.', acesso: [['Acesso', 'livre']],
+  { id: 'amigos-do-bilhar', nome: 'Amigos do Bilhar', cat: 'Lazer', img: 'amigos-do-bilhar/og-amigos-do-bilhar.jpg', desc: 'Campeonatos de sinuca: pontos corridos, mata-mata, tabela e classificação.',
     mostrar: ['Cadastrar jogadores', 'Criar campeonato de pontos corridos', 'Lançar resultado e ver a classificação'] },
-  { id: 'turma-da-ana', nome: 'Turma da Ana', cat: 'Infantil', img: 'turma-da-ana/og-turma-da-ana.jpg', desc: 'App infantil: colorir, letrinhas, joguinhos e mundinhos com a Ana e os Bolelecos.', acesso: [['Acesso', 'livre']],
+  { id: 'turma-da-ana', nome: 'Turma da Ana', cat: 'Infantil', img: 'turma-da-ana/og-turma-da-ana.jpg', desc: 'App infantil: colorir, letrinhas, joguinhos e mundinhos com a Ana e os Bolelecos.',
     mostrar: ['Colorir', 'Letrinhas', 'Um joguinho'] },
-  { id: 'turma-do-thur', nome: 'Turma do Thur', cat: 'Infantil', img: 'turma-do-thur/og-turma-do-thur.jpg', desc: 'App infantil: colorir, histórias, letrinhas e joguinhos com o Thur e os Bolelecos.', acesso: [['Acesso', 'livre']],
+  { id: 'turma-do-thur', nome: 'Turma do Thur', cat: 'Infantil', img: 'turma-do-thur/og-turma-do-thur.jpg', desc: 'App infantil: colorir, histórias, letrinhas e joguinhos com o Thur e os Bolelecos.',
     mostrar: ['Colorir', 'Histórias', 'Um joguinho'] }
 ];
 /* ========================================== */
