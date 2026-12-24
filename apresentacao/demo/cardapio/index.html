@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cardápio hamburgueria modelo</title>
+<meta name="claude:search" content="Cardápio online de demonstração para hamburgueria, em português, com fotos reais. O cliente escolhe lanches e adicionais, informa entrega ou retirada, paga por Pix com QR Code no valor exato, por link de cartão ou na entrega, e envia o pedido pelo WhatsApp. Também é um modelo de delivery sem banco de dados, com ajustes da loja e backup.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0d14);--ink:light-dark(#24101a,#fbeaf1);--beta:#a80f4e;--suave:light-dark(#fce4ed,#3a1826);--linha:light-dark(#e7c9d5,#5a2c3e);--link:light-dark(#a80f4e,#ff9cc2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Gabarito,system-ui,sans-serif;overflow-x:clip;padding-bottom:92px}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800}h2{font-size:32px}p{margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}button{cursor:pointer}
+input,select,textarea{width:100%;min-height:46px;padding:9px 12px;border:1.5px solid var(--linha);border-radius:8px;background:var(--bg)}
+label{display:block;font-weight:600}.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:11px 22px;border:0;border-radius:8px;background:var(--beta);color:#fff;font-weight:800;font-size:17px;text-decoration:none;text-align:center}
+.b2{min-height:44px;padding:8px 16px;border:1.5px solid var(--linha);border-radius:8px;background:none;font-weight:600}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}.w{max-width:1160px;margin:auto;padding:0 18px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+#capa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:var(--beta);color:#fff;min-height:min(560px,76vh)}
+#capa>div{padding:48px clamp(18px,5vw,76px);align-self:center}#capa h1{font-size:clamp(38px,5.4vw,52px);margin-bottom:14px}
+#capa p{font-size:19px;max-width:36ch;margin-bottom:22px}#capa img{width:100%;height:100%;object-fit:cover;object-position:52% 40%;display:block}
+#capa .b{background:#fff;color:#8c0a40}#hora{font-weight:600}
+@media(max-width:760px){#capa{grid-template-columns:minmax(0,1fr)}#capa img{height:44vh;order:-1}#capa>div{padding:26px 18px 30px}}
+</style>
+<header id="capa"><div><h1 id="nomeLoja">Hamburgueria Modelo</h1><p>Escolha seu lanche, pague do jeito que preferir e envie o pedido pelo WhatsApp.</p><p id="hora"></p><a class="b" href="#cardapio">Ver cardápio</a></div><img src="fotos/capa.jpg" alt="Hambúrguer no pão brioche com cebola roxa"></header>
+
+<style>
+#cat{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--linha)}#cat .w{display:flex;gap:6px;overflow-x:auto}
+#cat a{flex:none;padding:16px 12px;color:inherit;text-decoration:none;font-weight:600}
+.sec{padding-top:36px}.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:0 34px;margin-top:10px}
+.prod{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:14px;text-align:left;background:none;border:0;border-bottom:1.5px solid var(--linha);padding:18px 0;align-items:center}
+.prod img{width:128px;height:128px;object-fit:cover;border-radius:10px}.prod h3{font-size:21px;margin-bottom:6px}.prod span{display:block;font-size:16px}.prod b{display:block;margin-top:8px;font-size:18px;color:var(--link)}
+.prod:disabled{opacity:.5;cursor:not-allowed}
+footer{margin-top:52px;background:var(--suave);padding:30px 0}footer p{margin-bottom:12px;max-width:65ch}
+#sacola{position:fixed;left:0;right:0;bottom:0;padding:12px 18px;background:var(--bg);border-top:1.5px solid var(--linha);z-index:6}#sacola .b{width:100%;max-width:560px;margin:auto;display:flex;justify-content:space-between}
+</style>
+<nav id="cat" aria-label="Categorias"><div class="w" id="catl"></div></nav>
+<main class="w" id="cardapio"></main>
+<footer><div class="w"><p>Loja, produtos e preços de exemplo. As fotos são de uso livre (Wikimedia Commons, licença CC0).</p><button class="b2" id="abreAj" type="button">Ajustes da loja</button></div></footer>
+<div id="sacola" hidden><button class="b" type="button" id="abreSac"><span id="sq"></span><span>Ver pedido</span><span id="st"></span></button></div>
+
+<style>
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(560px,100%);max-width:100%;max-height:94dvh;border-radius:14px;overflow:hidden auto}
+dialog::backdrop{background:#1c0d14b0}@media(max-width:600px){dialog{margin:auto 0 0;border-radius:14px 14px 0 0}}
+.dc{padding:22px 20px 26px;display:grid;gap:18px}.topo{display:flex;justify-content:space-between;align-items:center;gap:12px}.topo h2{font-size:27px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:800;font-size:19px;padding:0;margin-bottom:8px}
+.op{display:flex;gap:12px;align-items:center;min-height:48px;padding:9px 13px;border:1.5px solid var(--linha);border-radius:8px;font-weight:600;cursor:pointer}
+.op input{width:20px;min-height:20px;height:20px;flex:none;margin:0;accent-color:var(--beta)}.op>span+span{margin-left:auto}.op:has(:checked){background:var(--suave);border-color:var(--link)}
+.op small{display:block;font-weight:400;font-size:15px}
+.qt{display:flex;align-items:center;gap:6px}.qt button{width:44px;height:44px;border:1.5px solid var(--linha);border-radius:8px;background:none;font-size:22px;line-height:1}.qt b{min-width:26px;text-align:center}
+#fi{width:100%;height:290px;object-fit:cover;object-position:50% 45%;display:block}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1.5px solid var(--linha);padding:10px 0}.li small{display:block;font-size:15px}
+.dois{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.painel{background:var(--suave);border-radius:10px;padding:16px;display:grid;gap:12px}#qr{background:#fff;padding:12px;border-radius:8px;width:210px;margin:auto}#qr svg{display:block;width:100%;height:auto}
+#cola{font:14px/1.4 ui-monospace,monospace;overflow-wrap:anywhere;max-height:84px;overflow:auto}
+.tot{display:grid;gap:4px}.tot div{display:flex;justify-content:space-between}.tot div:last-child{font-weight:800;font-size:23px}
+.erro{color:light-dark(#b3001b,#ffb3b3);font-weight:600}
+.pa{display:grid;grid-template-columns:minmax(0,1fr) 96px auto;gap:8px;align-items:center}
+</style>
+<dialog id="dItem" aria-labelledby="iN"><img id="fi" alt=""><div class="dc"><div class="topo"><h2 id="iN"></h2><button class="b2" data-x type="button">Fechar</button></div><p id="iD"></p><fieldset id="iA"><legend>Adicionais</legend><div id="iAl" style="display:grid;gap:8px"></div></fieldset><label>Observação<input id="iO" maxlength="120" placeholder="Ex.: sem cebola"></label><div class="topo"><div class="qt"><button type="button" id="iM" aria-label="Diminuir">−</button><b id="iQ">1</b><button type="button" id="iP" aria-label="Aumentar">+</button></div><button class="b" type="button" id="iOk"></button></div></div></dialog>
+
+<dialog id="dPed" aria-labelledby="pT"><form class="dc" id="fPed" novalidate>
+<div class="topo"><h2 id="pT">Seu pedido</h2><button class="b2" data-x type="button">Fechar</button></div>
+<div id="itens"></div>
+<fieldset><legend>Como quer receber?</legend><label class="op"><input type="radio" name="modo" value="entrega" checked><span>Entrega</span><span id="tx"></span></label><label class="op"><input type="radio" name="modo" value="retirada"><span>Retirar no balcão</span><span>Grátis</span></label></fieldset>
+<label>Seu nome<input id="cNome" autocomplete="name"></label>
+<div id="end" style="display:grid;gap:12px"><label>Rua e número<input id="cRua" autocomplete="street-address"></label><div class="dois"><label>Bairro<input id="cBairro"></label><label>Complemento<input id="cComp"></label></div></div>
+<fieldset><legend>Como quer pagar?</legend>
+<label class="op"><input type="radio" name="pg" value="pix" checked><span>Pix agora<small>QR Code ou copia e cola</small></span></label>
+<label class="op"><input type="radio" name="pg" value="link"><span>Cartão pelo link<small>Página segura de pagamento</small></span></label>
+<label class="op"><input type="radio" name="pg" value="dinheiro"><span><span class="na">Dinheiro na entrega</span><small>Informe se precisa de troco</small></span></label>
+<label class="op"><input type="radio" name="pg" value="maquina"><span><span class="na">Cartão na entrega</span><small>Levamos a maquininha</small></span></label></fieldset>
+<div class="tot" id="tot"></div>
+<div class="painel" id="pPix"><p id="pixAv" class="erro"></p><div id="qr"></div><p id="cola"></p><button class="b2" type="button" id="copia">Copiar código Pix</button><p>Pague no app do seu banco e mande o comprovante junto com o pedido.</p></div>
+<div class="painel" id="pLink"><p id="linkTx"></p><a class="b" id="linkA" target="_blank" rel="noopener">Pagar com cartão</a></div>
+<div class="painel" id="pDin"><label>Troco para quanto?<input id="cTroco" inputmode="decimal" placeholder="Deixe vazio se não precisa"></label></div>
+<div class="painel" id="pMaq"><label>Tipo do cartão<select id="cTipo"><option>Crédito</option><option>Débito</option><option>Vale-refeição</option></select></label></div>
+<p class="erro" id="erro" role="alert"></p>
+<a class="b" id="zap" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
+<button class="b2" type="button" id="limpa">Esvaziar pedido</button>
+</form></dialog>
+
+<dialog id="dAj" aria-labelledby="aT"><div class="dc"><div class="topo"><h2 id="aT">Ajustes da loja</h2><button class="b2" data-x type="button">Fechar</button></div>
+<p>Servem para testar neste aparelho. Para valer para todos os clientes, os mesmos dados precisam entrar no arquivo do site.</p>
+<div id="campos" style="display:grid;gap:12px"></div>
+<fieldset><legend>Produtos</legend><div id="prods" style="display:grid;gap:10px"></div></fieldset>
+<fieldset><legend>Backup</legend><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="b2" type="button" id="bkC">Copiar backup</button><button class="b2" type="button" id="bkD" hidden>Baixar backup</button><button class="b2" type="button" id="bkZ">Voltar ao exemplo</button></div><label>Importar arquivo de backup<input type="file" id="bkF" accept=".json,application/json"></label><label>Ou cole o backup aqui<textarea id="bkT" rows="3"></textarea></label><button class="b2" type="button" id="bkI">Importar texto colado</button><p id="bkM" role="status"></p></fieldset></div></dialog>
+
+<!-- DADOS DA LOJA: troque aqui para valer para todos os clientes. Preços em centavos. -->
+<script type="application/json" id="dados">
+{"loja":"Hamburgueria Modelo","whats":"","abre":"00:00","fecha":"23:59","taxa":600,
+"pixTipo":"email","pixChave":"chave@exemplo.invalid","pixNome":"HAMBURGUERIA MODELO","pixCidade":"SAO PAULO","link":"",
+"adicionais":[["Bacon",600],["Queijo cheddar",400],["Hambúrguer extra",1000],["Ovo",300]],
+"produtos":[
+{"id":"classico","cat":"Lanches","nome":"Clássico da casa","desc":"Pão com gergelim, hambúrguer, queijo derretido, picles, cebola e alface.","preco":2800,"ativo":true,"add":true},
+{"id":"cebola","cat":"Lanches","nome":"Cebola roxa","desc":"Pão brioche, hambúrguer alto, cebola roxa em conserva, ervas e folhas.","preco":3400,"ativo":true,"add":true},
+{"id":"bacon","cat":"Lanches","nome":"Frango crocante com bacon","desc":"Frango empanado, bacon, cheddar, tomate, alface e molho de ervas.","preco":3600,"ativo":true,"add":true},
+{"id":"salada","cat":"Lanches","nome":"Duplo salada","desc":"Dois hambúrgueres, bacon, muita alface, tomate e molho da casa.","preco":3200,"ativo":true,"add":true},
+{"id":"combo","cat":"Combos","nome":"Combo completo","desc":"Lanche duplo com cheddar, fritas em espiral e suco de uva.","preco":4900,"ativo":true,"add":true},
+{"id":"fritas","cat":"Acompanhamentos","nome":"Fritas com ervas","desc":"Porção de batata frita sequinha com salsinha e alho.","preco":1800,"ativo":true},
+{"id":"refri","cat":"Bebidas","nome":"Refrigerante de cola","desc":"Copo de 400 ml com gelo.","preco":800,"ativo":true},
+{"id":"shake","cat":"Bebidas","nome":"Milk-shake de cookies","desc":"Com chantilly, pedaços de biscoito e calda de chocolate.","preco":1900,"ativo":true}]}
+</script>
+<script src="qrcode.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),R$=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const cent=s=>{s=String(s).replace(/[^\d.,]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return Math.round(parseFloat(s)*100)||0};
+const le=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},gr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const PADRAO=JSON.parse($('dados').textContent),FOTOS=PADRAO.produtos.map(p=>p.id);
+// aceita só backup com o formato certo
+const valida=d=>{if(!d||!Array.isArray(d.produtos)||!Array.isArray(d.adicionais))throw 0;const s=v=>String(v??''),n=v=>Math.max(0,Math.round(+v)||0);
+ return{loja:s(d.loja),whats:s(d.whats),abre:s(d.abre),fecha:s(d.fecha),taxa:n(d.taxa),pixTipo:s(d.pixTipo),pixChave:s(d.pixChave),pixNome:s(d.pixNome),pixCidade:s(d.pixCidade),link:s(d.link),adicionais:d.adicionais.map(a=>[s(a[0]),n(a[1])]),
+ produtos:d.produtos.map(p=>({id:s(p.id),cat:s(p.cat),nome:s(p.nome),desc:s(p.desc),preco:n(p.preco),ativo:!!p.ativo,add:!!p.add}))}};
+let D;try{D=valida(le('hm-loja',PADRAO))}catch{D=valida(PADRAO)}
+let sac=le('hm-sacola',[]),cli=le('hm-cliente',{}),cod=le('hm-cod',0)||0,at=null;
+const prod=id=>D.produtos.find(p=>p.id===id),foto=id=>FOTOS.includes(id)?`fotos/${id}.jpg`:'fotos/capa.jpg';
+const adds=l=>l.a.map(n=>D.adicionais.find(x=>x[0]===n)).filter(Boolean),unit=l=>prod(l.id).preco+adds(l).reduce((s,a)=>s+a[1],0);
+const val=n=>document.querySelector(`[name=${n}]:checked`).value;
+const conta=()=>{const sub=sac.reduce((s,l)=>s+unit(l)*l.q,0),taxa=val('modo')==='entrega'?D.taxa:0;return{sub,taxa,total:sub+taxa}};
+
+// ---------- cardápio ----------
+const menu=()=>{
+ $('nomeLoja').textContent=D.loja;document.title=D.loja;
+ const cs=[...new Set(D.produtos.map(p=>p.cat))];
+ $('catl').innerHTML=cs.map((c,i)=>`<a href="#c${i}">${esc(c)}</a>`).join('');
+ $('cardapio').innerHTML=cs.map((c,i)=>`<section class="sec" id="c${i}"><h2>${esc(c)}</h2><div class="grade">${D.produtos.filter(p=>p.cat===c).map(p=>`<button type="button" class="prod" data-id="${esc(p.id)}" ${p.ativo?'':'disabled'}><span><h3>${esc(p.nome)}</h3><span>${esc(p.desc)}</span><b>${p.ativo?R$(p.preco):'Esgotado hoje'}</b></span><img src="${foto(p.id)}" alt="" loading="lazy"></button>`).join('')}</div></section>`).join('');
+ const min=t=>{const[a,b]=t.split(':');return a*60+ +b},n=new Date(),m=n.getHours()*60+n.getMinutes(),a=min(D.abre),f=min(D.fecha),ab=a<f?m>=a&&m<f:m>=a||m<f;
+ $('hora').textContent=ab?`Aberto agora, até ${D.fecha}`:`Fechado agora. Abre às ${D.abre}`;
+ sac=sac.filter(l=>prod(l.id)?.ativo);barra()};
+const barra=()=>{gr('hm-sacola',sac);const n=sac.reduce((s,l)=>s+l.q,0);$('sacola').hidden=!n;$('sq').textContent=n+(n===1?' item':' itens');$('st').textContent=R$(sac.reduce((s,l)=>s+unit(l)*l.q,0))};
+
+// ---------- produto ----------
+const itemV=()=>{$('iQ').textContent=at.q;at.a=[...$('iAl').querySelectorAll(':checked')].map(x=>x.value);$('iOk').textContent='Adicionar '+R$(unit(at)*at.q)};
+$('cardapio').onclick=e=>{const b=e.target.closest('.prod');if(!b)return;const p=prod(b.dataset.id);at={id:p.id,q:1,a:[],o:''};
+ $('fi').src=foto(p.id);$('iN').textContent=p.nome;$('iD').textContent=p.desc;$('iO').value='';$('iA').hidden=!p.add;
+ $('iAl').innerHTML=p.add?D.adicionais.map(([n,v])=>`<label class="op"><input type="checkbox" value="${esc(n)}"><span>${esc(n)}</span><span>+ ${R$(v)}</span></label>`).join(''):'';itemV();$('dItem').showModal();$('dItem').scrollTop=0};
+$('iAl').onchange=itemV;$('iM').onclick=()=>{at.q=Math.max(1,at.q-1);itemV()};$('iP').onclick=()=>{at.q=Math.min(50,at.q+1);itemV()};
+$('iOk').onclick=()=>{at.o=$('iO').value.trim();const g=sac.find(l=>l.id===at.id&&l.o===at.o&&l.a.join()===at.a.join());g?g.q+=at.q:sac.push(at);$('dItem').close();barra()};
+
+// ---------- Pix: monta o código oficial "copia e cola" com o valor ----------
+const semAc=(s,n)=>s.normalize('NFD').replace(/[^\x20-\x7e]/g,'').toUpperCase().slice(0,n).trim();
+const chave=()=>{const k=D.pixChave.trim(),d=k.replace(/\D/g,'');return D.pixTipo==='telefone'?'+'+(d.length<=11?'55':'')+d:D.pixTipo==='documento'?d:k.toLowerCase()};
+const pix=c=>{const f=(i,v)=>i+String(v.length).padStart(2,'0')+v;
+ const s=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',chave()))+f('52','0000')+f('53','986')+f('54',(c/100).toFixed(2))+f('58','BR')+f('59',semAc(D.pixNome,25)||'LOJA')+f('60',semAc(D.pixCidade,15)||'BRASIL')+f('62',f('05','***'))+'6304';
+ let r=0xffff;for(const ch of s){r^=ch.charCodeAt(0)<<8;for(let i=0;i<8;i++)r=(r&0x8000?r<<1^0x1021:r<<1)&0xffff}
+ return s+r.toString(16).toUpperCase().padStart(4,'0')};
+
+// ---------- pedido ----------
+const texto=()=>{const c=conta(),m=val('modo'),g=val('pg'),t=cent($('cTroco').value),on=m==='entrega'?'na entrega':'na retirada';
+ return[`*Pedido ${cod} - ${D.loja}*`,'',...sac.map(l=>`${l.q}x ${prod(l.id).nome} - ${R$(unit(l)*l.q)}`+(l.a.length?`\n   + ${l.a.join(', ')}`:'')+(l.o?`\n   Obs.: ${l.o}`:'')),'',`Subtotal: ${R$(c.sub)}`,...(c.taxa?[`Entrega: ${R$(c.taxa)}`]:[]),`*Total: ${R$(c.total)}*`,'',
+ `Nome: ${$('cNome').value.trim()}`,m==='entrega'?`Entregar em: ${[$('cRua').value,$('cBairro').value,$('cComp').value].map(x=>x.trim()).filter(Boolean).join(', ')}`:'Vou retirar no balcão','',
+ 'Pagamento: '+({pix:'Pix. Vou mandar o comprovante aqui.',link:'Cartão pelo link. Vou mandar o comprovante aqui.',dinheiro:`Dinheiro ${on}`+(t?`. Troco para ${R$(t)}`:'. Sem troco'),maquina:`Cartão ${on} (${$('cTipo').value})`})[g]].join('\n')};
+const pedido=()=>{
+ $('itens').innerHTML=sac.map((l,i)=>`<div class="li"><div><b>${esc(prod(l.id).nome)}</b>${l.a.length?`<small>+ ${esc(l.a.join(', '))}</small>`:''}${l.o?`<small>${esc(l.o)}</small>`:''}<small>${R$(unit(l)*l.q)}</small></div><div class="qt"><button type="button" data-i="${i}" data-d="-1" aria-label="Diminuir">−</button><b>${l.q}</b><button type="button" data-i="${i}" data-d="1" aria-label="Aumentar">+</button></div></div>`).join('');calc()};
+const calc=()=>{const c=conta(),m=val('modo'),g=val('pg');
+ $('tx').textContent=D.taxa?R$(D.taxa):'Grátis';$('end').hidden=m!=='entrega';document.querySelectorAll('.na').forEach((e,i)=>e.textContent=(i?'Cartão ':'Dinheiro ')+(m==='entrega'?'na entrega':'na retirada'));
+ $('tot').innerHTML=`<div><span>Subtotal</span><span>${R$(c.sub)}</span></div>${m==='entrega'?`<div><span>Entrega</span><span>${R$(c.taxa)}</span></div>`:''}<div><span>Total</span><span>${R$(c.total)}</span></div>`;
+ $('pPix').hidden=g!=='pix';$('pLink').hidden=g!=='link';$('pDin').hidden=g!=='dinheiro';$('pMaq').hidden=g!=='maquina';
+ if(g==='pix'){const k=D.pixChave.trim(),demo=!k||k.endsWith('.invalid');$('pixAv').hidden=!demo;$('pixAv').textContent='Demonstração: este Pix não recebe. Coloque a chave em Ajustes da loja.';
+  const p=pix(c.total),q=qrcode(0,'M');q.addData(p);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});$('cola').textContent=p}
+ if(g==='link'){const ok=/^https:\/\//.test(D.link);$('linkA').hidden=!ok;if(ok)$('linkA').href=D.link.replace('{valor}',(c.total/100).toFixed(2));
+  $('linkTx').textContent=ok?`Total a pagar: ${R$(c.total)}. Confira o valor na página de pagamento e mande o comprovante junto com o pedido.`:'Demonstração: coloque o link da sua empresa de pagamento em Ajustes da loja.'}
+ let w=D.whats.replace(/\D/g,'');if(w&&w.length<=11)w='55'+w;$('zap').href=`https://wa.me/${w}?text=${encodeURIComponent(texto())}`;$('erro').textContent=''};
+$('abreSac').onclick=()=>{cod=cod||1000+Math.floor(Math.random()*9000);gr('hm-cod',cod);pedido();$('dPed').showModal();$('dPed').scrollTop=0};
+$('itens').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=sac[b.dataset.i];l.q+=+b.dataset.d;if(l.q<1)sac.splice(b.dataset.i,1);barra();sac.length?pedido():$('dPed').close()};
+const cs=['cNome','cRua','cBairro','cComp','cTroco','cTipo'];cs.forEach(i=>{if(cli[i])$(i).value=cli[i]});
+for(const n of['modo','pg']){const r=document.querySelector(`[name=${n}][value="${CSS.escape(cli[n]||'')}"]`);if(r)r.checked=true}
+$('fPed').oninput=()=>{cs.forEach(i=>cli[i]=$(i).value);cli.modo=val('modo');cli.pg=val('pg');gr('hm-cliente',cli);calc()};
+$('fPed').onsubmit=e=>e.preventDefault();
+$('zap').onclick=e=>{const f=[['cNome','seu nome'],...(val('modo')==='entrega'?[['cRua','a rua e o número'],['cBairro','o bairro']]:[])].find(([i])=>!$(i).value.trim());
+ let m=f?'Preencha '+f[1]+'.':'',foco=f&&f[0];const t=cent($('cTroco').value);
+ if(!m&&val('pg')==='dinheiro'&&t&&t<conta().total){m='O troco precisa ser para um valor maior que o total.';foco='cTroco'}
+ if(m){e.preventDefault();$('erro').textContent=m;$(foco).focus()}};
+$('limpa').onclick=()=>{sac=[];cod=0;gr('hm-cod',0);barra();$('dPed').close()};
+const copiar=async(t,b,el)=>{const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch{if(el)getSelection().selectAllChildren(el);b.textContent=el?'Selecionado, copie':'Não foi possível copiar'}setTimeout(()=>b.textContent=o,2000)};
+$('copia').onclick=()=>copiar($('cola').textContent,$('copia'),$('cola'));
+
+// ---------- ajustes e backup ----------
+const CP=[['loja','Nome da loja'],['whats','WhatsApp da loja com DDD'],['pixTipo','Tipo da chave Pix',{email:'E-mail',telefone:'Celular',documento:'CPF ou CNPJ',aleatoria:'Chave aleatória'}],['pixChave','Chave Pix'],['pixNome','Nome de quem recebe o Pix'],['pixCidade','Cidade de quem recebe'],['link','Link de pagamento com cartão (https://...)'],['taxa','Taxa de entrega'],['abre','Abre às'],['fecha','Fecha às']];
+const reais=c=>(c/100).toFixed(2).replace('.',',');
+const ajustes=()=>{$('campos').innerHTML=CP.map(([k,n,o])=>`<label>${n}${o?`<select id="a-${k}">${Object.entries(o).map(([v,t])=>`<option value="${v}" ${D[k]===v?'selected':''}>${t}</option>`).join('')}</select>`:`<input id="a-${k}" ${k==='abre'||k==='fecha'?'type="time"':''} value="${esc(k==='taxa'?reais(D[k]):D[k])}">`}</label>`).join('');
+ $('prods').innerHTML=D.produtos.map((p,i)=>`<div class="pa"><input aria-label="Nome do produto" data-i="${i}" data-k="nome" value="${esc(p.nome)}"><input aria-label="Preço de ${esc(p.nome)}" data-i="${i}" data-k="preco" inputmode="decimal" value="${reais(p.preco)}"><button class="b2" type="button" data-i="${i}" aria-pressed="${p.ativo}">${p.ativo?'À venda':'Esgotado'}</button></div>`).join('')};
+const salva=()=>{gr('hm-loja',D);menu()};
+$('abreAj').onclick=()=>{ajustes();$('bkM').textContent='';$('dAj').showModal();$('dAj').scrollTop=0};
+$('campos').oninput=e=>{const k=e.target.id.slice(2),v=e.target.value;if((k==='abre'||k==='fecha')&&!v)return;D[k]=k==='taxa'?cent(v):v;salva()};
+$('prods').oninput=e=>{const{i,k}=e.target.dataset;D.produtos[i][k]=k==='preco'?cent(e.target.value):e.target.value;salva()};
+$('prods').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=D.produtos[b.dataset.i];p.ativo=!p.ativo;b.textContent=p.ativo?'À venda':'Esgotado';b.setAttribute('aria-pressed',p.ativo);salva()};
+const importa=t=>{try{D=valida(JSON.parse(t));salva();ajustes();$('bkM').textContent='Backup importado.'}catch{$('bkM').textContent='Este arquivo não é um backup desta loja. Nada foi alterado.'}};
+$('bkC').onclick=()=>copiar(JSON.stringify(D,null,1),$('bkC'));$('bkI').onclick=()=>importa($('bkT').value);
+$('bkF').onchange=async e=>{const f=e.target.files[0];if(f)importa(await f.text());e.target.value=''};
+$('bkD').hidden=!!window.claude||/claude/.test(location.hostname);
+$('bkD').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:'application/json'}));a.download='backup-cardapio.json';a.click()};
+$('bkZ').onclick=()=>{D=valida(PADRAO);salva();ajustes();$('bkM').textContent='Exemplo restaurado.'};
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+menu();
+}
+</script>
+</body>
+</html>

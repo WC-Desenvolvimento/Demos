@@ -1,0 +1,9 @@
+/* Guarda a apresentacao no aparelho. Ao mudar arquivos, atualize a lista e a versao. */
+const P='wc-apresentacao-',C=P+'v1',A=["./", "demo/cardapio/fotos/bacon.jpg", "demo/cardapio/fotos/capa.jpg", "demo/cardapio/fotos/cebola.jpg", "demo/cardapio/fotos/classico.jpg", "demo/cardapio/fotos/combo.jpg", "demo/cardapio/fotos/fritas.jpg", "demo/cardapio/fotos/refri.jpg", "demo/cardapio/fotos/salada.jpg", "demo/cardapio/fotos/shake.jpg", "demo/cardapio/index.html", "demo/cardapio/qrcode.js", "demo/oficina/icon-192.png", "demo/oficina/index.html", "demo/salao/icon-192.png", "demo/salao/index.html", "icon-192.png", "icon-512.png", "img/archivo.woff2", "img/ca1m.jpg", "img/ca2m.jpg", "img/logo.png", "img/of1m.jpg", "img/of2m.jpg", "img/of4m.jpg", "img/re1d.jpg", "img/sa1m.jpg", "img/sa2m.jpg", "index.html", "manifest.json"];
+/* Outras demos do mesmo endereco limpam os caches ao instalar: por isso a pagina pede para guardar de novo a cada abertura */
+const guardar=()=>caches.open(C).then(async c=>{for(const a of A)if(!await c.match(a))await c.add(a)});
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(guardar())});
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith(P)&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('message',e=>{if(e.data==='guardar')e.waitUntil(guardar().catch(()=>{}))});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;
+ e.respondWith(fetch(e.request).then(r=>{if(r.ok){const k=r.clone();e.waitUntil(caches.open(C).then(c=>c.put(e.request,k)))}return r}).catch(async()=>await caches.match(e.request,{ignoreSearch:true})||(e.request.mode==='navigate'?caches.match('./'):Response.error())))});
